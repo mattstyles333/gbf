@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
   title: "Fishing Seasons — Turks & Caicos",
@@ -28,6 +30,13 @@ export const metadata: Metadata = {
 export default function SeasonsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+          { name: "Fishing Seasons", path: "/learn/seasons/" },
+        ])}
+      />
       <PageHero
         title="Fishing Seasons"
         subtitle="What to expect from each season on the bonefish flats of the Caicos Islands."

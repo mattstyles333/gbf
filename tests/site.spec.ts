@@ -38,7 +38,18 @@ const PAGES = [
 const LEGACY_REDIRECTS = [
   ["/page-sitemap.xml", "/sitemap.xml"],
   ["/links/", "/"],
-  ["/flyfishing-in-the-turks-and-caicos/", "/fishing/"],
+  ["/flyfishing-in-the-turks-and-caicos/", "/learn/tackle-and-gear/"],
+  ["/fishing.html", "/learn/tackle-and-gear/"],
+  ["/flyfishing-for-bonefish-in-the-turks-and-caicos/", "/fishing/"],
+  ["/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/", "/fishing/north-caicos/"],
+  ["/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/", "/fishing/bottle-creek/"],
+  ["/diy-bonefishing-lodge-turks-caicos/", "/lodge/"],
+  ["/about_us.html", "/"],
+  ["/awards.html", "/"],
+  ["/terms.html", "/"],
+  ["/links.html", "/"],
+  ["/calendar.html", "/learn/seasons/"],
+  ["/contact_us.html", "/book/"],
   ["/flyfishing-in-the-turks-and-caicos/north-caicos/", "/fishing/north-caicos/"],
   ["/flyfishing-in-the-turks-and-caicos/bottle-creek/", "/fishing/bottle-creek/"],
   ["/flyfishing-in-the-turks-and-caicos/east-baysouth-cays/", "/fishing/east-bay/"],
@@ -132,6 +143,23 @@ test("Desktop: Fishing dropdown opens", async ({ page, isMobile }) => {
   await page.waitForTimeout(300);
   const dropdown = page.locator("nav >> text=Our Locations").first();
   await expect(dropdown).toBeVisible();
+});
+
+test("Desktop: Plan Your Trip dropdown opens", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop-only test");
+  await page.goto(`${BASE}/`);
+  await page.waitForLoadState("networkidle");
+
+  const planBtn = page.locator("nav button:has-text('Plan Your Trip')");
+  await planBtn.click();
+
+  await page.waitForTimeout(300);
+  await expect(page.locator("nav >> text=Getting Here").first()).toBeVisible();
+  await expect(page.locator("nav >> text=Tackle & Gear").first()).toBeVisible();
+  await expect(page.locator("nav >> text=Bonefish Flies").first()).toBeVisible();
+  await expect(page.locator("nav >> text=What to Wear").first()).toBeVisible();
+  await expect(page.locator("header nav >> text=Seasons").first()).toBeVisible();
+  await expect(page.locator("header nav >> text=FAQ").first()).toBeVisible();
 });
 
 test("Book page has form", async ({ page }) => {

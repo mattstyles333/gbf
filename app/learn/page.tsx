@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
+import JsonLd from "../components/JsonLd";
+import { breadcrumbList } from "../schema";
 
 export const metadata: Metadata = {
   title: "Learn — Bonefishing in Turks & Caicos",
@@ -84,6 +86,12 @@ export default function LearnPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+        ])}
+      />
       <PageHero
         title="Learn"
         subtitle="Everything you need to know to plan and make the most of your bonefishing trip to the Turks & Caicos."

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig, navItems, tripAdvisorUrl } from "../content";
+import { siteConfig, navItems, planTripLinks, tripAdvisorUrl } from "../content";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="text-white" style={{ background: "var(--footer-bg)" }}>
       <div className="section-container pt-8 pb-14 sm:pt-10 sm:pb-16">
-        <div className="grid grid-cols-1 gap-12 border-t border-white/8 pt-10 md:grid-cols-[1.2fr_0.8fr_0.9fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 border-t border-white/8 pt-10 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[1.3fr_0.7fr_0.8fr_0.9fr_minmax(14rem,1.1fr)]">
           {/* Brand */}
           <div className="max-w-sm">
             <h3 className="text-2xl font-bold text-white mb-4">{siteConfig.name}</h3>
@@ -86,16 +86,22 @@ export default function Footer() {
                   Tide Stages
                 </Link>
               </li>
-              <li>
-                <Link href="/learn/seasons" className="text-base text-ocean-100 hover:text-white transition-colors">
-                  Fishing Seasons
-                </Link>
-              </li>
-              <li>
-                <Link href="/learn/bonefish-flies" className="text-base text-ocean-100 hover:text-white transition-colors">
-                  Bonefish Flies
-                </Link>
-              </li>
+            </ul>
+          </div>
+
+          {/* Plan Your Trip */}
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.22em] text-sand-300 mb-5">
+              Plan Your Trip
+            </h4>
+            <ul className="space-y-3">
+              {planTripLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-base text-ocean-100 hover:text-white transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -122,7 +128,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors break-all">
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-white transition-colors break-words">
                   {siteConfig.email}
                 </a>
               </li>

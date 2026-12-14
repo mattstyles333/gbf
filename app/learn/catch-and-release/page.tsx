@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
   title: "Catch & Release Bonefish Handling — Turks & Caicos",
@@ -27,6 +29,13 @@ export const metadata: Metadata = {
 export default function CatchAndReleasePage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+          { name: "Catch & Release", path: "/learn/catch-and-release/" },
+        ])}
+      />
       <PageHero
         title="Catch & Release"
         subtitle="How to handle bonefish with care to ensure their survival after release."

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
   title: "Bonefish Season & Spawning — Turks & Caicos",
@@ -27,6 +29,13 @@ export const metadata: Metadata = {
 export default function BonefishSeasonPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+          { name: "Bonefish Season", path: "/learn/bonefish-season/" },
+        ])}
+      />
       <PageHero
         title="Bonefish Season"
         subtitle="When and where bonefish spawn in the Turks & Caicos — and what it means for your fishing."

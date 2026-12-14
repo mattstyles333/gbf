@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
-import { siteConfig } from "../content";
+import { siteConfig, tripFacts } from "../content";
 
 export const metadata: Metadata = {
   title: "Bonefishing Rates — Turks & Caicos",
@@ -170,7 +170,7 @@ export default function RatesPage() {
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold">Full-Day Guided Trip</h3>
-                  <p className="text-slate-500 text-sm mt-1">8am start · Back by 2pm · 4pm ferry-friendly return</p>
+                  <p className="text-slate-500 text-sm mt-1">8am start · Back by 2pm · 4:30pm ferry-friendly return</p>
                 </div>
                 <div className="text-right">
                   <div className="text-3xl font-bold text-ocean-700">$700</div>
@@ -194,7 +194,7 @@ export default function RatesPage() {
                 {[
                   "Classic flats skiff with expert guide",
                   "All tackle and equipment",
-                  "8am start, back by 2pm, and back on the 4pm ferry",
+                  "8am start, back by 2pm, and back on the 4:30pm ferry",
                   "Up to 2 guests per boat",
                   "Fly gear available for hire: $60 + tax",
                   "Fishing license available ($15/day)",
@@ -210,9 +210,15 @@ export default function RatesPage() {
                   </li>
                 ))}
               </ul>
+              <p className="text-sm text-slate-500 mt-6">
+                Day-trip guests take the ferry from Providenciales — see{" "}
+                <Link href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</Link>{" "}
+                for times and the {tripFacts.ferryFareRoundTrip} round trip fare. Guests are met at the Sandy Point ferry and taken to the boats.
+              </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link href="/deposit" className="btn-primary">Book Guided Day</Link>
                 <Link href="/fishing" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">See Fishing Areas</Link>
+                <Link href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</Link>
               </div>
             </div>
 
@@ -273,7 +279,7 @@ export default function RatesPage() {
                   <strong className="text-foreground">Additional Days:</strong>
                   <ul className="mt-2 space-y-1 text-slate-600">
                     <li>Extra guided day: <strong>$1,050/day</strong> (per boat)</li>
-                    <li>Extra kayak-access day: <strong>$110/person/day</strong></li>
+                    <li>Extra kayak-access day: <strong>{tripFacts.extraSelfGuidedDayPrice}/person/day</strong></li>
                   </ul>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-4">

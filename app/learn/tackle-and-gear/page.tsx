@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
   title: "Bonefish Tackle & Gear — Turks & Caicos",
@@ -29,6 +31,13 @@ export const metadata: Metadata = {
 export default function TackleAndGearPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+          { name: "Tackle & Gear", path: "/learn/tackle-and-gear/" },
+        ])}
+      />
       <PageHero
         title="Tackle & Gear"
         subtitle="A practical guide to rods, reels, leaders, flies, footwear, and what to bring for fishing Bottle Creek and the nearby North Caicos flats."

@@ -126,6 +126,26 @@ export const guestReviews: GuestReview[] = [
   },
 ];
 
+export const tripFacts = {
+  ferryFareRoundTrip: "$70",
+  firstFerry: "7:30am",
+  returnFerry: "4:30pm",
+  sundayFirstFerry: "8:00am",
+  sundayReturnFerry: "4:30pm",
+  extraSelfGuidedDay: "$110 per person per day",
+  extraSelfGuidedDayPrice: "$110",
+  lodgeSeason: "2026/27",
+};
+
+export const planTripLinks: NavItem[] = [
+  { label: "Getting Here", href: "/travel" },
+  { label: "Tackle & Gear", href: "/learn/tackle-and-gear" },
+  { label: "Bonefish Flies", href: "/learn/bonefish-flies" },
+  { label: "What to Wear", href: "/what-to-wear-bonefishing" },
+  { label: "Seasons", href: "/learn/seasons" },
+  { label: "FAQ", href: "/faq" },
+];
+
 export const navItems: NavItem[] = [
   {
     label: "Fishing",
@@ -142,6 +162,11 @@ export const navItems: NavItem[] = [
       { label: "Fishing Kayaks", href: "/diy/fishing-kayaks", group: "After Guided Day" },
       { label: "Guided First", href: "/diy/guided-vs-diy", group: "After Guided Day" },
     ],
+  },
+  {
+    label: "Plan Your Trip",
+    href: "/travel",
+    children: planTripLinks,
   },
   { label: "Lodge", href: "/lodge" },
   { label: "Gallery", href: "/gallery" },
@@ -278,7 +303,18 @@ export const accommodations: Accommodation[] = [
 ];
 
 export const legacyRedirects: Record<string, string> = {
-  "/flyfishing-in-the-turks-and-caicos/": "/fishing",
+  "/flyfishing-in-the-turks-and-caicos/": "/learn/tackle-and-gear",
+  "/fishing.html": "/learn/tackle-and-gear",
+  "/diy-bonefishing-lodge-turks-caicos/": "/lodge",
+  "/flyfishing-for-bonefish-in-the-turks-and-caicos/": "/fishing",
+  "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/": "/fishing/bottle-creek",
+  "/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/": "/fishing/north-caicos",
+  "/about_us.html": "/",
+  "/awards.html": "/",
+  "/terms.html": "/",
+  "/links.html": "/",
+  "/calendar.html": "/learn/seasons",
+  "/contact_us.html": "/book",
   "/flyfishing-in-the-turks-and-caicos/north-caicos/": "/fishing/north-caicos",
   "/flyfishing-in-the-turks-and-caicos/bottle-creek/": "/fishing/bottle-creek",
   "/flyfishing-in-the-turks-and-caicos/east-baysouth-cays/": "/fishing/east-bay",

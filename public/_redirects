@@ -1,6 +1,12 @@
 # Cloudflare Pages redirects for the Next.js static export.
 # vercel.json redirects are not applied when output is `export`.
 # Static rules first, then dynamic splats. Destinations are canonical trailing-slash URLs (single hop, 301).
+#
+# www → apex is NOT supported here: Pages `_redirects` cannot match on hostname
+# (domain-level redirects are unsupported). Configure a Cloudflare Bulk Redirect
+# or Single Redirect in the dashboard:
+#   www.greatbonefishing.com → https://greatbonefishing.com (301, preserve path and query)
+#   plus a proxied DNS record for www.
 
 # --- WordPress leftover sitemaps ---
 /page-sitemap.xml /sitemap.xml 301
@@ -24,6 +30,12 @@
 /index.html / 301
 /links / 301
 /links/ / 301
+/links.html / 301
+/about_us.html / 301
+/awards.html / 301
+/terms.html / 301
+/contact_us.html /book/ 301
+/calendar.html /learn/seasons/ 301
 /hello-world / 301
 /hello-world/ / 301
 /twitter-test / 301
@@ -38,8 +50,16 @@
 /author/ / 301
 
 # --- Fishing (legacy WordPress + earlier Next routes) ---
-/flyfishing-in-the-turks-and-caicos /fishing/ 301
-/flyfishing-in-the-turks-and-caicos/ /fishing/ 301
+# Old tackle guide (page title "Recommended tackle...") — not the fishing overview.
+/flyfishing-in-the-turks-and-caicos /learn/tackle-and-gear/ 301
+/flyfishing-in-the-turks-and-caicos/ /learn/tackle-and-gear/ 301
+/fishing.html /learn/tackle-and-gear/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos /fishing/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/ /fishing/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos /fishing/north-caicos/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/ /fishing/north-caicos/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek /fishing/bottle-creek/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/ /fishing/bottle-creek/ 301
 /flyfishing-in-the-turks-and-caicos/north-caicos /fishing/north-caicos/ 301
 /flyfishing-in-the-turks-and-caicos/north-caicos/ /fishing/north-caicos/ 301
 /flyfishing-in-the-turks-and-caicos/bottle-creek /fishing/bottle-creek/ 301
@@ -70,6 +90,8 @@
 /contact-us/ /book/ 301
 /bonefishing-lodge-turks-caicos /lodge/ 301
 /bonefishing-lodge-turks-caicos/ /lodge/ 301
+/diy-bonefishing-lodge-turks-caicos /lodge/ 301
+/diy-bonefishing-lodge-turks-caicos/ /lodge/ 301
 /accommodation /lodge/ 301
 /accommodation/ /lodge/ 301
 
@@ -103,6 +125,9 @@
 /flyfishing-in-the-turks-and-caicos/east-baysouth-cays/* /fishing/east-bay/ 301
 /flyfishing-in-the-turks-and-caicos/wading_for_bonefish/* /diy/ 301
 /flyfishing-in-the-turks-and-caicos/* /fishing/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/* /fishing/north-caicos/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/* /fishing/bottle-creek/ 301
+/flyfishing-for-bonefish-in-the-turks-and-caicos/* /fishing/ 301
 /why-the-turks-and-caicos-is-great-for-bonefishing/* /fishing/why-turks-caicos/ 301
 /offshore-fishing-in-the-turks-and-caicos/* /fishing/ 301
 /fly-fish-bonefish/* /fishing/ 301
@@ -112,6 +137,7 @@
 /book-a-trip/* /book/ 301
 /contact-us/* /book/ 301
 /bonefishing-lodge-turks-caicos/* /lodge/ 301
+/diy-bonefishing-lodge-turks-caicos/* /lodge/ 301
 /accommodation/* /lodge/ 301
 /last-chance/* /travel/ 301
 /transport-provo/* /travel/ 301

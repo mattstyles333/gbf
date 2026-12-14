@@ -3,6 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
+import JsonLd from "../components/JsonLd";
+import { tripFacts } from "../content";
+import { travelFaqItems, travelFaqSchema } from "../faqData";
+import { breadcrumbList } from "../schema";
 
 export const metadata: Metadata = {
   title: "Getting Here — Travel & Transport to North Caicos",
@@ -25,9 +29,16 @@ export const metadata: Metadata = {
   },
 };
 
+const travelBreadcrumbs = breadcrumbList([
+  { name: "Home", path: "/" },
+  { name: "Getting Here", path: "/travel/" },
+]);
+
 export default function TravelPage() {
   return (
     <>
+      <JsonLd data={travelBreadcrumbs} />
+      <JsonLd data={travelFaqSchema} />
       <PageHero
         title="Getting Here"
         subtitle="Everything you need to know about getting from Providenciales to our fishing operation on North Caicos."
@@ -51,9 +62,12 @@ export default function TravelPage() {
                   each day.
                 </p>
                 <p>
-                  Anglers coming from Providenciales typically catch the 7:30am ferry from
+                  Anglers coming from Providenciales typically catch the {tripFacts.firstFerry} ferry from
                   Leeward, arrive in North Caicos around 8:00am, and start the fishing day from there.
-                  The trip runs about 8am to 2pm and still leaves time to make the return ferry comfortably.
+                  The trip runs about 8am to 2pm and still leaves time to make the {tripFacts.returnFerry} return ferry comfortably.
+                </p>
+                <p>
+                  Guests are met at the Sandy Point ferry and taken to the boats.
                 </p>
               </div>
 
@@ -71,7 +85,7 @@ export default function TravelPage() {
                   </div>
                   <div className="flex gap-3">
                     <span className="font-semibold text-foreground w-28 shrink-0">Cost</span>
-                    <span className="text-slate-600">$70 round trip</span>
+                    <span className="text-slate-600">{tripFacts.ferryFareRoundTrip} round trip</span>
                   </div>
                   <div className="flex gap-3">
                     <span className="font-semibold text-foreground w-28 shrink-0">Reservations</span>
@@ -90,9 +104,9 @@ export default function TravelPage() {
                 <div className="space-y-4">
                   {[
                     { time: "7:30 AM", desc: "Catch ferry from Leeward, Providenciales" },
-                    { time: "8:00 AM", desc: "Arrive North Caicos — fishing day starts" },
+                    { time: "8:00 AM", desc: "Arrive Sandy Point — met at the ferry and taken to the boats" },
                     { time: "2:00 PM", desc: "Head back to the dock" },
-                    { time: "3:00 or 4:30 PM", desc: "Ferry back to Providenciales" },
+                    { time: "4:30 PM", desc: "Ferry back to Providenciales" },
                   ].map((step, i) => (
                     <div key={i} className="flex gap-4">
                       <div className="text-sm font-bold text-ocean-600 w-24 shrink-0 pt-0.5">
@@ -107,8 +121,9 @@ export default function TravelPage() {
               {/* Notes */}
               <div className="mt-6 text-sm text-amber-600 bg-amber-50 border border-amber-100 rounded-lg p-4">
                 <strong>Note:</strong> The ferry service runs Monday–Saturday. Sunday and
-                holiday schedules differ — first ferry departs at 8:00am with a return at
-                4:30pm. Always check the current schedule before booking flights.
+                holiday schedules differ — first ferry departs at {tripFacts.sundayFirstFerry} with a return at{" "}
+                {tripFacts.sundayReturnFerry}. Always check the current schedule before booking flights.
+                {/* TODO: Add the official ferry operator name and timetable URL once Matt confirms them. Do not guess. */}
               </div>
             </div>
 
@@ -150,6 +165,25 @@ export default function TravelPage() {
                 </Link>
               </div>
             </div>
+          </div>
+
+          <div className="max-w-4xl mx-auto mt-16">
+            <h2 className="text-3xl font-bold mb-3">Travel FAQ</h2>
+            <p className="text-slate-500 mb-8">
+              Quick answers about the Providenciales–North Caicos ferry for day-trip and lodge guests.
+            </p>
+            <div className="space-y-5">
+              {travelFaqItems.map((item) => (
+                <div key={item.question} className="card p-6 sm:p-8">
+                  <h3 className="text-xl font-bold mb-3">{item.question}</h3>
+                  <p className="text-slate-500 leading-relaxed">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-sm text-slate-500 mt-6">
+              More trip-planning answers are on the{" "}
+              <Link href="/faq" className="text-ocean-700 font-semibold hover:underline">FAQ page</Link>.
+            </p>
           </div>
         </div>
       </section>

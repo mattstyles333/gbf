@@ -28,12 +28,87 @@
     },
     {
       "source": "/flyfishing-in-the-turks-and-caicos/",
-      "destination": "/fishing/",
+      "destination": "/learn/tackle-and-gear/",
       "permanent": true
     },
     {
       "source": "/flyfishing-in-the-turks-and-caicos",
+      "destination": "/learn/tackle-and-gear/",
+      "permanent": true
+    },
+    {
+      "source": "/fishing.html",
+      "destination": "/learn/tackle-and-gear/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/",
       "destination": "/fishing/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos",
+      "destination": "/fishing/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/",
+      "destination": "/fishing/north-caicos/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos",
+      "destination": "/fishing/north-caicos/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/",
+      "destination": "/fishing/bottle-creek/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek",
+      "destination": "/fishing/bottle-creek/",
+      "permanent": true
+    },
+    {
+      "source": "/diy-bonefishing-lodge-turks-caicos/",
+      "destination": "/lodge/",
+      "permanent": true
+    },
+    {
+      "source": "/diy-bonefishing-lodge-turks-caicos",
+      "destination": "/lodge/",
+      "permanent": true
+    },
+    {
+      "source": "/about_us.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/awards.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/links.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/calendar.html",
+      "destination": "/learn/seasons/",
+      "permanent": true
+    },
+    {
+      "source": "/contact_us.html",
+      "destination": "/book/",
       "permanent": true
     },
     {
@@ -399,6 +474,26 @@
     {
       "source": "/flyfishing-in-the-turks-and-caicos/:path*",
       "destination": "/fishing/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/:path*",
+      "destination": "/fishing/north-caicos/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/:path*",
+      "destination": "/fishing/bottle-creek/",
+      "permanent": true
+    },
+    {
+      "source": "/flyfishing-for-bonefish-in-the-turks-and-caicos/:path*",
+      "destination": "/fishing/",
+      "permanent": true
+    },
+    {
+      "source": "/diy-bonefishing-lodge-turks-caicos/:path*",
+      "destination": "/lodge/",
       "permanent": true
     },
     {
