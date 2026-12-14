@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
   title: "Bonefish Flies — Best Patterns for Turks & Caicos",
@@ -27,6 +29,13 @@ export const metadata: Metadata = {
 export default function BonefishFliesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Learn", path: "/learn/" },
+          { name: "Bonefish Flies", path: "/learn/bonefish-flies/" },
+        ])}
+      />
       <PageHero
         title="Bonefish Flies"
         subtitle="The best fly patterns for bonefishing in the Turks & Caicos — and when to use each one."

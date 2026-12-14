@@ -3,7 +3,7 @@ import Image from "next/image";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import LodgeGallery from "./LodgeGallery";
-import { siteConfig } from "../content";
+import { siteConfig, tripFacts } from "../content";
 
 const lodgeImages = [
   { src: "/images/gbf/Bonefish-Fishing-Lodge.jpg", alt: "Bonefish Lodge exterior on Bottle Creek", title: "Waterfront lodge exterior" },
@@ -97,7 +97,7 @@ export default function LodgePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <p className="text-ocean-600 font-semibold uppercase tracking-widest text-sm mb-3">
-                Lodge 2026/7 season
+                {tripFacts.lodgeSeason} season
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-5">
                 Right Across From the Flats
@@ -226,16 +226,21 @@ export default function LodgePage() {
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    Additional kayak-access day: <strong>$110/person/day</strong>
+                    Additional kayak-access day: <strong>{tripFacts.extraSelfGuidedDayPrice}/person/day</strong>
                   </li>
                 </ul>
                 <h3 className="font-bold mb-3 mt-6">Minimum Stay</h3>
                 <p className="text-sm text-slate-600">Three nights minimum.</p>
               </div>
             </div>
+            <p className="text-sm text-slate-500 mt-6">
+              Lodge guests arriving by ferry from Providenciales are met at Sandy Point.
+              See <a href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</a> for ferry times and the {tripFacts.ferryFareRoundTrip} round trip fare.
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href="/deposit" className="btn-primary">Book This Package</a>
               <a href="/rates" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Compare Rates</a>
+              <a href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</a>
             </div>
           </div>
 

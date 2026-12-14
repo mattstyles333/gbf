@@ -68,8 +68,8 @@ export default function GuidedDayPage() {
               <div className="space-y-4 text-slate-500 leading-relaxed">
                 <p>
                   The day usually starts around <strong>8am</strong>. We fish until around <strong>2pm</strong>,
-                  which keeps the day productive without forcing a rushed return and usually allows guests coming from Provo
-                  to get back on the <strong>4:00pm ferry</strong>.
+                  which keeps the day productive without forcing a rushed return and allows guests coming from Provo
+                  to get back on the <strong>4:30pm ferry</strong>.
                 </p>
                 <p>
                   In many cases we like to begin by wading and sight-fishing first, with Darrel right by your side in calf-deep
@@ -92,7 +92,7 @@ export default function GuidedDayPage() {
                   "Wade and sight-fish with Darrel beside you",
                   "Shift to skiff water if needed",
                   "Back around 2pm",
-                  "Timed for the 4:00pm ferry return when needed",
+                  "Timed for the 4:30pm ferry return when needed",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="text-ocean-500 mt-0.5">•</span>
@@ -140,6 +140,7 @@ export default function GuidedDayPage() {
             <div className="flex flex-wrap gap-4">
               <Link href="/rates#guided" className="btn-primary">Guided Day Rates</Link>
               <Link href="/deposit" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Book a Guided Day</Link>
+              <Link href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</Link>
               <Link href="/learn/tackle-and-gear" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Tackle &amp; Gear</Link>
             </div>
           </div>

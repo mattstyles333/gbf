@@ -1,3 +1,6 @@
+import { tripFacts } from "./content";
+import { faqPageJsonLd } from "./schema";
+
 export const faqItems = [
   {
     question: "What kind of trip should I book first?",
@@ -6,13 +9,15 @@ export const faqItems = [
   },
   {
     question: "What time does a guided trip run?",
-    answer:
-      "Guided trips typically run from 8am to about 2pm and are timed so guests coming from Providenciales can usually make the 4:00pm ferry back.",
+    answer: `Guided trips typically run from 8am to about 2pm and are timed so guests coming from Providenciales can make the ${tripFacts.returnFerry} ferry back.`,
   },
   {
     question: "How much is the ferry from Providenciales to North Caicos?",
-    answer:
-      "The ferry is $70 round trip. It usually runs Monday through Saturday, while Sunday and holiday schedules differ, so always confirm the current schedule before booking flights.",
+    answer: `The ferry is ${tripFacts.ferryFareRoundTrip} round trip from Leeward, Providenciales to Sandy Point, North Caicos. The first ferry is ${tripFacts.firstFerry} Monday through Saturday; the return ferry is ${tripFacts.returnFerry}. It usually runs Monday through Saturday, while Sunday and holiday schedules differ, so always confirm the current schedule before booking flights.`,
+  },
+  {
+    question: "Where do you meet guests coming by ferry?",
+    answer: "Guests are met at the Sandy Point ferry and taken to the boats.",
   },
   {
     question: "Do I need my own tackle or flies?",
@@ -43,15 +48,33 @@ export const faqItems = [
 
 export const homepageFaqItems = faqItems.slice(0, 5);
 
-export const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqItems.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
+export const travelFaqItems = [
+  {
+    question: "How much is the ferry from Providenciales to North Caicos?",
+    answer: `The ferry from Leeward (Providenciales) to Sandy Point (North Caicos) is ${tripFacts.ferryFareRoundTrip} round trip. Reservations are not required.`,
+  },
+  {
+    question: "What time is the first ferry?",
+    answer: `The first ferry from Leeward is ${tripFacts.firstFerry} Monday through Saturday, arriving at North Caicos around 8:00am.`,
+  },
+  {
+    question: "What time is the return ferry?",
+    answer: `The return ferry from Sandy Point is ${tripFacts.returnFerry}. Guided trips typically run from 8am to about 2pm, which leaves time to make that ferry.`,
+  },
+  {
+    question: "Where do guests meet after the ferry?",
+    answer: "Guests are met at the Sandy Point ferry and taken to the boats.",
+  },
+  {
+    question: "Does the ferry run on Sundays and holidays?",
+    answer: `Sunday and holiday schedules differ — the first ferry is ${tripFacts.sundayFirstFerry} with a return at ${tripFacts.sundayReturnFerry}. Always check the current schedule before booking flights.`,
+  },
+  {
+    question: "How do I get from the airport to the ferry?",
+    answer:
+      "Providenciales (PLS) is the main international gateway. Grace Bay is about 15–20 minutes from the airport, and the Leeward ferry terminal is a further 10 minutes from central Grace Bay.",
+  },
+];
+
+export const faqSchema = faqPageJsonLd(faqItems);
+export const travelFaqSchema = faqPageJsonLd(travelFaqItems);

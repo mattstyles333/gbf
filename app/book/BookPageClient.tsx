@@ -334,6 +334,9 @@ function BookPageContent({ sent }: { sent: boolean }) {
                   <Link href="/rates#diy-options" className="text-ocean-700 font-semibold hover:underline text-sm">
                     Kayak access
                   </Link>
+                  <Link href="/travel" className="text-ocean-700 font-semibold hover:underline text-sm">
+                    Getting Here
+                  </Link>
                 </div>
               </div>
 
