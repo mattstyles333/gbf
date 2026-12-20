@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { siteConfig } from "../content";
+import { site as siteConfig } from "@/lib/site";
 
 declare global {
   interface Window {

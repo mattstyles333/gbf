@@ -21,7 +21,7 @@ export function Hero() {
           <p className="mt-4 max-w-[54ch] text-lg text-pretty lg:text-xl">
             Four nights on Bottle Creek and one guided day with Darrel. ${trip.allInUsd.toLocaleString("en-US")} per angler with tax, based on two sharing.
           </p>
-          <p className="mt-2 max-w-[54ch]">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
+          <p className="mt-2 max-w-[48ch]">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
           <div className="mt-6 mb-3 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Button asChild className="border border-ocean-200"><Link href="/book/">Check my dates</Link></Button>
             <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
