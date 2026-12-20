@@ -7,7 +7,7 @@ export function OfferCard({ offer, bonus }: { offer: Offer; bonus?: React.ReactN
     <Card
       data-offer={offer.id}
       className={`grid row-span-7 grid-rows-subgrid gap-4 p-6 shadow-none ${
-        offer.featured ? "border-primary max-lg:order-first" : ""
+        offer.featured ? "border-foreground max-lg:order-first" : ""
       }`}
     >
       <h3>{offer.name}</h3>

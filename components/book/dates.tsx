@@ -42,8 +42,8 @@ export function Dates({ stay, lodge, day, update, blur }: {
       <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
         <label className="flex min-h-11 cursor-pointer items-center gap-3">
           <Switch.Root checked={stay.flexible} onCheckedChange={flexible => update({ flexible })}
-            className="w-12 rounded-full border border-input bg-card p-1 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-primary">
-            <Switch.Thumb className="block size-5 rounded-full bg-primary transition-transform data-[state=checked]:translate-x-[18px] data-[state=checked]:bg-card" />
+            className="w-12 rounded-full border border-input bg-card p-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[state=checked]:bg-foreground">
+            <Switch.Thumb className="block size-5 rounded-full bg-foreground transition-transform data-[state=checked]:translate-x-[18px] data-[state=checked]:bg-card" />
           </Switch.Root>
           My dates are flexible
         </label>
