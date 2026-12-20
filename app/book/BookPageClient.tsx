@@ -18,12 +18,12 @@ const validationStep = { trip: 1, dates: 2, experience: 3, name: 4, email: 4, ph
 type Field = keyof typeof validationStep;
 const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-primary has-checked:border-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 
-function Planner({ source }: { source: string }) {
+function Planner({ source, confirmed }: { source: string; confirmed: boolean }) {
   const [d, setDraft] = useState(() => restore(source));
   const [touched, setTouched] = useState<Field[]>([]);
   const [failure, setFailure] = useState("");
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"restored" | "just-sent" | null>(confirmed ? "restored" : null);
   const locked = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = d;
@@ -43,6 +43,9 @@ function Planner({ source }: { source: string }) {
   }, [step, sent]);
 
   function update(change: Partial<Draft>) {
+    if (change.trip && source && source !== change.trip) {
+      window.history.replaceState(null, "", "/book/");
+    }
     setDraft(previous => ({ ...previous, ...change }));
   }
   function go(step: number) {
@@ -76,7 +79,7 @@ function Planner({ source }: { source: string }) {
     const result = await submitEnquiry(fields, { honeypot });
     if (result.ok) {
       try { sessionStorage.removeItem(storageKey); } catch { /* Storage blocked. */ }
-      setSent(true);
+      setSent("just-sent");
       window.history.replaceState(null, "", "/book/?sent=1");
       return;
     }
@@ -88,7 +91,9 @@ function Planner({ source }: { source: string }) {
 
   if (sent) return (
     <div className="max-w-2xl space-y-6 break-words">
-      <h2 ref={heading} tabIndex={-1} className="outline-none">Thanks, {fields.name.split(/\s/)[0]}. We&apos;ll reply to {fields.email} with tide windows for your dates.</h2>
+      <h2 ref={heading} tabIndex={-1} className="outline-none">{sent === "just-sent"
+        ? `Thanks, ${fields.name.split(/\s/)[0]}. We'll reply to ${fields.email} with tide windows for your dates.`
+        : "Thanks. We’ll reply by email with tide windows for your dates."}</h2>
       <ol className="list-decimal space-y-4 pl-6">
         <li>We’ll email our recommendation and availability.</li>
         <li>Once we agree on dates, <a className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</a>. {payment.cancellation}</li>
@@ -124,17 +129,17 @@ function Planner({ source }: { source: string }) {
       </div>
     </div>
   );
-  const titles = ["Choose your trip", lodge ? "When will you arrive and leave?" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
+  const titles = ["Choose your trip", lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-14">
       <details className="group rounded-xl border border-border bg-card px-4 open:pb-4 lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium">
-          Your trip <span className="ml-auto text-sm">{estimate.startsWith("$") ? `${estimate} incl. tax` : "View summary"}</span>
+          Your trip <span className="ml-auto text-sm">{estimate.startsWith("$") ? `Estimate ${estimate} incl. tax` : "View summary"}</span>
           <ChevronDown className="size-4 group-open:rotate-180" />
         </summary>
         {summary}
       </details>
-      <form noValidate onSubmit={advance} className="min-w-0">
+      <form noValidate onSubmit={advance} className="min-w-0 max-lg:[&_:focus]:scroll-mb-24">
         <input type="text" name={HONEYPOT_FIELD_NAME} tabIndex={-1} autoComplete="off" hidden />
         <div className="mb-5">
           <p className="text-sm lg:hidden">Step {step} of 4 · {steps[step - 1]}</p>
@@ -152,17 +157,17 @@ function Planner({ source }: { source: string }) {
               const id = offer?.id ?? "unsure";
               const [name, detail] = offer?.name.split(": ") ?? ["Not sure yet"];
               return <label key={id} className={choice}>
-                {offer && <Photo src={photos[id]} alt="" width={160} height={120} sizes="(min-width: 768px) 144px, 76px"
+                {offer && <Photo src={photos[id]} alt="" priority width={160} height={120} sizes="(min-width: 768px) 144px, 76px"
                   className="h-24 w-[22%] shrink-0 rounded-lg object-cover md:h-28" />}
                 <span className="grow">
                   <span className="block font-heading text-lg font-bold leading-tight md:text-2xl">{name}</span>
                   {offer?.proposed && <span className="text-sm text-muted-foreground">Proposed</span>}
                   {offer && <>
-                    <span className="my-1 block text-sm text-muted-foreground">{detail ?? "Wade and pole · 8am to 2pm"}</span>
+                    <span className="my-1 block text-sm text-muted-foreground">{detail ?? "Wade and pole from a skiff"}</span>
                     <span className="text-sm"><strong className="text-base">{usd(offer.allInUsd)}</strong> {offer.priceUnit} incl. tax</span>
                   </>}
                 </span>
-                <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-5 shrink-0 accent-primary"
+                <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-6 shrink-0 accent-primary"
                   checked={d.trip === id} value={id} onChange={() => update({ trip: id, end: id === "day" || !offer ? "" : d.end })} />
               </label>;
             })}
@@ -187,7 +192,7 @@ function Planner({ source }: { source: string }) {
               className="grid grid-cols-3 gap-1 md:gap-2" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("experience"); }}>
               {experience.map(([value, detail], i) => (
                 <label key={value} className={`${choice} flex-col px-1 text-center text-sm md:text-base`}>
-                  <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-5 accent-primary" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
+                  <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-6 accent-primary" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
                   <strong>{["First time", "Some", "Experienced"][i]}</strong>
                   <span className="text-sm text-muted-foreground">{detail}</span>
                 </label>
@@ -233,5 +238,5 @@ function Planner({ source }: { source: string }) {
 export default function BookPageClient() {
   const params = useSearchParams();
   const source = offers.find(o => o.id === params.get("trip"))?.id ?? "";
-  return <Planner source={source} />;
+  return <Planner source={source} confirmed={params.get("sent") === "1"} />;
 }

@@ -14,9 +14,9 @@ export default function BookPage() {
   return (
     <Section className="py-6 lg:py-12">
       <h1 className="mb-4 lg:mb-8">Check my dates</h1>
-        <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
-          <BookPageClient />
-        </Suspense>
+      <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
+        <BookPageClient />
+      </Suspense>
     </Section>
   );
 }

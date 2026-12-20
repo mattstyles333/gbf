@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { format, parseISO } from "date-fns";
 import { Switch } from "radix-ui";
+import type { Modifiers } from "react-day-picker";
 import { Calendar } from "@/components/ui/calendar";
 
 export type Stay = { start: string; end: string; flexible: boolean };
@@ -22,9 +23,13 @@ export function Dates({ stay, lodge, day, update, blur }: {
   const iso = (date?: Date) => date ? format(date, "yyyy-MM-dd") : "";
   const today = new Date();
   const common = {
+    labels: {
+      labelDayButton: (date: Date, modifiers: Modifiers) =>
+        [format(date, "d MMMM yyyy, EEEE"), modifiers.today && "today", modifiers.selected && "selected"].filter(Boolean).join(", "),
+    },
     numberOfMonths: months, startMonth: today, defaultMonth: from,
     disabled: { before: today }, showOutsideDays: false,
-    className: "mx-auto p-0 [--cell-size:min(11vw,44px)] md:[--cell-size:44px] lg:[--cell-size:min(3.8vw,44px)]",
+    className: "mx-auto p-0 [--cell-size:min(11.3vw,44px)] md:[--cell-size:44px] lg:[--cell-size:min(3.8vw,44px)]",
   };
   return (
     <div onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) blur(); }}>

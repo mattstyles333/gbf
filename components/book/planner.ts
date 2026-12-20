@@ -22,8 +22,8 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export function restore(source: string): Draft {
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-    if (saved && (!source || saved.source === source)) return saved.draft;
-    if (saved) return { ...saved.draft, trip: source, step: 2, end: "" };
+    if (saved && (!source || (saved.source === source && saved.draft.trip === source))) return saved.draft;
+    if (saved) return { ...saved.draft, trip: source, step: 2, end: source === "day" ? "" : saved.draft.end };
   } catch { /* Storage may be unavailable. */ }
   return { ...blank, trip: source, step: source ? 2 : 1 };
 }
