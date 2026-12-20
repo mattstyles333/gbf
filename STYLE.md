@@ -34,7 +34,7 @@
    soft shadow for lifted media. Round buttons fully.
 
 8. **Motion.** Darken on hover and press. Slide the menu in on request.
-   Keep the still photograph for reduced motion.
+   Keep the hero still so the angler and fish stay in view.
 
 9. **Never.** No kids’ beach club, neon, resort gold or competing coral badges.
 
