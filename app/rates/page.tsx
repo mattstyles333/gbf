@@ -11,6 +11,7 @@ import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { OfferCard } from "@/components/site/offer-card";
+import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
@@ -54,7 +55,7 @@ export default function RatesPage() {
                 }
                 className="absolute top-0 scroll-mt-24"
               />
-              <OfferCard offer={offer} />
+              <OfferCard offer={offer} bonus={offer.featured && <LaunchBonus />} />
             </div>
           ))}
         </div>

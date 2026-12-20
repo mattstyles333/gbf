@@ -14,6 +14,21 @@ export interface Area {
   imageUrl: string;
 }
 
+export const launchOffer = {
+  id: "launch-2027",
+  proposed: true,
+  deadline: "2027-01-31",
+  appliesTo: ["flats-trip", "flats-week"],
+  headline: "2027 launch bonus",
+  lead: "Book a Bottle Creek Flats Trip or Flats Week for 2027 by 31 January 2027",
+  bonuses: [
+    "Darrel’s Bottle Creek fly box, with local patterns to keep.",
+    "A stocked fridge for your first night, with breakfast basics and cold drinks.",
+    "Your tide plan before you fly, with each day’s best windows.",
+    "Photos of your fish from your guided day.",
+  ],
+} as const;
+
 export const tripAdvisorUrl =
   "https://www.tripadvisor.com/Attraction_Review-g656907-d12094913-Reviews-The_Great_Bonefishing_Company-North_Caicos_Turks_and_Caicos.html";
 

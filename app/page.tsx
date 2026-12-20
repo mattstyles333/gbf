@@ -3,6 +3,7 @@ import { Hero, poster } from "@/components/home/hero";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { OfferCard } from "@/components/site/offer-card";
+import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { Photo } from "@/components/site/photo";
 import { RatingLine } from "@/components/site/rating-line";
 import { ReviewQuote } from "@/components/site/review-quote";
@@ -73,7 +74,7 @@ export default function Home() {
         <p className="mt-4 max-w-[48ch]">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr] lg:[&>:nth-child(2)]:order-first">
           {[trip, ...offers.filter((offer) => !offer.featured)].map((offer) => (
-            <OfferCard key={offer.id} offer={offer} />
+            <OfferCard key={offer.id} offer={offer} bonus={offer.featured && <LaunchBonus />} />
           ))}
           <div className="mt-6 max-w-prose lg:col-start-2 lg:[&_li]:grid-cols-1 lg:[&_li_span]:col-auto">
             <h3>What’s included in the Bottle Creek Flats Trip</h3>
