@@ -6,64 +6,8 @@ import { Footer } from "@/components/site/footer";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { pageMetadata } from "@/lib/seo";
 import { site as siteConfig } from "@/lib/site";
-
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: siteConfig.name,
-  description:
-    "Guided bonefishing trips, waterfront lodge stays, and kayak access after local orientation on Bottle Creek in North Caicos, Turks & Caicos.",
-  url: siteConfig.baseUrl,
-  image: `${siteConfig.baseUrl}/images/gbf/cropped-fishing-along-the-mangroves.jpg`,
-  email: siteConfig.email,
-  telephone: [siteConfig.phoneUSA, siteConfig.phoneTCI],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Bottle Creek",
-    addressLocality: "North Caicos",
-    addressCountry: "TC",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "21.9162",
-    longitude: "-71.9200",
-  },
-  areaServed: [
-    {
-      "@type": "Place",
-      name: "North Caicos",
-    },
-    {
-      "@type": "Place",
-      name: "Turks and Caicos Islands",
-    },
-  ],
-  priceRange: "$$",
-  sameAs: [
-    "https://www.tripadvisor.com/Attraction_Review-g656907-d12094913-Reviews-The_Great_Bonefishing_Company-North_Caicos_Turks_and_Caicos.html",
-    "https://www.greatsailfishing.com/",
-  ],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${siteConfig.baseUrl}/#website`,
-  name: siteConfig.name,
-  alternateName: "Great Bonefishing Company",
-  url: siteConfig.baseUrl,
-};
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${siteConfig.baseUrl}/#organization`,
-  name: siteConfig.name,
-  url: siteConfig.baseUrl,
-  logo: `${siteConfig.baseUrl}/brand-icon-512.png`,
-  email: siteConfig.email,
-  telephone: siteConfig.phoneUSA,
-};
+import { JsonLd } from "@/components/site/json-ld";
+import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -102,22 +46,9 @@ export default function RootLayout({
       className={`${lora.variable} ${geist.variable}`}
     >
       <body className="min-h-screen flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
+        <JsonLd data={localBusinessSchema()} />
+        <JsonLd data={websiteSchema()} />
+        <JsonLd data={organizationSchema()} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
