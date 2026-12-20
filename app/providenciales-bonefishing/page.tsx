@@ -27,7 +27,7 @@ export const metadata = pageMetadata({
 const questions = [
   {
     q: "Can you go bonefishing on a day trip from Providenciales?",
-    a: `Yes. We meet you at Sandy Point and take you to the boat. Fishing ends around 2pm, in time for the ${ferry.return} ferry.`,
+    a: `Yes. We meet you at the ${ferry.to} ferry terminal and take you to the boat. Fishing ends around 2pm, in time for the ${ferry.return} ferry.`,
   },
   {
     q: "How much does a bonefishing guide cost in Turks and Caicos?",
@@ -56,7 +56,7 @@ export default function Provo() {
               From Grace Bay: {ferry.driveMinutes} minutes to Leeward, a {ferry.crossingMinutes}-minute ferry.
               Fish {fishingHours}, then take the {ferry.return} ferry back.
             </p>
-            <p className="mt-2 text-base">First ferry: {departures}. We meet you at Sandy Point. Tackle is included.</p>
+            <p className="mt-2 text-base">First ferry: {departures}. We meet you at the {ferry.to} ferry terminal. Tackle is included.</p>
           </AnswerBox>
         </div>
         <Button asChild><Link href={day.cta.href}>Check my dates</Link></Button>
@@ -71,7 +71,7 @@ export default function Provo() {
               {[
                 ["Grace Bay", "Allow about 10 minutes to drive to Leeward."],
                 ["7:30am", "Take the first ferry Monday to Saturday. The crossing takes about 30 minutes."],
-                ["Sandy Point", "We meet you and take you to the boat."],
+                [ferry.to, "We meet you and take you to the boat."],
                 ["8am–2pm", "Wade the flats or cast from the skiff. We finish around 2pm."],
                 [ferry.return, "Take the ferry back to Providenciales."],
               ].map(([time, text]) => (

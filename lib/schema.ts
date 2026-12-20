@@ -67,7 +67,7 @@ export function touristTripSchema(offer: Offer) {
       "@type": "ItemList",
       itemListElement: [
         `Leeward ferry, ${ferry.first} (${ferry.sunday} Sunday; holidays differ)`,
-        "Meet at Sandy Point, North Caicos",
+        `Meet at the ${ferry.to} ferry terminal on North Caicos`,
         "Guided flats fishing, usually 8am to about 2pm",
         `${ferry.return} ferry to Providenciales`,
       ].map((name, i) => ({

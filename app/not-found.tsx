@@ -1,3 +1,4 @@
+import { ferry } from "@/lib/site";
 import { Guide } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
 const description =
@@ -29,7 +30,7 @@ export default function NotFound() {
         ],
         [
           "Can I visit for a day?",
-          "Yes. Take the ferry from Leeward to Sandy Point.",
+          `Yes. Take the ferry from ${ferry.from} to ${ferry.to}, North Caicos.`,
         ],
         [
           "How do I check availability?",

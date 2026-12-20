@@ -18,7 +18,7 @@ import { addOns, ferry, fishingHours, gearPolicy, lodge, offers, payment, review
 
 const trip = offers.find(offer => offer.id === "day")!;
 const schema = touristTripSchema(trip);
-const itinerary = [ferry.from, ferry.to, "North Caicos flats", ferry.from];
+const itinerary = [ferry.from, `${ferry.to}, North Caicos`, "North Caicos flats", ferry.from];
 
 export const metadata = pageMetadata({
   title: "Turks & Caicos Bonefishing: Guided Day Trips from Providenciales",
@@ -31,13 +31,13 @@ export const metadata = pageMetadata({
 const departure = `The first ferry leaves Leeward at ${ferry.first} (${ferry.sunday} Sunday; holidays differ).`;
 const steps = [
   departure,
-  "We meet you at Sandy Point and take you to the skiff.",
+  `We meet you at the ${ferry.to} ferry terminal and take you to the skiff.`,
   `Wade and pole the flats with Darrel or another local guide. A typical day runs from ${fishingHours}.`,
   `Catch the ${ferry.return} ferry back to Providenciales in time for dinner.`,
 ];
 
 const questions = [
-  { q: "Can you go bonefishing on a day trip from Providenciales?", a: `Yes. We meet you at Sandy Point on North Caicos. A typical guided day runs from ${fishingHours}. Send your Provo dates and we’ll suggest a day based on tides and conditions.` },
+  { q: "Can you go bonefishing on a day trip from Providenciales?", a: `Yes. We meet you at the ${ferry.to} ferry terminal on North Caicos. A typical guided day runs from ${fishingHours}. Send your Provo dates and we’ll suggest a day based on tides and conditions.` },
   { q: "How much does a bonefishing guide cost in Turks and Caicos?", a: `Our guided day is $${trip.priceUsd} ${trip.priceUnit} plus ${addOns.taxPercent}% TCI tax. That’s $${trip.allInUsd} with tax, or ${trip.perAnglerNote}. ${trip.exclusions}` },
   { q: "What time is the ferry to North Caicos?", a: `${departure} The crossing takes about ${ferry.crossingMinutes} minutes. Return at ${ferry.return}. It’s $${ferry.roundTripUsd} round trip, no reservation needed.` },
   { q: "What should I bring on a bonefishing day?", a: gearPolicy },

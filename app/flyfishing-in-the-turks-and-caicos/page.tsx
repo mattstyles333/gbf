@@ -21,7 +21,7 @@ export default function FlyFishing() {
       title="Fly fishing in Turks & Caicos"
       image={image}
       alt="A bonefish tailing in shallow water"
-      answer={`Sight-fish for bonefish on the clear, hard-bottom flats of Bottle Creek. Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point. Winter is the best time for tailing fish. A guided day costs $${day.allInUsd} per boat for up to two anglers, including tax.`}
+      answer={`Sight-fish for bonefish on the clear, hard-bottom flats of Bottle Creek. Fly into Providenciales and take the ferry to North Caicos. We meet you at the ${ferry.to} ferry terminal. Winter is the best time for tailing fish. A guided day costs $${day.allInUsd} per boat for up to two anglers, including tax.`}
       faq={[
         {
           q: "Do I need to wade?",
@@ -60,7 +60,7 @@ export default function FlyFishing() {
         </p>
         <p>
           <strong>Providenciales.</strong> If you’re staying here, take the
-          ferry from Leeward to Sandy Point for a day on North Caicos. The round
+          ferry from Leeward to {ferry.to} for a day on North Caicos. The round
           trip costs ${ferry.roundTripUsd}.
         </p>
         <p>

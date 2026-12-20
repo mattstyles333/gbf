@@ -209,10 +209,22 @@ const guided = [
     line: "We match your dates to the tides before you book.",
   },
 ];
+export const ferry = {
+  from: "Leeward, Providenciales",
+  to: "Bellefield Landing",
+  driveMinutes: 10,
+  crossingMinutes: 30,
+  roundTripUsd: 70,
+  reservationRequired: false,
+  first: "7:30am Monday to Saturday",
+  sunday: "8:00am",
+  return: "4:30pm",
+  note: "Sunday and holiday times differ. Check before booking flights.",
+};
 const lodgeBenefits = [
   {
     removes: "Getting here",
-    line: "We meet you at the Sandy Point ferry. Transfers both ways are included.",
+    line: `Transfers to and from the ${ferry.to} ferry terminal are included.`,
   },
   {
     removes: "Reading new water",
@@ -246,18 +258,6 @@ const week = priced({
   includes: [{ line: "6 nights at the Bottle Creek lodge and 3 guided days in total.", proposed: true }, ...lodgeBenefits],
   proposed: true,
 });
-export const ferry = {
-  from: "Leeward, Providenciales",
-  to: "Sandy Point, North Caicos",
-  driveMinutes: 10,
-  crossingMinutes: 30,
-  roundTripUsd: 70,
-  reservationRequired: false,
-  first: "7:30am Monday to Saturday",
-  sunday: "8:00am",
-  return: "4:30pm",
-  note: "Sunday and holiday times differ. Check before booking flights.",
-};
 export const fishingHours = "8am to about 2pm";
 const cancellation = "If we call off your trip for weather, we refund your deposit. Otherwise the $175 deposit is non-refundable; any refund or change of dates is at our discretion.";
 export const offers: Offer[] = [
@@ -273,7 +273,7 @@ export const offers: Offer[] = [
     exclusions: "Not included: fishing licence $15/day; ferry $70 round trip from Providenciales; 3.5% fee if you pay the balance by card, PayPal or Venmo.",
     includes: [
       { removes: `About ${ferry.driveMinutes + ferry.crossingMinutes} minutes from Grace Bay`, line: `Allow ${ferry.driveMinutes} minutes for the drive to Leeward and ${ferry.crossingMinutes} minutes for the crossing, plus time to board.` },
-      { removes: "No North Caicos transfer to arrange", line: "We meet you at Sandy Point and take you to the boat." },
+      { removes: "No North Caicos transfer to arrange", line: `We meet you at the ${ferry.to} ferry terminal and take you to the boat.` },
       { removes: "Back for dinner", line: `Fish from ${fishingHours}, in time for the ${ferry.return} ferry.` },
       { removes: "Your best tide day", line: "Tell us your Provo dates and we’ll suggest a day based on tides and conditions." },
       { removes: "Gear on the boat", line: gearPolicy },

@@ -1,3 +1,4 @@
+import { ferry } from "@/lib/site";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/site/page-header";
@@ -101,7 +102,7 @@ export function Timeline() {
       ]}
     >
       <p>
-        <strong>Ferry arrival.</strong> We meet you at Sandy Point and take you
+        <strong>Ferry arrival.</strong> We meet you at the {ferry.to} ferry terminal and take you
         to the boats. Sunday’s first ferry leaves Providenciales at 8am. Check
         Sunday and holiday times before booking.
       </p>
