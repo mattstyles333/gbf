@@ -3,13 +3,16 @@ import { Hero, poster } from "@/components/home/hero";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { OfferCard } from "@/components/site/offer-card";
+import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { Photo } from "@/components/site/photo";
-import { RatingLine } from "@/components/site/rating-line";
+import { RatingSummary } from "@/components/reviews/rating-summary";
+import { FeaturedReview, ReviewCard } from "@/components/reviews/review-card";
+import { ReviewRail } from "@/components/reviews/review-rail";
 import { ReviewQuote } from "@/components/site/review-quote";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
 import { pageMetadata } from "@/lib/seo";
-import { offers, reviews, water } from "@/lib/site";
+import { gearPolicy, offers, payment, reviews, water } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Turks & Caicos Bonefishing on North Caicos — Great Bone Fishing",
@@ -27,15 +30,14 @@ const steps = [
 ];
 
 const questions = [
-  { q: "What does a trip cost with tax?", a: "The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day." },
+  { q: "What does a trip cost with tax?", a: `The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day. ${payment.cancellation}` },
   { q: "How do I get there from Provo?", a: "Take the ferry from Leeward to Sandy Point, where we meet you. It’s $70 round trip, no reservation needed. The first ferry leaves at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). Check times before booking flights." },
   { q: "Can I come if I’ve never caught a bonefish?", a: "Start with a guided day. Darrel can help you spot fish and work on your cast. Kayak fishing on your own is for experienced anglers after a guided day." },
-  { q: "Is fishing gear included?", a: "All tackle and equipment included. Fly gear hire $60 + tax." },
+  { q: "Is fishing gear included?", a: gearPolicy },
   { q: "When is the best time to see tailing bonefish?", a: "Winter: “The best time for tailing fish. Daytime temperatures in the 70s, night time in the 60s.”" },
 ];
 
 const trip = offers.find((offer) => offer.featured)!;
-const weather = trip.includes.find((item) => item.removes === "Weather rain-check");
 const review = (name: string) => reviews.find((item) => item.reviewer === name)!;
 const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 const split = "grid items-center gap-8 md:grid-cols-2 lg:gap-16";
@@ -45,18 +47,20 @@ export default function Home() {
     <div className="lg:text-lg [&_h2]:text-balance">
       <Hero />
       <Section>
-        <h2>What anglers say after a day with Darrel</h2>
-        <div className="mt-4"><RatingLine /></div>
-        <div className="my-8 grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <div className="[&_blockquote]:text-2xl">
-            <ReviewQuote review={review("Cullen H")} size="lg" />
+        <div className="mb-12 grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div className="grid gap-6">
+            <h2>What anglers say about fishing on North Caicos</h2>
+            <RatingSummary />
           </div>
-          <div className="grid gap-8">
-            <ReviewQuote review={review("tbarkerboston")} />
-            <ReviewQuote review={review("Mitch F")} />
+          <div role="group" aria-label={`Review 1 of ${reviews.length}`}>
+            <FeaturedReview review={review("Cullen H")} />
           </div>
         </div>
-        <Link className={link} href="/reviews/">Read all reviews</Link>
+        <ReviewRail link={<Link className={link} href="/reviews/">Read all reviews</Link>}>
+          {reviews.filter(item => item.reviewer !== "Cullen H").map((item, index) => (
+            <ReviewCard key={item.reviewer} review={item} rail label={`Review ${index + 2} of ${reviews.length}`} />
+          ))}
+        </ReviewRail>
       </Section>
       <Section ground="ocean">
         <h2>How the Flats Trip works</h2>
@@ -74,7 +78,7 @@ export default function Home() {
         <p className="mt-4 max-w-[48ch]">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr] lg:[&>:nth-child(2)]:order-first">
           {[trip, ...offers.filter((offer) => !offer.featured)].map((offer) => (
-            <OfferCard key={offer.id} offer={offer} />
+            <OfferCard key={offer.id} offer={offer} bonus={offer.featured && <LaunchBonus />} />
           ))}
           <div className="mt-6 max-w-prose lg:col-start-2 lg:[&_li]:grid-cols-1 lg:[&_li_span]:col-auto">
             <h3>What’s included in the Bottle Creek Flats Trip</h3>
@@ -121,7 +125,7 @@ export default function Home() {
         <div className="grid max-w-[48ch] gap-6">
           <h2>If the weather or the tides don’t cooperate</h2>
           <p>If your dates have poor tides, we’ll tell you before you pay a deposit.</p>
-          {weather && <p>{weather.line}</p>}
+          <p>{payment.cancellation}</p>
           <p>Two anglers per boat, never more.</p>
         </div>
       </Section>

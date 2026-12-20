@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Guide, Note, Timeline } from "@/components/fishing/guide";
 import { Photo } from "@/components/site/photo";
 import { OfferCard } from "@/components/site/offer-card";
-import { offers, water } from "@/lib/site";
+import { gearPolicy, offers, water } from "@/lib/site";
 const day = offers.find((offer) => offer.id === "day")!;
 import { pageMetadata } from "@/lib/seo";
 const image = "/images/gallery/sightfishing-for-bonefish.jpg";
@@ -129,6 +129,7 @@ export default function Fishing() {
           ["Bonefish flies", "/learn/bonefish-flies/"],
         ]}
       >
+        <p>{gearPolicy}</p>
         {gear.map((group) => (
           <div key={group.title}>
             <h3>{group.title}</h3>

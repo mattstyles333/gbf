@@ -6,7 +6,7 @@ import { site, water } from "@/lib/site";
 export const dynamic = "force-static";
 
 // These utility pages declare robots.index: false.
-const noIndex = new Set(["contact", "deposit", "payment-successful"]);
+const noIndex = new Set(["contact", "deposit", "payment-successful", "trip-planner"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = new Set<string>();

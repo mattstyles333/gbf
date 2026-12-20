@@ -1,6 +1,6 @@
 import { Guide, Notes } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
-import { ferry } from "@/lib/site";
+import { ferry, payment } from "@/lib/site";
 const description =
   "Ferry timetable and transfers from Providenciales to the flats of North Caicos.";
 export const metadata = pageMetadata({
@@ -33,6 +33,7 @@ export default function Page() {
           `Yes. The first Monday to Saturday ferry arrives around 8am. Head back to the dock around 2pm for the ${ferry.return} return.`,
         ],
         ["What about holidays?", ferry.note],
+        ["What if you cancel my fishing trip for weather?", payment.cancellation],
       ]}
     >
       <section className="space-y-4">
