@@ -26,9 +26,15 @@ export const metadata = pageMetadata({
   description: `A guided day on North Caicos costs ${usd(day.allInUsd)} for two with tax. Compare boat and lodge prices, ferry fares, licences, fly gear hire and payment options.`,
 });
 
-const comparison = ["day", "flats-trip", "flats-week"].map(
-  (id) => ({ ...offers.find((offer) => offer.id === id)!, featured: id === "day" }),
-);
+const comparison = [
+  { ...day, featured: true },
+  {
+    ...trip,
+    featured: false,
+    summary: "Stay on the water. Experienced flats anglers can fish from the lodge by kayak after the guided day. Kayak rental is included. You can also add guided days.",
+  },
+  { ...offers.find(({ id }) => id === "flats-week")!, featured: false },
+];
 
 export default function RatesPage() {
   return (
