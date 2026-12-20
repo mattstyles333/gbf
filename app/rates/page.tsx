@@ -30,7 +30,7 @@ export default function RatesPage() {
       <JsonLd data={catalog} />
       <PageHeader
         title="Trips and rates"
-        lead="Every price includes what it covers and the 12% Turks & Caicos tax. No surprises at the dock."
+        lead="See what each trip covers and what you’ll pay with 12% Turks & Caicos tax. No surprises at the dock."
       />
       <Section ground="paper">
         <h2 className="sr-only">Compare bonefishing trips</h2>
@@ -99,7 +99,9 @@ export default function RatesPage() {
                     )}
                   </th>
                   <td className="px-3">{usd(price)}</td>
-                  <td className="font-semibold">{usd(total)}</td>
+                  <td className="font-semibold">
+                    {total === null ? "—" : usd(total)}
+                  </td>
                 </tr>
               ))}
             </tbody>

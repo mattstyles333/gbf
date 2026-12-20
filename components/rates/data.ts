@@ -20,10 +20,17 @@ export const extras = [
     id: "diy-options",
   },
   { name: "Fly gear hire", price: addOns.flyGearUsd },
-  { name: "Fishing licence", unit: "per day", price: addOns.licencePerDayUsd },
+  {
+    name: "Fishing licence",
+    unit: "per day · government fee, no tax added",
+    price: addOns.licencePerDayUsd,
+    taxExempt: true,
+  },
 ].map((row) => ({
   ...row,
-  total: Math.round((row.price * (100 + addOns.taxPercent)) / 100),
+  total: row.taxExempt
+    ? null
+    : Math.round((row.price * (100 + addOns.taxPercent)) / 100),
 }));
 
 export const questions = [
@@ -37,7 +44,7 @@ export const questions = [
   },
   {
     q: "Do I need a licence?",
-    a: `Yes. A fishing licence costs ${usd(addOns.licencePerDayUsd)} per day before tax.`,
+    a: `Yes. The government fishing licence costs ${usd(addOns.licencePerDayUsd)} per day, with no tax added.`,
   },
   {
     q: "What's not included?",
