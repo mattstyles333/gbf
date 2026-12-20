@@ -15,6 +15,7 @@ export type EnquiryFields = {
   notes: string;
   nights?: number;
   estimate?: string;
+  launchBonus?: "yes";
 };
 
 function subjectFor(fields: EnquiryFields) {
@@ -115,6 +116,7 @@ export async function submitEnquiry(
         notes: fields.notes,
         nights: fields.nights,
         estimate: fields.estimate,
+        launchBonus: fields.launchBonus,
         botcheck: "",
       }),
       signal: controller.signal,
