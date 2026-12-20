@@ -1,193 +1,83 @@
-import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
-import PageHero from "../components/PageHero";
-import BookingCTA from "../components/BookingCTA";
-import GalleryMasonry from "./GalleryMasonry";
+import { Grid } from "@/components/gallery/grid";
+import { lodgeImages, prepare } from "@/components/gallery/photos";
+import { Section } from "@/components/site/section";
+import { CtaBand } from "@/components/site/cta-band";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Photo Gallery — Bonefishing in Turks & Caicos",
+  path: "/gallery/",
   description:
-    "Browse Great Bone Fishing photos from North Caicos: bonefish, flats, guided days, lodge views, and release moments.",
-  alternates: {
-    canonical: "/gallery/",
-  },
-  openGraph: {
-    title: "Photo Gallery — Bonefishing in Turks & Caicos",
-    description:
-      "Browse Great Bone Fishing photos from North Caicos: bonefish, flats, guided days, lodge views, and release moments.",
-    images: [
-      {
-        url: "/images/gallery/fishing-along-the-mangroves.jpg",
-        width: 2000,
-        height: 1500,
-        alt: "Bonefishing along the mangroves in North Caicos",
-      },
-    ],
-  },
+    "See the North Caicos flats from the skiff, wade alongside anglers and look inside the lodge on Bottle Creek.",
+  image: "/images/gallery/fishing-along-the-mangroves.jpg",
+});
+
+const captions = {
+  "derral-bonefish": "Darrel with a bonefish in shallow water.",
+  "fishing-along-the-mangroves": "The skiff follows the mangroves.",
+  "double-figure-bonefish": "An angler holds a bonefish just above the water.",
+  "calf-deep-wading-for": "Wading calf-deep across a pale flat.",
+  "beautiful-water": "Clear water off the bow.",
+  "another-school-size-bonefish": "A bonefish held above the shallows.",
+  "big-north-caicos-bonefish": "Two anglers lean over a North Caicos bonefish.",
+  "darel-bonefishing-on-the-flats": "Darrel holds a bonefish on the flats.",
+  "double-figure-bonefish-alt":
+    "An angler lifts a bonefish beside his fly rod.",
+  "east-bay-cay-flat": "A bonefish on the East Bay flat.",
+  "endless-flats": "Clouds stretch across the flats.",
+  "first-bone-of-the-day": "An angler on the flats with a bonefish.",
+  "gallery-capture-00": "An angler in blue holds a bonefish.",
+  "gallery-capture-01": "Anglers aboard the skiff.",
+  "gallery-capture-02": "Standing on the bow over turquoise water.",
+  "gallery-capture-05": "A bonefish in hand under a blue sky.",
+  "gallery-capture-06": "An angler with a bonefish at the bow.",
+  "gallery-capture-07": "The skiff in the distance across the flat.",
+  "gallery-capture-08": "A bonefish held out over the skiff.",
+  "gallery-capture-09": "A skiff tied alongside the dock.",
+  "gallery-capture-10": "An angler in blue on the North Caicos flats.",
+  "gentle-release": "A bonefish slips back into the water.",
+  "ideal-gear-for-bonefishing": "Rods and reels laid out on deck.",
+  "just-beautiful-bonefish": "An angler stands at the water’s edge.",
+  "last-release-of-the-day": "A bonefish blends into the bottom.",
+  "mangrove-roots": "An angler holds a fish near the mangroves.",
+  "my-first-bonefish": "An angler kneels with a bonefish.",
+  "north-caicos-flats-around": "A lone angler crosses the North Caicos flats.",
+  "not-the-biggest-but-beautiful": "An angler seated at the helm.",
+  "on-the-flats-of-the-turks": "A bonefish on the Turks & Caicos flats.",
+  "saw-this-guy-coming-from": "A bonefish held across the water.",
+  "sightfishing-for-bonefish": "Sight fishing from the skiff.",
+  "solo-on-the-flats-of": "Wading alone on the flats.",
+  "tailing-bonefish": "A bonefish tail breaks the surface.",
+  "the-great-bonefishing": "An angler holds a bonefish beside a rod.",
+  "the-release": "Hands guide a bonefish back into the water.",
+  "too-skinny-for-the-flats": "An angler with a fish in the shallows.",
+  "typical-flat-in-better": "Clouds over a shallow flat.",
+  "gallery-capture-03": "An angler in red on the flats.",
+  "gallery-capture-04": "An angler holds a fish beside the water.",
 };
 
-const galleryDir = path.join(process.cwd(), "public/images/gallery");
-
-const galleryTitleOverrides: Record<string, string> = {
-  "gallery-capture-00.jpg": "Angler on the Flats",
-  "gallery-capture-01.jpg": "North Caicos Water Color",
-  "gallery-capture-02.jpg": "Bonefish Release Moment",
-  "gallery-capture-03.jpg": "Shallow Water Stalk",
-  "gallery-capture-04.jpg": "Flats Edge Detail",
-  "gallery-capture-05.jpg": "Bonefish in Hand",
-  "gallery-capture-06.jpg": "Quiet Flat at Mid-Tide",
-  "gallery-capture-07.jpg": "Cruising Fish on the Bank",
-  "gallery-capture-08.jpg": "Wading Light on Bottle Creek",
-  "gallery-capture-09.jpg": "Skiff and Flats View",
-  "gallery-capture-10.jpg": "North Caicos Bonefish Detail",
-  "gallery-feature-01.jpg": "Great Bone Fishing Signature Image",
-  "great-bone-fishing-mark.jpg": "Great Bone Fishing Brand Mark",
-  "calf-deep-wading-for.jpg": "Calf-Deep Wading on the Flats",
-  "darel-bonefishing-on-the-flats.jpg": "Darel on the Flats",
-  "another-school-size-bonefish.jpg": "School-Size Bonefish",
-  "double-figure-bonefish-alt.jpg": "Double-Figure Bonefish",
-  "double-figure-bonefish.jpg": "Double-Figure Bonefish Close-Up",
-  "north-caicos-flats-around.jpg": "North Caicos Flats Panorama",
-  "photo0jpg.jpg": "Guided Day on Bottle Creek",
-  "mangrove-roots.jpg": "Mangrove Edge Detail",
-  "the-great-bonefishing.jpg": "Great Bone Fishing on the Water",
-  "too-skinny-for-the-flats.jpg": "Too Skinny for the Flats",
-  "saw-this-guy-coming-from.jpg": "Spotted This Fish Coming In",
-  "not-the-biggest-but-beautiful.jpg": "Not the Biggest, but Beautiful",
-};
-
-const galleryCategoryOverrides: Record<string, string> = {
-  "gallery-feature-01.jpg": "Brand",
-  "great-bone-fishing-mark.jpg": "Brand",
-  "gallery-capture-00.jpg": "Flats & Water",
-  "gallery-capture-01.jpg": "Flats & Water",
-  "gallery-capture-02.jpg": "Catch & Release",
-  "gallery-capture-03.jpg": "Flats & Water",
-  "gallery-capture-04.jpg": "Flats & Water",
-  "gallery-capture-05.jpg": "Bonefish",
-  "gallery-capture-06.jpg": "Flats & Water",
-  "gallery-capture-07.jpg": "Bonefish",
-  "gallery-capture-08.jpg": "Flats & Water",
-  "gallery-capture-09.jpg": "Flats & Water",
-  "gallery-capture-10.jpg": "Bonefish",
-  "mangrove-roots.jpg": "Flats & Water",
-  "calf-deep-wading-for.jpg": "Flats & Water",
-  "darel-bonefishing-on-the-flats.jpg": "Flats & Water",
-  "north-caicos-flats-around.jpg": "Flats & Water",
-  "photo0jpg.jpg": "Guided Days",
-  "the-great-bonefishing.jpg": "Guided Days",
-  "too-skinny-for-the-flats.jpg": "Bonefish",
-  "saw-this-guy-coming-from.jpg": "Bonefish",
-};
-
-function toTitle(name: string) {
-  if (galleryTitleOverrides[name]) return galleryTitleOverrides[name];
-  const base = name.replace(/\.[^.]+$/, "");
-  return base
-    .replace(/-/g, " ")
-    .replace(/\bjpg\b/gi, "")
-    .replace(/\bgbf\b/gi, "Great Bone Fishing")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (m) => m.toUpperCase());
-}
-
-function toCategory(name: string) {
-  if (galleryCategoryOverrides[name]) return galleryCategoryOverrides[name];
-  const value = name.toLowerCase();
-  if (value.includes("release")) return "Catch & Release";
-  if (value.includes("lodge") || value.includes("bedroom")) return "Lodge";
-  if (value.includes("wading") || value.includes("mangrove")) return "Flats & Water";
-  if (value.includes("flats") || value.includes("flat") || value.includes("water") || value.includes("mangroves") || value.includes("bay")) {
-    return "Flats & Water";
-  }
-  if (value.includes("day") || value.includes("guide") || value.includes("skiff")) return "Guided Days";
-  if (value.includes("gear")) return "Tackle";
-  return "Bonefish";
-}
-
-const galleryImages = fs
-  .readdirSync(galleryDir)
-  .filter((file) => /\.(jpg|jpeg|png|webp|gif)$/i.test(file))
-  .filter((file) => !["gallery-feature-01.jpg", "great-bone-fishing-mark.jpg"].includes(file))
-  .sort((a, b) => a.localeCompare(b))
-  .map((file, index) => ({
-    src: `/images/gallery/${file}`,
-    title: toTitle(file),
-    category: toCategory(file),
-    heightClass:
-      index % 7 === 0
-        ? "h-[20rem]"
-        : index % 7 === 1
-          ? "h-[28rem]"
-          : index % 7 === 2
-            ? "h-[24rem]"
-            : index % 7 === 3
-              ? "h-[18rem]"
-              : index % 7 === 4
-                ? "h-[26rem]"
-                : index % 7 === 5
-                  ? "h-[21rem]"
-                  : "h-[30rem]",
-  }));
-
-const lodgeGalleryImages = [
-  {
-    src: "/images/gbf/Bonefish-Fishing-Lodge.jpg",
-    title: "Waterfront lodge exterior",
-    category: "Lodge",
-    heightClass: "h-[24rem]",
-  },
-  {
-    src: "/images/gallery/lodge-bedroom-1.jpg",
-    title: "Private lodge bedroom",
-    category: "Lodge",
-    heightClass: "h-[20rem]",
-  },
-  {
-    src: "/images/gbf/Double-Room.jpg",
-    title: "Double room setup",
-    category: "Lodge",
-    heightClass: "h-[22rem]",
-  },
-  {
-    src: "/images/gbf/Lodge-Bath.jpg",
-    title: "Private bathroom",
-    category: "Lodge",
-    heightClass: "h-[18rem]",
-  },
-  {
-    src: "/images/gbf/Balcony.jpg",
-    title: "Deck and water views",
-    category: "Lodge",
-    heightClass: "h-[24rem]",
-  },
-];
-
-const allGalleryImages = [...lodgeGalleryImages, ...galleryImages];
-
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const images = await prepare([
+    ...Object.entries(captions).map(([name, alt]) => ({
+      src: `/images/gallery/${name}.jpg`,
+      alt,
+    })),
+    {
+      src: "/images/gallery/bottle-creek-aerial-map.png",
+      alt: "Bottle Creek seen from above.",
+    },
+    ...lodgeImages,
+  ]);
   return (
     <>
-      <PageHero
-        title="Photo Gallery"
-        subtitle="A look at the flats, fish, lodge, and daily moments that make North Caicos special."
+      <Section>
+        <h1 className="mb-8">North Caicos photo gallery</h1>
+        <Grid images={images} masonry />
+      </Section>
+      <CtaBand
+        heading="When can you fish Bottle Creek?"
+        lead="We’ll match your dates to the tides before you book."
       />
-      <section className="py-16 sm:py-20" style={{ background: "var(--background)" }}>
-        <div className="section-container">
-          <div className="max-w-3xl mb-10">
-            <p className="text-slate-600 text-lg leading-relaxed">
-              These images come from the fishery, the lodge, and days spent on the water around
-              Bottle Creek and the nearby flats and estuaries of North Caicos. Use them to get a better feel for the water,
-              the fish, and the style of trip we offer.
-            </p>
-          </div>
-
-          <GalleryMasonry images={allGalleryImages} />
-        </div>
-      </section>
-      <BookingCTA title="Seen Enough to Start Planning?" subtitle="Tell us the kind of trip you want and we&apos;ll recommend the right guided day or lodge setup for your dates." />
     </>
   );
 }
