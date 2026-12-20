@@ -11,7 +11,6 @@ type Picture = {
   alt: string;
   width: number;
   height: number;
-  preview?: string;
 };
 
 export function Grid({
@@ -44,7 +43,7 @@ export function Grid({
             : "grid grid-cols-2 gap-3 md:grid-cols-3"
         }
       >
-        {images.map(({ preview, ...photo }, i) => (
+        {images.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
@@ -58,8 +57,7 @@ export function Grid({
           >
             <Photo
               {...photo}
-              src={preview ?? photo.src}
-              priority={masonry && (i === 0 || photo.height > 1.7 * photo.width)}
+              priority={masonry && i === 0}
               sizes={
                 masonry
                   ? "(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"

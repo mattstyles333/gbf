@@ -29,8 +29,6 @@ const captions = {
   "gallery-capture-00": "An angler in blue holds a bonefish.",
   "gallery-capture-01": "Anglers aboard the skiff.",
   "gallery-capture-02": "Standing on the bow over turquoise water.",
-  "gallery-capture-03": "An angler in red on the flats.",
-  "gallery-capture-04": "An angler holds a fish beside the water.",
   "gallery-capture-05": "A bonefish in hand under a blue sky.",
   "gallery-capture-06": "An angler with a bonefish at the bow.",
   "gallery-capture-07": "The skiff in the distance across the flat.",
@@ -54,6 +52,8 @@ const captions = {
   "the-release": "Hands guide a bonefish back into the water.",
   "too-skinny-for-the-flats": "An angler with a fish in the shallows.",
   "typical-flat-in-better": "Clouds over a shallow flat.",
+  "gallery-capture-03": "An angler in red on the flats.",
+  "gallery-capture-04": "An angler holds a fish beside the water.",
 };
 
 export default async function GalleryPage() {
