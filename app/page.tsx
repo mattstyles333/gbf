@@ -20,17 +20,17 @@ export const metadata = pageMetadata({
 });
 
 const steps = [
-  "Fly into Providenciales and take the 7:30am ferry. We meet you at Sandy Point.",
+  "The first ferry leaves Leeward at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). We meet you at Sandy Point.",
   "Day one is guided with Darrel: the flats, the tides, the safe routes.",
-  "Then fish from the lodge by kayak whenever the tide is right.",
+  "Experienced flats anglers can then fish by kayak when the tide is right. Rental is included for the stay.",
   "Need more guiding? Add guided days.",
 ];
 
 const questions = [
   { q: "What does a trip cost with tax?", a: "The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day." },
-  { q: "How do I get there from Provo?", a: "Take the ferry from Leeward to Sandy Point, where we meet you. It’s $70 round trip, no reservation needed. The first ferry leaves at 7:30am Monday to Saturday and 8am Sunday. Check Sunday and holiday times before booking flights." },
+  { q: "How do I get there from Provo?", a: "Take the ferry from Leeward to Sandy Point, where we meet you. It’s $70 round trip, no reservation needed. The first ferry leaves at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). Check times before booking flights." },
   { q: "Can I come if I’ve never caught a bonefish?", a: "Start with a guided day. Darrel can help you spot fish and work on your cast. Kayak fishing on your own is for experienced anglers after a guided day." },
-  { q: "Is fishing gear included?", a: "All tackle and equipment are included on the guided day. Fly gear hire is $60 plus tax." },
+  { q: "Is fishing gear included?", a: "All tackle and equipment included. Fly gear hire $60 + tax." },
   { q: "When is the best time to see tailing bonefish?", a: "Winter: “The best time for tailing fish. Daytime temperatures in the 70s, night time in the 60s.”" },
 ];
 
@@ -71,17 +71,15 @@ export default function Home() {
       </Section>
       <Section ground="paper">
         <h2>Trips and prices, tax included</h2>
-        <p className="mt-4">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr]">
-          {offers.map((offer) => (
-            <div key={offer.id} className={offer.featured ? "[&>div]:border-primary [&_strong]:text-4xl" : undefined}>
-              <OfferCard offer={offer} />
-            </div>
+        <p className="mt-4 max-w-[48ch]">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr] lg:[&>:nth-child(2)]:order-first">
+          {[trip, ...offers.filter((offer) => !offer.featured)].map((offer) => (
+            <OfferCard key={offer.id} offer={offer} />
           ))}
-        </div>
-        <div className="mx-auto mt-12 max-w-3xl">
-          <h3>What’s included in the Bottle Creek Flats Trip</h3>
-          <ValueStack items={trip.includes} />
+          <div className="mt-6 max-w-prose lg:col-start-2 lg:[&_li]:grid-cols-1 lg:[&_li_span]:col-auto">
+            <h3>What’s included in the Bottle Creek Flats Trip</h3>
+            <ValueStack items={trip.includes} />
+          </div>
         </div>
       </Section>
       <Section>
@@ -111,7 +109,7 @@ export default function Home() {
       </Section>
       <Section>
         <h2>Wake up on the water</h2>
-        <p className="mt-4 max-w-prose">One- and two-bedroom units with air conditioning, a full kitchen and a deck over the creek. Kayaks launch from the property.</p>
+        <p className="mt-4 max-w-[48ch]">One- and two-bedroom units with air conditioning, a full kitchen and a deck over the creek. Kayaks launch from the property.</p>
         <div className="mt-8 mb-4 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4 [&_img]:size-full [&_img]:object-cover">
           <Photo src="/images/gbf/Balcony.jpg" width={640} height={427} className="col-span-2 md:row-span-2" alt="Lodge deck overlooking Bottle Creek" />
           <Photo src="/images/gbf/Lodge-Bedroom-1.jpg" width={6629} height={4417} alt="Bedroom at the Bottle Creek lodge" />
@@ -120,7 +118,7 @@ export default function Home() {
         <Link className={link} href="/lodge/">See the lodge</Link>
       </Section>
       <Section ground="paper">
-        <div className="grid max-w-prose gap-6">
+        <div className="grid max-w-[48ch] gap-6">
           <h2>If the weather or the tides don’t cooperate</h2>
           <p>If your dates have poor tides, we’ll tell you before you pay a deposit.</p>
           {weather && <p>{weather.line}</p>}
@@ -129,7 +127,7 @@ export default function Home() {
       </Section>
       <Section>
         <h2>Quick answers</h2>
-        <div className="mt-8 max-w-3xl">
+        <div className="mt-8 max-w-[48ch]">
           <div className="[@media(scripting:none)]:hidden"><FaqList items={questions} /></div>
           <noscript>
             {questions.map(({ q, a }) => <details key={q}><summary className="py-4">{q}</summary>{a}</details>)}
