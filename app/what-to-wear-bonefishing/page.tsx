@@ -4,7 +4,8 @@ const description =
   "A packing list for staying cool, spotting fish and protecting your feet on North Caicos.";
 export const metadata = pageMetadata({
   title: "What to Wear Bonefishing in Turks & Caicos: Gear Guide",
-  description,
+  description:
+    "Wear a light long-sleeved shirt and a hat on the Bottle Creek flats. Polarised sunglasses cut glare so you can track bonefish in shallow water.",
   path: "/what-to-wear-bonefishing/",
 });
 export default function Page() {

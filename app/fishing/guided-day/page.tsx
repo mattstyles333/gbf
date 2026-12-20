@@ -5,7 +5,7 @@ const title = "What to Expect on a Guided Bonefishing Day";
 export const metadata = pageMetadata({
   title,
   description:
-    "Meet Darrel and plan a day of wading and skiff fishing around Bottle Creek, timed for the ferry back to Providenciales.",
+    "Fish Bottle Creek by skiff and on foot from 8am to about 2pm, in time for the 4:30pm ferry to Providenciales. A guided day costs $784 for two with tax.",
   path: "/fishing/guided-day/",
   image,
 });

@@ -10,7 +10,7 @@ const image = "/images/gallery/sightfishing-for-bonefish.jpg";
 export const metadata = pageMetadata({
   title: "Guest Reviews — Bonefishing in Turks & Caicos",
   description:
-    "Read guest reviews of bonefishing with Darrel on North Caicos, from Google and Tripadvisor.",
+    "Read what guests say on Google and Tripadvisor about fishing with Darrel, a Bottle Creek local who has guided the North Caicos flats for decades.",
   path: "/reviews/",
   image,
 });

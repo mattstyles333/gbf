@@ -4,7 +4,8 @@ const description =
   "Compare the reach of a guided skiff with short kayak sessions on familiar water.";
 export const metadata = pageMetadata({
   title: "Guided Fishing or Kayak Access: Which Is Right for You?",
-  description,
+  description:
+    "Visiting from Providenciales? A guided day costs $784 for two with tax. Experienced anglers staying longer can fish by kayak after that first day.",
   path: "/diy/guided-vs-diy/",
 });
 export default function Page() {

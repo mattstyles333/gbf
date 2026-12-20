@@ -153,7 +153,8 @@ const articleSchema = {
 
 export const metadata = pageMetadata({
   title: pageTitle,
-  description: pageDescription,
+  description:
+    "A falling tide often makes bonefish easier to spot on the Bottle Creek flats. We help match your day trip from Providenciales to the tides.",
   path: "/fishing/tides/",
   image: "/images/gallery/bottle-creek-aerial-map.png",
 });

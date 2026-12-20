@@ -4,7 +4,8 @@ const description =
   "Compare weather, temperatures and bonefish activity across the four seasons on North Caicos.";
 export const metadata = pageMetadata({
   title: "Best Time to Bonefish in Turks & Caicos",
-  description,
+  description:
+    "Bonefish live in Turks & Caicos year-round. November through June brings the most consistent weather, and winter is best for tailing fish.",
   path: "/learn/seasons/",
 });
 export default function Page() {

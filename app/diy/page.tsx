@@ -4,7 +4,8 @@ const description =
   "How to reach the wading flats across from the lodge on Bottle Creek.";
 export const metadata = pageMetadata({
   title: "DIY Bonefishing in Turks & Caicos by Kayak",
-  description,
+  description:
+    "Experienced anglers can fish Bottle Creek by kayak after a guided day. Learn the tides and safe routes before launching from the lodge.",
   path: "/diy/",
 });
 export default function Page() {

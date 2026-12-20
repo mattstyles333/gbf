@@ -16,7 +16,8 @@ const balcony = lodgeImages.find((image) =>
 const trip = offers.find((offer) => offer.id === "flats-trip")!;
 export const metadata = pageMetadata({
   title: "Bonefishing Lodge in Turks & Caicos on Bottle Creek",
-  description: lodge.description,
+  description:
+    "Stay across from the flats on Bottle Creek, North Caicos. Each one- or two-bedroom unit has air conditioning, a full kitchen and a deck over the water.",
   path: "/lodge/",
   image: balcony.src,
 });

@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   title: "Photo Gallery — Bonefishing in Turks & Caicos",
   path: "/gallery/",
   description:
-    "See the North Caicos flats from the skiff, wade alongside anglers and look inside the lodge on Bottle Creek.",
+    "See photos of anglers wading the shallow flats of North Caicos, the view from a flats skiff and the inside of our lodge on Bottle Creek.",
   image: "/images/gallery/fishing-along-the-mangroves.jpg",
 });
 
