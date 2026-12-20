@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { site, nav } from "@/lib/site";
 import { Container } from "./section";
 import { RatingLine } from "./rating-line";
@@ -48,6 +49,7 @@ export function Footer() {
           </a>
         </address>
       </Container>
+      {process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL?.trim() && process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN?.trim() ? <ChatLauncher /> : null}
     </footer>
   );
 }
