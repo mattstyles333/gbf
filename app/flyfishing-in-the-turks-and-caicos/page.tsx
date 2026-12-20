@@ -1,7 +1,7 @@
 import { Guide, Note } from "@/components/fishing/guide";
 import Link from "next/link";
 import { Photo } from "@/components/site/photo";
-import { offers, addOns, ferry, payment } from "@/lib/site";
+import { offers, addOns, ferry, gearPolicy, payment } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 const image = "/images/gallery/tailing-bonefish.jpg";
@@ -37,7 +37,7 @@ export default function FlyFishing() {
         },
         {
           q: "Can I hire fly gear?",
-          a: `All tackle and equipment included. Fly gear hire $${addOns.flyGearUsd} + tax.`,
+          a: gearPolicy,
         },
         {
           q: "How much is a fishing licence?",
@@ -81,7 +81,7 @@ export default function FlyFishing() {
         </p>
         <p>
           <Link href="/book/">Send your dates.</Link>{" "}
-          We’ll check the tides before you pay a deposit.
+          We’ll check the tides before you book.
         </p>
       </Note>
       <section className="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-12">
@@ -95,7 +95,7 @@ export default function FlyFishing() {
         <div className="max-w-prose space-y-4">
           <h2>What tackle and flies do I need?</h2>
           <p className="text-lg">
-            All tackle and equipment included. Fly gear hire ${addOns.flyGearUsd} + tax.
+            {gearPolicy}
           </p>
           <div className="flex flex-wrap gap-x-6">
             <Link href="/learn/tackle-and-gear/">Rods, lines and leaders</Link>

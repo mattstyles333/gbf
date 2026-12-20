@@ -165,7 +165,7 @@ export default function BookPageClient() {
       <h2 role="status">Got it. We’ll reply with tide windows for your dates.</h2>
       <ol className="list-decimal space-y-3 pl-6">
         <li>We’ll email our recommendation and availability.</li>
-        <li>Once we agree on dates, <Link className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</Link> to hold them.</li>
+        <li>Once we agree on dates, <Link className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</Link> to hold them. {payment.cancellation}</li>
         <li>Book your flights and plan your <Link className="inline-block min-h-6 underline" href="/travel/">ferry crossing</Link>. No ferry reservation is needed.</li>
       </ol>
       <Button onClick={() => window.history.replaceState(null, "", "/book/")}>Send another</Button>

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Help } from "@/components/book/contact";
 import { Section } from "@/components/site/section";
 import { pageMetadata } from "@/lib/seo";
+import { payment } from "@/lib/site";
 import BookPageClient from "./BookPageClient";
 
 export const metadata = pageMetadata({
@@ -19,7 +20,13 @@ export default function BookPage() {
         <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
           <BookPageClient />
         </Suspense>
-        <Help />
+        <div className="space-y-8">
+          <Help />
+          <details>
+            <summary className="cursor-pointer py-3 font-medium">Deposit and cancellation terms</summary>
+            <p>{payment.cancellation}</p>
+          </details>
+        </div>
       </div>
     </Section>
   );

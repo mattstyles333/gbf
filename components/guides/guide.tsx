@@ -67,7 +67,7 @@ export function Guide({
       )}
       <CtaBand
         heading="Which dates suit the tides?"
-        lead="Tell us when you can fish. If your dates have poor tides, we’ll tell you before you pay a deposit."
+        lead="Tell us when you can fish. If your dates have poor tides, we’ll tell you before you book."
       />
     </>
   );
