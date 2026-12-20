@@ -25,14 +25,16 @@ export default function PlannerDialog({ close, complete }: { close: () => void; 
           previous.current?.focus({ preventScroll: true });
         }}>
         <DialogTitle className="pr-8 font-heading text-balance text-2xl leading-tight">
-          {done ? "Here’s your planner" : "Fishing Bottle Creek in 2027?"}
+          {done ? "Here’s your planner" : "Visiting Providenciales?"}
         </DialogTitle>
-        {!done && live && <p>{launchOffer.lead} for a fly box, a stocked fridge on arrival, a daily tide plan and photos of your fish.</p>}
         <DialogDescription className="text-base" aria-live="polite">
-          {!done ? "Get the free North Caicos trip planner: when to come, the tides, the flies, what it costs."
+          {!done ? "Get the free North Caicos trip planner (ferry times, tides, flies and what a day costs) and tell us your dates. We'll pick your best tide day."
             : state === "offline" ? "We couldn’t send your request. You can still open and print the planner."
             : live ? "We’ll be in touch about the 2027 bonus if you’d like it." : "Open and print your free North Caicos trip planner."}
         </DialogDescription>
+        {!done && live && launchOffer.appliesTo.includes("day") && (
+          <p>{launchOffer.dayLead} for photos of your fish and one of Darrel’s Bottle Creek flies to keep.</p>
+        )}
         {done ? (
           <Button asChild><Link href="/trip-planner/" autoFocus>Open the trip planner</Link></Button>
         ) : (
@@ -59,7 +61,7 @@ export default function PlannerDialog({ close, complete }: { close: () => void; 
             <Button disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send me the planner"}</Button>
           </form>
         )}
-        <Link className="flex min-h-11 items-center underline" href="/book/?trip=flats-trip" onClick={complete}>
+        <Link className="flex min-h-11 items-center underline" href="/book/?trip=day" onClick={complete}>
           Ready now? Check my dates
         </Link>
       </DialogContent>
