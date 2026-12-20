@@ -8,7 +8,7 @@ export async function submitPlanner(data: FormData) {
   const field = (key: string) => String(data.get(key) ?? "").trim();
   const accessKey = getWeb3FormsAccessKey();
   if (!accessKey || field(HONEYPOT_FIELD_NAME)) return false;
-  const name = field("name");
+  const name = field("name") || "Guest";
   const month = field("month") || "no month";
   try {
     const response = await fetch(WEB3FORMS_ENDPOINT, {
