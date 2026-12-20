@@ -23,8 +23,10 @@ export function OfferCard({ offer }: { offer: Offer }) {
         {offer.id === "flats-trip" && ", 2 sharing"}
         {offer.perAnglerNote && ` · ${offer.perAnglerNote}`}
       </p>
-      <p>{offer.summary}</p>
-      <p className="text-sm text-muted-foreground">{offer.exclusions}</p>
+      <p className="max-w-[49ch]">{offer.summary}</p>
+      <p className="max-w-[49ch] text-sm text-muted-foreground">
+        {offer.exclusions}
+      </p>
       <Button asChild variant={offer.featured ? "default" : "outline"}>
         <Link href={offer.cta.href}>{offer.cta.label}</Link>
       </Button>

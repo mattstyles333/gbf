@@ -6,7 +6,7 @@ export function CtaBand({ heading, lead }: { heading: string; lead: string }) {
   return (
     <Section ground="ocean">
       <h2>{heading}</h2>
-      <p className="mt-4 max-w-[54ch] text-lg">{lead}</p>
+      <p className="mt-4 max-w-[49ch] text-lg">{lead}</p>
       <div className="mt-8 flex flex-wrap items-center gap-6">
         <Button asChild className="border border-ocean-200">
           <Link href="/book/">Check my dates</Link>
