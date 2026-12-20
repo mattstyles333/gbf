@@ -110,9 +110,10 @@ export default function Home() {
                   </blockquote>
                 ))}
               </div>
-              <Photo src={`/images/gallery/${photo}.jpg`} alt={alt} width={800} height={600}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className={`aspect-[4/3] w-full object-cover ${index % 2 ? "md:order-first" : ""}`} />
+              <div className={index % 2 ? "md:order-first" : undefined}>
+                <Photo src={`/images/gallery/${photo}.jpg`} alt={alt} width={800} height={600}
+                  sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+              </div>
             </li>
           ))}
         </ol>

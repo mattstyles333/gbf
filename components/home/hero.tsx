@@ -36,9 +36,9 @@ export function Hero() {
         <p className="text-base font-semibold">Ferry at 7:30 from Leeward. Fishing at 8. Back on Provo by about 5.</p>
         <div>
           <p className="text-xl font-semibold leading-tight">${trip.allInUsd} a boat for two, tax included (${trip.allInUsd / 2} each).</p>
-          <p className="mt-1 text-sm text-muted-foreground">About $954 for two all in, with ferry and licences. Sundays the first ferry is 8:00am.</p>
+          <p className="mt-1 text-sm text-muted-foreground">About $954 for two all in, with ferry and licences. <span className="lg:block">Sundays the first ferry is 8:00am.</span></p>
         </div>
-        <div className="grid items-center gap-2 sm:grid-cols-[auto_1fr] sm:gap-4">
+        <div className="grid items-start gap-2 sm:grid-cols-[auto_1fr] sm:gap-4">
           <Button asChild><Link href={trip.cta.href}>{trip.cta.label}</Link></Button>
           <p className="text-sm">Tell us your Provo dates and we&apos;ll pick your best tide day. Nothing to pay now.</p>
         </div>
