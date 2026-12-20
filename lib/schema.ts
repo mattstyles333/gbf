@@ -1,4 +1,4 @@
-import { site, type Offer } from "@/lib/site";
+import { ferry, site, type Offer } from "@/lib/site";
 
 const home = `${site.baseUrl}/`;
 const organization = { "@id": `${home}#organization` };
@@ -56,11 +56,24 @@ export function websiteSchema() {
 
 export function touristTripSchema(offer: Offer) {
   if (offer.proposed) return null;
+  const day = offer.id === "day";
+  const price = day ? offer.priceUsd : offer.allInUsd;
   return {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
     name: offer.name,
-    provider: organization,
+    provider: day ? localBusinessSchema() : organization,
+    itinerary: day ? {
+      "@type": "ItemList",
+      itemListElement: [
+        `Leeward ferry, ${ferry.first} (${ferry.sunday} Sunday; holidays differ)`,
+        "Meet at Sandy Point, North Caicos",
+        "Guided flats fishing, usually 8am to about 2pm",
+        `${ferry.return} ferry to Providenciales`,
+      ].map((name, i) => ({
+        "@type": "ListItem", position: i + 1, name,
+      })),
+    } : undefined,
     description: offer.includes
       .filter(({ proposed }) => !proposed)
       .map(({ line }) => line)
@@ -68,9 +81,15 @@ export function touristTripSchema(offer: Offer) {
     offers: {
       "@type": "Offer",
       url: `${home}rates/`,
-      price: offer.allInUsd,
+      price,
       priceCurrency: "USD",
-      description: `${offer.priceUnit}, including 12% TCI tax`,
+      priceSpecification: day ? {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        unitText: "per boat, up to 2 anglers, plus 12% tax",
+      } : undefined,
+      description: day ? `$${offer.allInUsd} per boat including 12% TCI tax` : `${offer.priceUnit}, including 12% TCI tax`,
     },
   };
 }

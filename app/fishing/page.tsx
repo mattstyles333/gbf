@@ -7,9 +7,10 @@ const day = offers.find((offer) => offer.id === "day")!;
 import { pageMetadata } from "@/lib/seo";
 const image = "/images/gallery/sightfishing-for-bonefish.jpg";
 export const metadata = pageMetadata({
-  title: "Guided Bonefishing in Turks & Caicos with a Local Guide",
+  absoluteTitle: true,
+  title: "Turks & Caicos Fly Fishing Guides: Guided Bonefishing Days",
   description:
-    "Wade or cast from a flats skiff near Bottle Creek with a local guide. See the fishing areas, ferry schedule and price for two anglers.",
+    "Fish Bottle Creek with a local North Caicos guide. Wade or cast from a flats skiff from 8am to about 2pm. A guided day costs $784 for two with tax.",
   path: "/fishing/",
   image,
 });
@@ -51,10 +52,10 @@ const gear = [
 export default function Fishing() {
   return (
     <Guide
-      title="Guided bonefishing on North Caicos"
+      title="Guided bonefishing days with a local guide"
       image={image}
       alt="Sight-fishing on the North Caicos flats"
-      answer={`Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point. Darrel has guided the Bottle Creek flats for decades. We fish from 8am to about 2pm. A guided day costs $${day.allInUsd} per boat including tax, or ${day.perAnglerNote}.`}
+      answer={`Darrel, our primary guide, has fished the Bottle Creek flats with guests for decades. Wade or cast from a skiff from 8am to about 2pm. A boat costs $${day.allInUsd} for two with tax and tackle included. Send your dates to plan around the tides and the 4:30pm ferry.`}
       faq={[
         {
           q: "Can I fish from the bow?",
@@ -123,7 +124,7 @@ export default function Fishing() {
         </p>
       </Note>
       <Note
-        title="What tackle should I bring?"
+        title="What should I bring on a bonefishing day?"
         links={[
           ["Tackle, gear and footwear", "/learn/tackle-and-gear/"],
           ["Bonefish flies", "/learn/bonefish-flies/"],
@@ -142,11 +143,14 @@ export default function Fishing() {
         ))}
       </Note>
       <Note
-        title="How much is a guided day?"
-        links={[["What to expect on a guided day", "/fishing/guided-day/"]]}
+        title="How much does a bonefishing guide cost in Turks and Caicos?"
+        links={[
+          ["Day trip from Provo →", "/providenciales-bonefishing/"],
+          ["What to expect on a guided day", "/fishing/guided-day/"],
+        ]}
       >
         <div>
-          <OfferCard offer={day} />
+          <OfferCard offer={{ ...day, featured: true }} />
         </div>
       </Note>
     </Guide>

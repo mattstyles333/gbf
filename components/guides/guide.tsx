@@ -66,6 +66,7 @@ export function Guide({
         </Section>
       )}
       <CtaBand
+        secondary={{ href: "/providenciales-bonefishing/", label: "Day trip from Provo →" }}
         heading="Which dates suit the tides?"
         lead="Tell us when you can fish. If your dates have poor tides, we’ll tell you before you book."
       />

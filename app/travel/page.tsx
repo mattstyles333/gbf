@@ -2,7 +2,7 @@ import { Guide, Notes } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
 import { ferry, payment } from "@/lib/site";
 const description =
-  "Ferry timetable and transfers from Providenciales to the flats of North Caicos.";
+  "Take the ferry from Leeward to Sandy Point in about 30 minutes. See North Caicos ferry times and pickup details. Guided fishing is $784 for two with tax.";
 export const metadata = pageMetadata({
   title: "Getting to North Caicos from Providenciales (Ferry & Transfers)",
   description,
@@ -12,10 +12,11 @@ export default function Page() {
   return (
     <Guide
       title="Getting here"
-      lead={description}
+      lead="From Grace Bay to the North Caicos flats via Leeward."
       answer={`Fly into Providenciales (PLS) and take the ferry from ${ferry.from} to ${ferry.to}. The crossing takes about 30 minutes. The fare is $${ferry.roundTripUsd} round trip, with no reservation needed. We meet you at Sandy Point and take you to the boats. Guided fishing ends around 2pm.`}
       image={["gbf/Ferry.jpg", "Ferry between Providenciales and North Caicos"]}
       links={[
+        ["/providenciales-bonefishing/", "Plan a fishing day around the Provo ferry"],
         ["/lodge/#other-accommodation", "Accommodation options"],
         ["/faq/", "More trip questions"],
       ]}
@@ -37,7 +38,7 @@ export default function Page() {
       ]}
     >
       <section className="space-y-4">
-        <h2>When does the ferry leave?</h2>
+        <h2>What time is the ferry to North Caicos?</h2>
         <table className="w-full text-left">
           <thead>
             <tr>

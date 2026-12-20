@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnswerBox } from "@/components/site/answer-box";
 import {
   catalog,
   day,
@@ -20,12 +21,13 @@ import { addOns, offers, payment } from "@/lib/site";
 
 export const metadata = pageMetadata({
   path: "/rates/",
-  title: "Turks & Caicos Bonefishing Trips & Rates",
-  description: `Compare North Caicos bonefishing trips: ${usd(day.allInUsd)} per boat for a guided day or ${usd(trip.allInUsd)} per angler sharing for the lodge package, including tax.`,
+  absoluteTitle: true,
+  title: "Turks & Caicos Bonefishing Prices: Guided Day $700 a Boat",
+  description: `A guided day on North Caicos costs ${usd(day.allInUsd)} for two with tax. Compare boat and lodge prices, ferry fares, licences, fly gear hire and payment options.`,
 });
 
-const comparison = ["flats-trip", "day", "flats-week"].map(
-  (id) => offers.find((offer) => offer.id === id)!,
+const comparison = ["day", "flats-trip", "flats-week"].map(
+  (id) => ({ ...offers.find((offer) => offer.id === id)!, featured: id === "day" }),
 );
 
 export default function RatesPage() {
@@ -34,33 +36,42 @@ export default function RatesPage() {
       <JsonLd data={catalog} />
       <PageHeader
         title="Trips and rates"
-        lead="See what each trip covers and what you’ll pay with 12% Turks & Caicos tax. No surprises at the dock."
+        lead={`A guided day costs ${usd(day.allInUsd)} per boat with tax, or ${day.perAnglerNote}.`}
       />
       <Section ground="paper">
-        <h2 className="sr-only">Compare bonefishing trips</h2>
+        <h2 className="mb-4">How much does a bonefishing guide cost in Turks and Caicos?</h2>
+        <div className="mb-8">
+          <AnswerBox>
+            Pay {usd(day.priceUsd)} plus 12% tax ({usd(day.allInUsd)} for two) for a guided day with tackle included.
+            Fish from 8am to about 2pm, in time for the 4:30pm ferry to Provo.
+            Send your dates and we’ll help you choose a day.
+          </AnswerBox>
+        </div>
         <div className="relative grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr]">
           {comparison.map((offer) => (
             <div
               key={offer.id}
-              className={`relative lg:contents ${offer.id === "day" ? "lg:[&>*]:order-first" : ""}`}
+              className={`relative lg:contents ${offer.id === "flats-trip" ? "lg:[&>*]:order-first" : ""}`}
             >
               <span id={offer.id} className="absolute top-0 scroll-mt-24" />
               <span
                 id={
                   offer.id === "day"
                     ? "guided"
-                    : offer.featured
+                    : offer.id === "flats-trip"
                       ? "lodge-packages"
                       : undefined
                 }
                 className="absolute top-0 scroll-mt-24"
               />
-              <OfferCard offer={offer} bonus={offer.featured && <LaunchBonus />} />
+              <OfferCard offer={offer} bonus={offer.id === "flats-trip" && <LaunchBonus />} />
             </div>
           ))}
         </div>
         <p className="mt-6 max-w-[44ch]">
-          {day.includes[0].line} {day.includes[1].line}
+          <Link className="inline-flex min-h-11 items-center underline" href="/providenciales-bonefishing/">
+            See the day trip estimate with ferry and licences →
+          </Link>
         </p>
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           <h2>What’s included in the {trip.name}?</h2>
@@ -88,7 +99,7 @@ export default function RatesPage() {
                   Before tax
                 </th>
                 <th scope="col" className="pb-4">
-                  With {addOns.taxPercent}% tax
+                  Tax or total
                 </th>
               </tr>
             </thead>
@@ -105,7 +116,7 @@ export default function RatesPage() {
                   </th>
                   <td className="px-3">{usd(price)}</td>
                   <td className="font-semibold">
-                    {total === null ? "—" : usd(total)}
+                    {total}
                   </td>
                 </tr>
               ))}

@@ -2,7 +2,11 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Button } from "../ui/button";
 import { Section } from "./section";
-export function CtaBand({ heading, lead }: { heading: string; lead: string }) {
+export function CtaBand({ heading, lead, secondary }: {
+  heading: string;
+  lead: string;
+  secondary?: { href: string; label: string };
+}) {
   return (
     <Section ground="ocean">
       <h2>{heading}</h2>
@@ -11,6 +15,11 @@ export function CtaBand({ heading, lead }: { heading: string; lead: string }) {
         <Button asChild className="border border-ocean-200">
           <Link href="/book/">Check my dates</Link>
         </Button>
+        {secondary && (
+          <Link href={secondary.href} className="inline-flex min-h-11 items-center underline">
+            {secondary.label}
+          </Link>
+        )}
         <a
           href="tel:+13366550541"
           className="inline-flex min-h-11 items-center underline"

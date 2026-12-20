@@ -2,10 +2,13 @@ import { addOns, ferry, gearPolicy, offers, payment, site } from "@/lib/site";
 
 export const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 export const day = offers.find((offer) => offer.id === "day")!;
-export const trip = offers.find((offer) => offer.featured)!;
+export const trip = offers.find((offer) => offer.id === "flats-trip")!;
 
-const rows: { name: string; unit?: string; price: number; id?: string; taxExempt?: boolean }[] = [
-  ...addOns.guidedDays,
+const rows: { name: string; unit?: string; price: number; id?: string; total?: string }[] = [
+  ...addOns.guidedDays.map((row) => ({
+    ...row,
+    total: usd((row.price * (100 + addOns.taxPercent)) / 100),
+  })),
   {
     name: "Kayak day",
     unit: "per angler",
@@ -17,24 +20,22 @@ const rows: { name: string; unit?: string; price: number; id?: string; taxExempt
     name: "Fishing licence",
     unit: "per day · government fee, no tax added",
     price: addOns.licencePerDayUsd,
-    taxExempt: true,
+    total: "—",
   },
 ];
 export const extras = rows.map((row) => ({
   ...row,
-  total: row.taxExempt
-    ? null
-    : Math.round((row.price * (100 + addOns.taxPercent)) / 100),
+  total: row.total ?? `+${addOns.taxPercent}% tax`,
 }));
 
 export const questions = [
   {
     q: "How much does bonefishing in Turks & Caicos cost?",
-    a: `A guided day on North Caicos costs ${usd(day.priceUsd)} per boat, or ${usd(day.allInUsd)} with tax (${day.perAnglerNote}). The Bottle Creek Flats Trip includes four nights at the lodge and one guided day for ${usd(trip.priceUsd)} per angler sharing, or ${usd(trip.allInUsd)} with tax. ${payment.cancellation}`,
+    a: `A guided day on North Caicos costs ${usd(day.priceUsd)} per boat, or ${usd(day.allInUsd)} with tax (${day.perAnglerNote}). The Bottle Creek Flats Trip includes four nights and one guided day. It costs ${usd(trip.priceUsd)} per angler sharing, or ${usd(trip.allInUsd)} with tax.`,
   },
   {
     q: "Is the guided day per person or per boat?",
-    a: `The rate is ${day.priceUnit}. ${day.includes[0].line}`,
+    a: `The rate is ${day.priceUnit}. We meet you at Sandy Point and take you to the boat.`,
   },
   {
     q: "Do I need a licence?",
