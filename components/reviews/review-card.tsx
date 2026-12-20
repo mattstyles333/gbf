@@ -35,10 +35,13 @@ export function FeaturedReview({ review }: { review: Review }) {
 }
 
 export function ReviewCard({ review, rail = false, label }: { review: Review; rail?: boolean; label: string }) {
-  const Title = rail ? "h3" : "h2";
   return (
     <div role="group" aria-label={label} className={`grid gap-4 rounded-xl border bg-card p-6 text-base text-card-foreground ${rail ? "row-span-3 grid-rows-subgrid snap-start" : "break-inside-avoid"}`}>
-      <Title className="text-xl leading-tight">{review.highlight}</Title>
+      {rail ? (
+        <h3 className="text-xl leading-tight">{review.highlight}</h3>
+      ) : (
+        <p aria-hidden="true" className="font-heading text-xl leading-tight font-medium">“{review.highlight}”</p>
+      )}
       <div className="text-pretty text-muted-foreground"><Quote review={review} /></div>
       <div className="self-end pt-2"><Attribution review={review} /></div>
     </div>
