@@ -10,7 +10,8 @@ import { Photo } from "@/components/site/photo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { offers, payment, site } from "@/lib/site";
+import { BookingBonus, useLaunchBonus } from "@/components/offer/launch-bonus";
+import { launchOffer, offers, payment, site } from "@/lib/site";
 import { enquiryMailtoHref, getWeb3FormsAccessKey, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
 const steps = ["Trip", "Dates", "Group", "You"];
@@ -28,6 +29,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = d;
   const { rows, errors, fields, lodge, day } = itinerary(d);
+  const showBonus = useLaunchBonus() && launchOffer.appliesTo.some(id => id === d.trip);
   const { dates, nights, estimate } = fields;
   const configured = !!getWeb3FormsAccessKey();
 
@@ -76,7 +78,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
     setSending(true);
     setFailure("");
     const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry(fields, { honeypot });
+    const result = await submitEnquiry({ ...fields, launchBonus: showBonus ? "yes" : undefined }, { honeypot });
     if (result.ok) {
       try { sessionStorage.removeItem(storageKey); } catch { /* Storage blocked. */ }
       setSent("just-sent");
@@ -122,7 +124,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
         <p className="mt-1 font-heading text-2xl font-bold">{estimate}</p>
         {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
       </div>
-      {/* launch-bonus slot */}
+      {showBonus && <BookingBonus />}
       <div className="border-t border-border pt-5">
         <p className="font-medium">${payment.depositUsd} deposit holds your dates</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{payment.cancellation}</p>

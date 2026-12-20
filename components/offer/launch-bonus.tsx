@@ -24,6 +24,17 @@ export function useLaunchBonus() {
   return live;
 }
 
+export function BookingBonus() {
+  return (
+    <div className="grid gap-2 text-sm">
+      <p className="font-semibold">Includes the {launchOffer.headline} if booked by 31 January</p>
+      <ul className="grid list-disc gap-1 pl-5">
+        {launchOffer.bonuses.map(line => <li key={line}>{line}</li>)}
+      </ul>
+    </div>
+  );
+}
+
 export function LaunchBonus() {
   if (!useLaunchBonus()) return null;
   return (
