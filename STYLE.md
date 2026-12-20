@@ -4,7 +4,7 @@
 
 **Device.** Set the day’s story in large ink type on bone paper above an uninterrupted view of the flats. The leaping fish signs the page. Hairlines separate the practical details from the invitation.
 
-**Type.** Newsreader with optical sizing carries headings at 500 and 600 and the wordmark at 600. Balance the headline at 44px on phones and 72px on desktop. Public Sans handles directions, forms and figures at 400 and 600. Use 14, 16, 18, 22, 28, 44 and 72px. Keep sentence case.
+**Type.** Newsreader carries headings at 500 and 600 and the wordmark at 600. Balance the headline at 44px on phones and 72px on desktop. Public Sans handles directions, forms and figures at 400 and 600. Use 14, 16, 18, 22, 28, 44 and 72px. Keep sentence case.
 
 **Colour.** Allow roughly 70 parts bone, 25 ink and five channel teal. Ink grounds the steps, closing invitation and footer. Reserve deep teal for the main action. Keep secondary links in ink with an underline.
 

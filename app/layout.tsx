@@ -11,13 +11,14 @@ import { JsonLd } from "@/components/site/json-ld";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
 const newsreader = Newsreader({
-  axes: ["opsz"],
+  weight: ["500", "600"],
   subsets: ["latin"],
   variable: "--font-newsreader",
   display: "swap",
 });
 
 const publicSans = Public_Sans({
+  weight: ["400", "600"],
   subsets: ["latin"],
   variable: "--font-public-sans",
   display: "swap",

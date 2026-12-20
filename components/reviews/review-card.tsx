@@ -27,7 +27,7 @@ function Quote({ review }: { review: Review }) {
 
 export function FeaturedReview({ review }: { review: Review }) {
   return (
-    <figure className="grid gap-6 [&_blockquote]:font-heading [&_blockquote]:text-xl [&_blockquote]:leading-snug lg:[&_blockquote]:text-2xl">
+    <figure className="grid gap-6 [&_blockquote]:font-heading [&_blockquote]:font-[500] [&_blockquote]:text-xl [&_blockquote]:leading-snug lg:[&_blockquote]:text-2xl">
       <Quote review={review} />
       <figcaption><Attribution review={review} /></figcaption>
     </figure>

@@ -39,7 +39,7 @@ export function LaunchBonus() {
   if (!useLaunchBonus()) return null;
   return (
     <div className="grid gap-2 border-t pt-4">
-      <h4 className="font-semibold">{launchOffer.headline}</h4>
+      <h4 className="text-xl font-semibold">{launchOffer.headline}</h4>
       <p>{launchOffer.lead} and we’ll add:</p>
       <ul className="grid list-disc gap-2 pl-5">
         {launchOffer.bonuses.map(line => <li key={line}>{line}</li>)}

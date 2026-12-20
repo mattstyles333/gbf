@@ -29,7 +29,7 @@ export function Dates({ stay, lodge, day, update, blur }: {
     },
     numberOfMonths: months, startMonth: today, defaultMonth: from,
     disabled: { before: today }, showOutsideDays: false,
-    className: "mx-auto p-0 [--cell-size:min(11.3vw,44px)] md:[--cell-size:44px] lg:[--cell-size:min(3.8vw,44px)]",
+    className: "mx-auto p-0 [--cell-size:min(11.3vw,44px)] md:[--cell-size:44px] lg:[--cell-size:min(3.8vw,44px)] [&_th]:text-sm",
   };
   return (
     <div onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) blur(); }}>
