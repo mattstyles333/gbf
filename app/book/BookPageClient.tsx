@@ -239,7 +239,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
             </div>}
           </div>}
         </fieldset>
-        <div className="sticky bottom-[var(--mobile-actions-height,0px)] z-10 mt-4 flex gap-4 border-t border-border bg-background pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] lg:static lg:mt-7 lg:pt-5">
+        <div className="sticky bottom-[var(--mobile-actions-height,0px)] z-10 mt-4 flex gap-4 border-t border-border bg-background pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] md:max-lg:[body:has([data-mobile-actions])_&]:pr-20 lg:static lg:mt-7 lg:pt-5">
           {step > 1 && <Button type="button" variant="ghost" className="h-12 px-6" disabled={sending} onClick={() => go(step - 1)}>Back</Button>}
           <Button key={step} type="submit" className="h-12 grow text-base lg:ml-auto lg:min-w-56 lg:grow-0" disabled={sending || (step === 4 && !configured)}>
             {step < 4 ? "Continue" : sending ? "Sending…" : "Send my dates"}

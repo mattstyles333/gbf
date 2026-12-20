@@ -57,8 +57,8 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileActionBar
-          chat={process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL?.trim() &&
-            process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN?.trim() ? <ChatLauncher /> : null}
+          chat={process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL &&
+            process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN ? <ChatLauncher /> : null}
         />
         <OfferModal />
       </body>

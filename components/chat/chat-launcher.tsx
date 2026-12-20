@@ -21,13 +21,10 @@ declare global {
 }
 
 export function ChatLauncher() {
-  const baseUrl = process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL?.trim().replace(
-    /\/+$/,
-    "",
-  );
-  const websiteToken = process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN?.trim();
+  const baseUrl = process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL;
+  const websiteToken = process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN;
   if (!baseUrl || !websiteToken) return null;
-  return <Launcher baseUrl={baseUrl} websiteToken={websiteToken} />;
+  return <Launcher baseUrl={baseUrl.replace(/\/+$/, "")} websiteToken={websiteToken} />;
 }
 
 function Launcher({
