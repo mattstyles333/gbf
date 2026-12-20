@@ -12,7 +12,7 @@ export default function Page() {
     <Guide
       title="Fishing kayaks on Bottle Creek"
       lead={description}
-      answer="We offer 11 ft and 14 ft fishing kayaks for $110 per day plus tax on North Caicos. Start with a guided day and local water briefing. Experienced anglers can then rent separately or launch from the lodge when the tide and conditions suit."
+      answer="We offer 11 ft and 14 ft fishing kayaks for $110 per day plus tax on North Caicos. Rental includes paddles and a life vest. Start with a guided day and local water briefing. Experienced anglers can then rent separately or launch from the lodge when the tide and conditions suit."
       image={["gbf/Manta_Ray.png", "Fishing kayak available at the lodge"]}
       links={[
         ["/diy/", "Wading the flats"],

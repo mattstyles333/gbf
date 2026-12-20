@@ -13,7 +13,7 @@ export default function Page() {
     <Guide
       title="Getting here"
       lead={description}
-      answer={`Fly into Providenciales (PLS) and take the ferry from ${ferry.from} to ${ferry.to}. The fare is $${ferry.roundTripUsd} round trip, with no reservation needed. We meet you at Sandy Point and take you to the boats. Guided fishing ends around 2pm.`}
+      answer={`Fly into Providenciales (PLS) and take the ferry from ${ferry.from} to ${ferry.to}. The crossing takes about 30 minutes. The fare is $${ferry.roundTripUsd} round trip, with no reservation needed. We meet you at Sandy Point and take you to the boats. Guided fishing ends around 2pm.`}
       image={["gbf/Ferry.jpg", "Ferry between Providenciales and North Caicos"]}
       links={[
         ["/lodge/#other-accommodation", "Accommodation options"],
