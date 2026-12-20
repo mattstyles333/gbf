@@ -7,11 +7,17 @@ export type EnquiryFields = {
   name: string;
   email: string;
   phone: string;
-  tripType: string;
+  trip: string;
   dates: string;
-  guests: string;
-  message: string;
+  flexible: boolean;
+  anglers: string;
+  experience: string;
+  notes: string;
 };
+
+function subjectFor(fields: EnquiryFields) {
+  return `[new site] Trip enquiry: ${fields.trip} · ${fields.dates || "flexible"} · ${fields.anglers}`;
+}
 
 export type SubmitEnquiryResult = { ok: true } | { ok: false; error: string };
 
@@ -23,17 +29,19 @@ export function getWeb3FormsAccessKey(): string {
 }
 
 export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): string {
-  const subject = encodeURIComponent("Great Bone Fishing inquiry");
+  const subject = encodeURIComponent(subjectFor(fields));
   const body = encodeURIComponent(
     [
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
       `Phone: ${fields.phone || "—"}`,
-      `Trip type: ${fields.tripType}`,
-      `Guests: ${fields.guests || "—"}`,
-      `Dates: ${fields.dates || "—"}`,
+      `Trip: ${fields.trip}`,
+      `Anglers: ${fields.anglers}`,
+      `Experience: ${fields.experience}`,
+      `Dates: ${fields.dates || "flexible"}`,
+      `Flexible: ${fields.flexible ? "Yes" : "No"}`,
       "",
-      fields.message || "No additional message.",
+      fields.notes || "No additional message.",
     ].join("\n"),
   );
   return `mailto:${toEmail}?subject=${subject}&body=${body}`;
@@ -87,15 +95,17 @@ export async function submitEnquiry(
       },
       body: JSON.stringify({
         access_key: accessKey,
-        subject: "Great Bone Fishing inquiry",
+        subject: subjectFor(fields),
         from_name: fields.name,
         name: fields.name,
         email: fields.email,
         phone: fields.phone,
-        tripType: fields.tripType,
-        dates: fields.dates,
-        guests: fields.guests,
-        message: fields.message,
+        trip: fields.trip,
+        dates: fields.dates || "flexible",
+        flexible: fields.flexible ? "Yes" : "No",
+        anglers: fields.anglers,
+        experience: fields.experience,
+        notes: fields.notes,
         botcheck: "",
       }),
       signal: controller.signal,

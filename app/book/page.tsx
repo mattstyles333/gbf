@@ -1,27 +1,26 @@
-import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Help } from "@/components/book/contact";
+import { Section } from "@/components/site/section";
+import { pageMetadata } from "@/lib/seo";
 import BookPageClient from "./BookPageClient";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/book/",
   title: "Enquire About Your Bonefishing Trip",
-  description:
-    "Send us your dates, group size, and trip goals. We reply personally with availability, pricing, and the best bonefishing plan for your group.",
-  alternates: {
-    canonical: "/book/",
-  },
-  openGraph: {
-    title: "Enquire About Your Bonefishing Trip — Turks & Caicos",
-    description: "Send us your dates and trip goals. We reply personally with availability and the best bonefishing plan for your group.",
-    images: [
-      {
-        url: "/images/gallery/darel-bonefishing-on-the-flats.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Enquire about your bonefishing trip to Turks & Caicos",
-      },
-    ],
-  },
-};
+  description: "Send your dates and group size for a North Caicos bonefishing trip. We’ll check the tide windows and recommend when to fish.",
+  image: "/images/gallery/darel-bonefishing-on-the-flats.jpg",
+});
 
 export default function BookPage() {
-  return <BookPageClient />;
+  return (
+    <Section>
+      <h1>Check my dates</h1>
+      <div className="mt-6 grid items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-24">
+        <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
+          <BookPageClient />
+        </Suspense>
+        <Help />
+      </div>
+    </Section>
+  );
 }
