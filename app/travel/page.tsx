@@ -2,7 +2,7 @@ import { Guide, Notes } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
 import { ferry, payment } from "@/lib/site";
 const description =
-  "Take the ferry from Leeward to Sandy Point in about 30 minutes. See North Caicos ferry times and pickup details. Guided fishing is $784 for two with tax.";
+  `Take the ferry from Leeward to ${ferry.to} in about 30 minutes. See North Caicos ferry times and pickup details. Guided fishing is $784 for two with tax.`;
 export const metadata = pageMetadata({
   title: "Getting to North Caicos from Providenciales (Ferry & Transfers)",
   description,
@@ -13,7 +13,7 @@ export default function Page() {
     <Guide
       title="Getting here"
       lead="From Grace Bay to the North Caicos flats via Leeward."
-      answer={`Fly into Providenciales (PLS) and take the ferry from ${ferry.from} to ${ferry.to}. The crossing takes about 30 minutes. The fare is $${ferry.roundTripUsd} round trip, with no reservation needed. We meet you at Sandy Point and take you to the boats. Guided fishing ends around 2pm.`}
+      answer={`Fly into Providenciales (PLS) and take the ferry from ${ferry.from} to ${ferry.to}, North Caicos. The crossing takes about 30 minutes. The fare is $${ferry.roundTripUsd} round trip, with no reservation needed. We meet you at the ${ferry.to} ferry terminal and take you to the boats. Guided fishing ends around 2pm.`}
       image={["gbf/Ferry.jpg", "Ferry between Providenciales and North Caicos"]}
       links={[
         ["/providenciales-bonefishing/", "Plan a fishing day around the Provo ferry"],
@@ -27,7 +27,7 @@ export default function Page() {
         ],
         [
           "Where will you meet me?",
-          "We meet you at the Sandy Point ferry and take you to the boats.",
+          `We meet you at the ${ferry.to} ferry terminal and take you to the boats.`,
         ],
         [
           "Can I fish and return the same day?",
@@ -50,7 +50,7 @@ export default function Page() {
             {[
               ["First from Leeward", ferry.first],
               ["First from Leeward on Sunday", ferry.sunday],
-              ["Return from Sandy Point", ferry.return],
+              [`Return from ${ferry.to}`, ferry.return],
             ].map(([route, time]) => (
               <tr key={route} className="border-y">
                 <th scope="row" className="py-4 pr-4 font-normal">

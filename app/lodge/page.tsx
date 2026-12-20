@@ -9,7 +9,7 @@ import { ValueStack } from "@/components/site/value-stack";
 import { FaqList } from "@/components/site/faq-list";
 import { CtaBand } from "@/components/site/cta-band";
 import { pageMetadata } from "@/lib/seo";
-import { lodge, offers, payment, site, stays } from "@/lib/site";
+import { ferry, lodge, offers, payment, site, stays } from "@/lib/site";
 
 const balcony = lodgeImages.find((image) =>
   image.src.endsWith("/Balcony.jpg"),
@@ -84,7 +84,7 @@ const questions = [
   },
   {
     q: "How do I get to the lodge from Providenciales?",
-    a: "Take the ferry from Leeward to Sandy Point on North Caicos. The Bottle Creek Flats Trip includes transfers to and from the ferry.",
+    a: `Take the ferry from Leeward to North Caicos. The Bottle Creek Flats Trip includes transfers to and from the ${ferry.to} ferry terminal.`,
   },
 ];
 

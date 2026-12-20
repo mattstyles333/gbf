@@ -35,7 +35,7 @@ export const questions = [
   },
   {
     q: "Is the guided day per person or per boat?",
-    a: `The rate is ${day.priceUnit}. We meet you at Sandy Point and take you to the boat.`,
+    a: `The rate is ${day.priceUnit}. We meet you at the ${ferry.to} ferry terminal and take you to the boat.`,
   },
   {
     q: "Do I need a licence?",
@@ -43,7 +43,7 @@ export const questions = [
   },
   {
     q: "What's not included?",
-    a: `Budget for the ferry (${usd(ferry.roundTripUsd)} round trip) and your fishing licence. ${gearPolicy} The lodge package includes transfers from Sandy Point and back, but not the ferry fare. Additional guided days cost extra.`,
+    a: `Budget for the ferry (${usd(ferry.roundTripUsd)} round trip) and your fishing licence. ${gearPolicy} The lodge package includes transfers to and from the ${ferry.to} ferry terminal, but not the ferry fare. Additional guided days cost extra.`,
   },
   { q: "How do I pay, and what if I cancel?", a: `Pay the $175 deposit by card or PayPal. ${payment.cancellation} Balance: ${payment.balance} Card, PayPal and Venmo add 3.5%.` },
   { q: "Can one angler book?", a: "Yes. Ask us for solo prices." },

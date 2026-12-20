@@ -42,8 +42,8 @@ export default function TripPlanner() {
         <h2>From the airport to the flats</h2>
         <ol className="grid list-decimal gap-1 pl-5">
           <li>Fly into Providenciales (PLS). Head to the ferry at Leeward.</li>
-          <li>Take the ferry to Sandy Point, North Caicos (${ferry.roundTripUsd} round trip, no reservation). First departure: {ferry.first}, {ferry.sunday} Sunday.</li>
-          <li>We meet you at Sandy Point and take you to the boats. Return ferry: {ferry.return}. {ferry.note}</li>
+          <li>Take the ferry to {ferry.to}, North Caicos (${ferry.roundTripUsd} round trip, no reservation). First departure: {ferry.first}, {ferry.sunday} Sunday.</li>
+          <li>We meet you at the {ferry.to} ferry terminal and take you to the boats. Return ferry: {ferry.return}. {ferry.note}</li>
         </ol>
       </section>
       <section>

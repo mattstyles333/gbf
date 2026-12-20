@@ -20,7 +20,7 @@ export const groups = [
     items: [
       {
         q: "How much is the ferry from Providenciales to North Caicos?",
-        a: `The ferry from ${ferry.from} to ${ferry.to} costs $${ferry.roundTripUsd} round trip. No reservation is needed.`,
+        a: `The ferry from ${ferry.from} to ${ferry.to}, North Caicos, costs $${ferry.roundTripUsd} round trip. No reservation is needed.`,
       },
       {
         q: "What time is the first ferry?",
@@ -28,11 +28,11 @@ export const groups = [
       },
       {
         q: "What time is the return ferry?",
-        a: `Leave Sandy Point at ${ferry.return}. Guided fishing ends around 2pm.`,
+        a: `Leave ${ferry.to} at ${ferry.return}. Guided fishing ends around 2pm.`,
       },
       {
         q: "Where do you meet guests coming by ferry?",
-        a: "We meet you at Sandy Point and take you to the boats.",
+        a: `We meet you at the ${ferry.to} ferry terminal and take you to the boats.`,
       },
       {
         q: "Does the ferry run on Sundays and holidays?",
