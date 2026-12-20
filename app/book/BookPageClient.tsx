@@ -43,6 +43,8 @@ function Enquiry({ initialTrip }: { initialTrip: string }) {
     trip: initialTrip, dates: "", flexible: false, anglers: "", experience: "",
     name: "", email: "", phone: "", notes: "",
   });
+  const tripId = offers.find(o => o.name === fields.trip)?.id;
+  const dateLabel = tripId === "day" ? "Fishing date" : tripId ? "Arrival and departure dates" : "Dates";
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [attempted, setAttempted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -117,7 +119,7 @@ function Enquiry({ initialTrip }: { initialTrip: string }) {
       <input hidden type="text" name={HONEYPOT_FIELD_NAME} autoComplete="off" tabIndex={-1} aria-label="Website" />
       <fieldset disabled={sending} className="min-w-0 space-y-6">
         {radios("trip", "Which trip interests you?", trips)}
-        <Dates error={error("dates")} onBlur={() => touch("dates")}
+        <Dates label={dateLabel} error={error("dates")} onBlur={() => touch("dates")}
           onChange={(dates, flexible) => setFields({ ...fields, dates, flexible })} />
         <div className="grid gap-2">
           <Label className="text-base" htmlFor="anglers">Number of anglers</Label>
