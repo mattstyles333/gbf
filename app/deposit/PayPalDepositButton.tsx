@@ -144,7 +144,7 @@ export default function PayPalDepositButton() {
       <div id="paypal-button-container" className={isLoading ? "hidden" : ""}></div>
       
       {!isLoading && !error && (
-        <p className="text-xs text-gray-400 text-center mt-4">
+        <p className="text-sm text-muted-foreground mt-4">
           Secure payment processing by PayPal. You can pay with your PayPal account or credit/debit card.
         </p>
       )}

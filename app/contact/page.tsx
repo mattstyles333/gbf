@@ -1,40 +1,36 @@
-import type { Metadata } from "next";
-import { siteConfig } from "../content";
+import Link from "next/link";
+import { Contact } from "@/components/book/contact";
+import { Section } from "@/components/site/section";
+import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
+import { site, payment } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Great Bone Fishing | Enquire About Your Trip",
-  description: `Contact ${siteConfig.name} to check availability and enquire about your bonefishing trip in the Turks & Caicos. Call ${siteConfig.phoneUSA} or ${siteConfig.phoneTCI}.`,
-  alternates: {
-    canonical: "/book/",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
+export const metadata = {
+  ...pageMetadata({
+    path: "/contact/",
+    title: "Contact Great Bone Fishing",
+    description: "Call or email us about fishing on North Caicos, or send your dates to check the tides and availability.",
+  }),
+  robots: { index: false, follow: true },
 };
 
 export default function ContactPage() {
   return (
-    <div className="section-container py-32 text-center">
-      <h1 className="text-3xl font-bold mb-4">Contact Us</h1>
-      <p className="text-slate-500 mb-8">
-        For availability and trip inquiries, please use our{" "}
-        <a href="/book" className="text-ocean-600 font-semibold hover:underline">
-          enquiry page
-        </a>{" "}
-        or call us directly.
-      </p>
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <a
-          href={`tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`}
-          className="btn-primary"
-        >
-          {siteConfig.phoneUSA}
-        </a>
-        <a href="/book" className="btn-outline !text-ocean-700 !border-ocean-400">
-          Enquiry Form
-        </a>
+    <Section>
+      <h1>Contact us</h1>
+      <p className="mt-4 text-lg">{site.address}</p>
+      <div className="mt-8 grid gap-12 md:grid-cols-2">
+        <div>
+          <Contact />
+          <p className="mt-6">Venmo for your balance: {payment.venmo}</p>
+          <p className="text-muted-foreground">Venmo, card and PayPal add {payment.electronicFeePercent}%.</p>
+        </div>
+        <div className="border-t pt-6">
+          <h2>When can I fish?</h2>
+          <p className="my-6">Send your dates and we’ll check availability and the tides on the flats.</p>
+          <Button asChild><Link href="/book/">Check my dates</Link></Button>
+        </div>
       </div>
-    </div>
+    </Section>
   );
 }

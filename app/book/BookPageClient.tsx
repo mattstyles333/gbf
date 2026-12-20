@@ -2,454 +2,171 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
-import PageHero from "../components/PageHero";
-import { siteConfig } from "../content";
-import { enquiryMailtoHref, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
+import { useRef, useState, type FormEvent } from "react";
+import { Dates } from "@/components/book/dates";
+import { Contact } from "@/components/book/contact";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { offers, payment, site } from "@/lib/site";
+import {
+  type EnquiryFields, enquiryMailtoHref, getWeb3FormsAccessKey,
+  HONEYPOT_FIELD_NAME, submitEnquiry,
+} from "./submitEnquiry";
 
-/** Idle time on the inquiry-sent card before returning home. Easy to tweak. */
-const SUCCESS_IDLE_HOME_REDIRECT_MS = 12_000;
+const trips = [...offers.map(o => o.name), "Not sure yet"];
+const experience = ["First bonefish", "Some flats fishing", "Experienced flats angler"];
+const contacts = [
+  ["name", "Name", "text", "name"],
+  ["email", "Email", "email", "email"],
+  ["phone", "Phone (optional)", "tel", "tel"],
+] as const;
 
-function InquirySentCard() {
-  const cancelledRef = useRef(false);
-  const [secondsLeft, setSecondsLeft] = useState(() =>
-    Math.ceil(SUCCESS_IDLE_HOME_REDIRECT_MS / 1000),
-  );
-  const [redirectArmed, setRedirectArmed] = useState(true);
+function validate(fields: EnquiryFields) {
+  return {
+    trip: !fields.trip && "Choose a trip or select Not sure yet.",
+    dates: !fields.dates && !fields.flexible && "Choose dates or tell us they’re flexible.",
+    anglers: !fields.anglers && "Select the number of anglers.",
+    experience: !fields.experience && "Choose your level of flats fishing experience.",
+    name: !fields.name.trim() && "Enter your name.",
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()) && "Enter an email address like name@example.com.",
+    phone: !!fields.phone.trim() && !/\d/.test(fields.phone) && "Include your phone number or leave this blank.",
+  };
+}
+type Field = keyof ReturnType<typeof validate>;
 
-  useEffect(() => {
-    if (cancelledRef.current) return;
+function Enquiry({ initialTrip }: { initialTrip: string }) {
+  const [fields, setFields] = useState<EnquiryFields>({
+    trip: initialTrip, dates: "", flexible: false, anglers: "", experience: "",
+    name: "", email: "", phone: "", notes: "",
+  });
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  const [attempted, setAttempted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const locked = useRef(false);
+  const errors = validate(fields);
+  const configured = !!getWeb3FormsAccessKey();
 
-    const startedAt = Date.now();
-
-    const tickId = window.setInterval(() => {
-      if (cancelledRef.current) return;
-      const remainingMs = SUCCESS_IDLE_HOME_REDIRECT_MS - (Date.now() - startedAt);
-      setSecondsLeft(Math.max(0, Math.ceil(remainingMs / 1000)));
-    }, 250);
-
-    const timeoutId = window.setTimeout(() => {
-      if (cancelledRef.current) return;
-      window.location.assign("/");
-    }, SUCCESS_IDLE_HOME_REDIRECT_MS);
-
-    return () => {
-      window.clearInterval(tickId);
-      window.clearTimeout(timeoutId);
-    };
-  }, []);
-
-  function cancelIdleRedirect() {
-    cancelledRef.current = true;
-    setRedirectArmed(false);
+  function touch(key: Field) {
+    setTouched(previous => ({ ...previous, [key]: true }));
+  }
+  function error(key: Field) {
+    return (attempted || touched[key]) && errors[key] || undefined;
+  }
+  function feedback(key: Field) {
+    return <p role="alert" id={`${key}-error`} className="text-destructive empty:hidden">{error(key)}</p>;
+  }
+  function radios(key: "trip" | "experience", title: string, choices: string[]) {
+    return (
+      <div className="grid gap-2">
+        <span className="font-medium" id={`${key}-label`}>{title}</span>
+        <RadioGroup aria-labelledby={`${key}-label`} aria-describedby={`${key}-error`}
+          aria-invalid={!!error(key)} required value={fields[key]}
+          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) touch(key); }}
+          onValueChange={value => setFields({ ...fields, [key]: value })}
+          className="gap-2">
+          {choices.map((choice, index) => (
+            <Label key={choice} htmlFor={`${key}-${index}`}
+              className="min-h-12 cursor-pointer gap-3 rounded-lg border bg-card p-3 text-base leading-6 hover:border-primary has-[[aria-checked=true]]:border-primary has-[[aria-checked=true]]:bg-ocean-50">
+              <RadioGroupItem className="border-muted-foreground" id={`${key}-${index}`} value={choice} />
+              {choice}
+            </Label>
+          ))}
+        </RadioGroup>
+        {feedback(key)}
+      </div>
+    );
   }
 
-  const phoneHref = `tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`;
-
-  return (
-    <div className="card p-12 text-center">
-      <div className="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-6">
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <h2 className="text-2xl font-bold mb-3">Inquiry Sent</h2>
-      <p className="text-slate-500 mb-6">
-        Thanks for reaching out. Your inquiry was submitted to our team. We usually
-        reply within 24 to 48 hours with availability and the best options for your trip.
-      </p>
-      <div className="flex flex-wrap gap-4 justify-center">
-        {/* Hard-navigate to /book/ so static-export client routing cannot keep ?sent=1. */}
-        <a href="/book/" className="btn-primary" onClick={cancelIdleRedirect}>
-          Send Another Inquiry
-        </a>
-        <a
-          href={phoneHref}
-          className="btn-outline !text-ocean-700 !border-ocean-400"
-          onClick={cancelIdleRedirect}
-        >
-          Call {siteConfig.phoneUSA}
-        </a>
-      </div>
-      <p className="text-sm text-slate-500 mt-6">
-        Direct email:{" "}
-        <a
-          href={`mailto:${siteConfig.email}`}
-          className="text-ocean-700 font-semibold hover:underline"
-          onClick={cancelIdleRedirect}
-        >
-          {siteConfig.email}
-        </a>
-      </p>
-      {redirectArmed ? (
-        <p className="text-sm text-slate-400 mt-6">
-          Returning home in {secondsLeft === 1 ? "1 second" : `${secondsLeft} seconds`}…
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-function BookPageContent({ sent }: { sent: boolean }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
-  const [error, setError] = useState<string | null>(null);
-  const submittingRef = useRef(false);
-  const errorRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    tripType: "guided-day-trip",
-    dates: "",
-    guests: "",
-    message: "",
-  });
-
-  useEffect(() => {
-    if (status === "error") {
-      errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }, [status, error]);
-
-  const phoneHref = `tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`;
-  const mailtoHref = enquiryMailtoHref(form, siteConfig.email);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submittingRef.current) return;
-
-    submittingRef.current = true;
-    setStatus("sending");
-    setError(null);
-
-    const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry(form, { honeypot });
-
-    if (result.ok) {
-      window.location.assign("/book/?sent=1");
+    if (locked.current) return;
+    setAttempted(true);
+    const form = event.currentTarget;
+    const invalid = (Object.keys(errors) as Field[]).find(key => errors[key]);
+    if (invalid) {
+      form.querySelector<HTMLElement>(`#${invalid}, #${invalid}-0`)?.focus();
       return;
     }
-
-    setError(result.error);
-    setStatus("error");
-    submittingRef.current = false;
+    locked.current = true;
+    setSending(true);
+    setFailure("");
+    const honeypot = String(new FormData(form).get(HONEYPOT_FIELD_NAME) ?? "");
+    const result = await submitEnquiry({ ...fields, name: fields.name.trim(), email: fields.email.trim() }, { honeypot });
+    if (result.ok) {
+      window.history.replaceState(null, "", "/book/?sent=1");
+      window.scrollTo(0, 0);
+      return;
+    }
+    setFailure(result.error);
+    locked.current = false;
+    setSending(false);
   }
 
   return (
-    <>
-      <PageHero
-        title="Enquire About Your Trip"
-        subtitle="No online checkout, no pressure. Tell us your dates, group size, and trip goals, and we&apos;ll reply with availability and the best option for your group."
-      />
-      <section className="py-16 sm:py-20" style={{ background: "var(--background)" }}>
-        <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2">
-              {sent ? (
-                <InquirySentCard />
-              ) : (
-                <form onSubmit={handleSubmit} className="card p-8">
-                  <input
-                    type="text"
-                    name={HONEYPOT_FIELD_NAME}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    style={{ display: "none" }}
-                    aria-hidden="true"
-                  />
-                  <h2 className="text-2xl font-bold mb-2">Start Your Inquiry</h2>
-                  <p className="text-sm text-slate-500 mb-6">
-                    This form sends directly to {siteConfig.email}. No online payment is required.
-                  </p>
-                  <div className="mb-6 rounded-xl bg-ocean-50 border border-ocean-100 p-4 text-sm text-slate-600">
-                    Most guests should start with a <Link href="/rates#guided" className="text-ocean-700 font-semibold hover:underline">guided day</Link> or <Link href="/rates#lodge-packages" className="text-ocean-700 font-semibold hover:underline">lodge package</Link>. If kayak access makes sense for your experience and dates, we&apos;ll recommend it after that.
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Your Name *
-                      </label>
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="John Smith"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="Your email address"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Phone Number
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        autoComplete="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="+1 (336) 655-0541"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="tripType" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Trip Type
-                      </label>
-                      <select
-                        id="tripType"
-                        name="tripType"
-                        value={form.tripType}
-                        onChange={(e) => setForm({ ...form, tripType: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                      >
-                        <option value="guided-day-trip">Guided Day Trip</option>
-                        <option value="lodge-package">Lodge Package</option>
-                        <option value="diy-kayak-fishing">Kayak Access After Guided Day</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="guests" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Number of Guests
-                      </label>
-                      <select
-                        id="guests"
-                        name="guests"
-                        value={form.guests}
-                        onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                      >
-                        <option value="">Select...</option>
-                        {[1, 2, 3, 4].map((n) => (
-                          <option key={n} value={n}>
-                            {n} guest{n > 1 ? "s" : ""}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="dates" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Preferred Dates / Trip Duration
-                      </label>
-                      <input
-                        id="dates"
-                        name="dates"
-                        type="text"
-                        value={form.dates}
-                        onChange={(e) => setForm({ ...form, dates: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="e.g. March 15-20, 2026 / 5 nights"
-                      />
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="message" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Message
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        rows={5}
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent resize-none"
-                        placeholder="Tell us about your group, experience level, dates, and whether you want a guided day or lodge package."
-                      />
-                    </div>
-                  </div>
-                  {status === "error" && error ? (
-                    <div
-                      ref={errorRef}
-                      className="mb-6 rounded-xl bg-red-50 border border-red-100 p-4 text-sm text-slate-700"
-                      role="alert"
-                    >
-                      <p className="font-semibold text-red-800 mb-2">We couldn&apos;t send your inquiry.</p>
-                      <p className="mb-3">{error}</p>
-                      <p>
-                        Email{" "}
-                        <a href={mailtoHref} className="text-ocean-700 font-semibold hover:underline">
-                          {siteConfig.email}
-                        </a>{" "}
-                        or call{" "}
-                        <a href={phoneHref} className="text-ocean-700 font-semibold hover:underline">
-                          {siteConfig.phoneUSA}
-                        </a>
-                        .
-                      </p>
-                    </div>
-                  ) : null}
-                  <div className="flex flex-wrap gap-4">
-                    <button
-                      type="submit"
-                      disabled={status === "sending"}
-                      aria-busy={status === "sending"}
-                      className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {status === "sending" ? "Sending..." : "Send Inquiry"}
-                    </button>
-                    <a
-                      href={phoneHref}
-                      className="btn-outline !text-ocean-700 !border-ocean-400"
-                    >
-                      Or call: {siteConfig.phoneUSA}
-                    </a>
-                  </div>
-                </form>
-              )}
-            </div>
-
-            <div>
-              <div className="card p-6 mb-6">
-                <h3 className="font-bold mb-3">Before You Submit</h3>
-                <p className="text-sm text-slate-500 mb-4">
-                  If you&apos;re still comparing options, the rates page breaks down guided days, lodge packages, and kayak access.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link href="/rates#guided" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Guided rates
-                  </Link>
-                  <Link href="/rates#lodge-packages" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Lodge packages
-                  </Link>
-                  <Link href="/rates#diy-options" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Kayak access
-                  </Link>
-                  <Link href="/travel" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Getting Here
-                  </Link>
-                </div>
-              </div>
-
-              <div className="card p-6 mb-6">
-                <h3 className="font-bold mb-4">Contact Info</h3>
-                <ul className="space-y-4 text-sm">
-                  <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">USA</span>
-                    <a
-                      href={`tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`}
-                      className="text-slate-700 hover:text-ocean-600 font-semibold"
-                    >
-                      {siteConfig.phoneUSA}
-                    </a>
-                  </li>
-                  <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Turks &amp; Caicos</span>
-                    <a
-                      href={`tel:${siteConfig.phoneTCI.replace(/[^0-9+]/g, "")}`}
-                      className="text-slate-700 hover:text-ocean-600 font-semibold"
-                    >
-                      {siteConfig.phoneTCI}
-                    </a>
-                  </li>
-                  <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Email</span>
-                    <a
-                      href={`mailto:${siteConfig.email}`}
-                      className="text-slate-700 hover:text-ocean-600 break-all"
-                    >
-                      {siteConfig.email}
-                    </a>
-                  </li>
-                  <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Address</span>
-                    <span className="text-slate-600">{siteConfig.address}</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="card p-6 mb-6">
-                <h3 className="font-bold mb-3">How Enquiries Work</h3>
-                <ol className="space-y-3 text-sm text-slate-500">
-                  {[
-                    "Send your inquiry or call us directly",
-                    "We reply with availability, recommendations, and rates",
-                    "We send deposit details to lock in your dates",
-                    "Balance can be paid in cash on the day, or the day before by Venmo, card, or PayPal",
-                  ].map((step, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full bg-ocean-100 text-ocean-700 flex items-center justify-center text-xs font-bold">
-                        {i + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="card p-6">
-                <h3 className="font-bold mb-3">Need Quick Info?</h3>
-                <p className="text-slate-500 text-sm mb-4">
-                  If you already know your dates, call or email us directly and we&apos;ll help
-                  you choose the right guided day or lodge package. If kayak access is a fit,
-                  we&apos;ll suggest it after a guided plan is in place.
-                </p>
-                <p className="text-slate-500 text-sm">
-                  We&apos;re happy to talk through tides, travel logistics, and the right fit for
-                  your group before you commit.
-                </p>
-                <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-600">
-                  <p className="font-semibold text-slate-800 mb-2">Payment notes</p>
-                  <p className="mb-2">Deposits can be made by credit card or PayPal.</p>
-                  <p className="mb-2">
-                    Balance can be paid in cash on the day, or the day before by Venmo, card,
-                    or PayPal.
-                  </p>
-                  <p className="mb-2">Card, PayPal, and Venmo payments add a 3.5% processing charge.</p>
-                  <p className="mb-2">Fly gear hire is available for $60 + tax.</p>
-                  <p>Venmo: <strong>@Kevin-Styles-1</strong></p>
-                </div>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link href="/lodge" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    View lodge
-                  </Link>
-                  <Link href="/learn/tackle-and-gear" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Tackle &amp; gear
-                  </Link>
-                  <Link href="/fishing" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Explore fishing
-                  </Link>
-                  <Link href="/gallery" className="text-ocean-700 font-semibold hover:underline text-sm">
-                    Browse gallery
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+    <form noValidate onSubmit={send} className="min-w-0 space-y-8">
+      <p className="max-w-[56ch] text-lg">Tell us when you’d like to come. We’ll reply by email with the tide windows for those dates and what we recommend.</p>
+      {!configured && <div role="status">
+        <p className="max-w-[56ch]">The enquiry form is not configured yet. Please email or call us using the links below.</p>
+        <Contact mailto={enquiryMailtoHref(fields, site.email)} />
+      </div>}
+      <input hidden type="text" name={HONEYPOT_FIELD_NAME} autoComplete="off" tabIndex={-1} aria-label="Website" />
+      <fieldset disabled={sending} className="min-w-0 space-y-6">
+        {radios("trip", "Which trip interests you?", trips)}
+        <Dates error={error("dates")} onBlur={() => touch("dates")}
+          onChange={(dates, flexible) => setFields({ ...fields, dates, flexible })} />
+        <div className="grid gap-2">
+          <Label className="text-base" htmlFor="anglers">Number of anglers</Label>
+          <Select required value={fields.anglers} onValueChange={anglers => setFields({ ...fields, anglers })}>
+            <SelectTrigger id="anglers" className="w-full text-base" aria-invalid={!!error("anglers")}
+              aria-describedby="anglers-error" onBlur={() => touch("anglers")}>
+              <SelectValue placeholder="Select group size" />
+            </SelectTrigger>
+            <SelectContent>
+              {["1", "2", "3–4", "5+"].map(size => <SelectItem className="min-h-11 text-base" key={size} value={size}>{size}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          {feedback("anglers")}
         </div>
-      </section>
-    </>
+        {radios("experience", "Fishing experience", experience)}
+        {contacts.map(([key, label, type, complete]) => (
+          <div key={key} className="grid gap-2">
+            <Label className="text-base" htmlFor={key}>{label}</Label>
+            <Input id={key} name={key} type={type} required={key !== "phone"} autoComplete={complete}
+              value={fields[key]} aria-invalid={!!error(key)} aria-describedby={`${key}-error`}
+              onBlur={() => touch(key)} onChange={e => setFields({ ...fields, [key]: e.target.value })} />
+            {feedback(key)}
+          </div>
+        ))}
+        <div className="grid gap-2">
+          <Label className="text-base" htmlFor="notes">Notes (optional)</Label>
+          <Textarea id="notes" name="notes" autoComplete="off" value={fields.notes}
+            onChange={e => setFields({ ...fields, notes: e.target.value })} />
+        </div>
+      </fieldset>
+      <Button type="submit" disabled={sending} className="w-full text-base">{sending ? "Sending…" : "Send my dates"}</Button>
+      {failure && <div role="alert"><p>{failure}</p><Contact mailto={enquiryMailtoHref(fields, site.email)} /></div>}
+    </form>
   );
-}
-
-function BookPageSearchParams() {
-  const searchParams = useSearchParams();
-  return <BookPageContent sent={searchParams.get("sent") === "1"} />;
 }
 
 export default function BookPageClient() {
+  const params = useSearchParams();
+  const trip = offers.find(o => o.id === params.get("trip"))?.name ?? "";
+  if (params.get("sent") !== "1") return <Enquiry key={trip} initialTrip={trip} />;
   return (
-    <Suspense fallback={<BookPageContent sent={false} />}>
-      <BookPageSearchParams />
-    </Suspense>
+    <div className="space-y-6">
+      <h2 role="status">Got it. We’ll reply with tide windows for your dates.</h2>
+      <ol className="list-decimal space-y-3 pl-6">
+        <li>We’ll email our recommendation and availability.</li>
+        <li>Once we agree on dates, <Link className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</Link> to hold them.</li>
+        <li>Book your flights and plan your <Link className="inline-block min-h-6 underline" href="/travel/">ferry crossing</Link>. No ferry reservation is needed.</li>
+      </ol>
+      <Button onClick={() => window.history.replaceState(null, "", "/book/")}>Send another</Button>
+    </div>
   );
 }
