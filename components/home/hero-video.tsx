@@ -18,7 +18,7 @@ export function HeroVideo({ poster }: { poster: string }) {
       className="absolute inset-0 size-full object-cover"
       autoPlay muted loop playsInline preload="none"
       poster={poster}
-      src="/videos/bottle-creek-hero-casting.mp4"
+      src="/videos/bottle-creek-hero-casting-1280.mp4"
       onError={() => setEnabled(false)}
     />
   ) : null;
