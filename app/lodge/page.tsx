@@ -199,7 +199,7 @@ export default function LodgePage() {
                   {[
                     "4 nights lodge accommodation",
                     "Guided fishing with kayak-access time",
-                    "Transfers to/from Sandy Point",
+                    "Transfers to and from the Bellefield Landing ferry terminal",
                     "Breakfast and lunch (guided day)",
                     "Cleaning fee",
                     "Kayak access when appropriate",
@@ -234,7 +234,7 @@ export default function LodgePage() {
               </div>
             </div>
             <p className="text-sm text-slate-500 mt-6">
-              Lodge guests arriving by ferry from Providenciales are met at Sandy Point.
+              Lodge guests arriving by ferry from Providenciales are met at the Bellefield Landing ferry terminal.
               See <a href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</a> for ferry times and the {tripFacts.ferryFareRoundTrip} round trip fare.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">

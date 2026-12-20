@@ -213,7 +213,7 @@ export default function RatesPage() {
               <p className="text-sm text-slate-500 mt-6">
                 Day-trip guests take the ferry from Providenciales — see{" "}
                 <Link href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</Link>{" "}
-                for times and the {tripFacts.ferryFareRoundTrip} round trip fare. Guests are met at the Sandy Point ferry and taken to the boats.
+                for times and the {tripFacts.ferryFareRoundTrip} round trip fare. We meet you at the Bellefield Landing ferry terminal and take you to the boats.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link href="/deposit" className="btn-primary">Book Guided Day</Link>
@@ -263,7 +263,7 @@ export default function RatesPage() {
                     "1 guided day on flats skiff",
                     "Kayak-access days when appropriate",
                     "Guided day comes first for local water and safety",
-                    "Transfers to/from Sandy Point",
+                    "Transfers to and from the Bellefield Landing ferry terminal",
                     "Breakfast and lunch on guided day",
                     "Kayak rental and cleaning fee",
                   ].map((item, i) => (

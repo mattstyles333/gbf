@@ -252,7 +252,7 @@ export const lodgePackages: Package[] = [
       "1 guided day on flats skiff",
       "Kayak access when appropriate",
       "Guided day comes first for local water and safety",
-      "Transfers to/from Sandy Point",
+      "Transfers to and from the Bellefield Landing ferry terminal",
       "Breakfast and lunch (guided day)",
       "Kayak rental and cleaning fee",
     ],

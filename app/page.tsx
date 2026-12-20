@@ -363,7 +363,7 @@ export default function HomePage() {
                 and kayak access when appropriate.
               </p>
               <ul className="space-y-2">
-                {["4 nights lodge (dbl occupancy)", "Guided day first", "Breakfast and lunch", "Kayak access when appropriate", "Sandy Point transfers"].map((item, i) => (
+                {["4 nights lodge (dbl occupancy)", "Guided day first", "Breakfast and lunch", "Kayak access when appropriate", "Transfers to and from the Bellefield Landing ferry terminal"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
