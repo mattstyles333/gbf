@@ -1,3 +1,4 @@
+import { Logo } from "../brand/logo";
 import Link from "next/link";
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { site, nav } from "@/lib/site";
@@ -10,9 +11,9 @@ export function Footer() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center font-heading text-2xl font-bold"
+            className="inline-flex min-h-11 items-center"
           >
-            {site.name}
+            <Logo inverse />
           </Link>
           <p>{site.address}</p>
           <RatingLine />

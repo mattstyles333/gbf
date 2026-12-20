@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Guided bonefishing and waterfront lodge stays on North Caicos, Turks & Caicos.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0b2f39",
-    theme_color: "#0b2f39",
+    background_color: "#fbf7f0",
+    theme_color: "#70e8de",
     icons: [
       {
         src: "/brand-icon-192.png",

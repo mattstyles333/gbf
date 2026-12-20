@@ -4,19 +4,47 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-ocean-50: #eef8f8;
-  --color-ocean-100: #d8eded;
-  --color-ocean-200: #b7dcdc;
-  --color-ocean-300: #89c1c7;
-  --color-ocean-400: #569faa;
-  --color-ocean-500: #2e7c8c;
-  --color-ocean-600: #1f6574;
-  --color-ocean-700: #174f5d;
-  --color-ocean-800: #113f4b;
-  --color-ocean-900: #0b2f39;
-  --color-ocean-950: #061923;
+  /* Flats #86abbb, OKLCH hue −38° toward turquoise. */
+  --color-aqua-1: #eefcfa;
+  --color-aqua-2: #d4f7f3;
+  --color-aqua-3: #adf1ea;
+  --color-aqua-4: #70e8de;
+  --color-aqua-5: #5ddcd2;
+  --color-aqua-6: #0f6f69;
+  --color-aqua-7: #026660;
+  --color-aqua-8: #025d57;
+  --color-aqua-9: #01534f;
+  --color-aqua-10: #004743;
+  --color-aqua-11: #013c38;
+  --color-aqua-12: #002422;
 
-  --color-sand-50: #fbf8f2;
+  /* Conch from terracotta #d1aa9b, OKLCH hue −12° toward red. */
+  --color-coral-1: #fff6f5;
+  --color-coral-2: #ffe9e5;
+  --color-coral-3: #ffd7cf;
+  --color-coral-4: #ffbfb4;
+  --color-coral-5: #ffab9d;
+  --color-coral-6: #ff806d;
+  --color-coral-7: #f35c48;
+  --color-coral-8: #de4736;
+  --color-coral-9: #c83122;
+  --color-coral-10: #b31608;
+  --color-coral-11: #930a01;
+  --color-coral-12: #640500;
+
+  --color-ocean-50: var(--color-aqua-1);
+  --color-ocean-100: var(--color-aqua-2);
+  --color-ocean-200: var(--color-aqua-3);
+  --color-ocean-300: var(--color-aqua-4);
+  --color-ocean-400: var(--color-aqua-5);
+  --color-ocean-500: var(--color-aqua-6);
+  --color-ocean-600: var(--color-aqua-7);
+  --color-ocean-700: var(--color-aqua-8);
+  --color-ocean-800: var(--color-aqua-9);
+  --color-ocean-900: var(--color-aqua-10);
+  --color-ocean-950: var(--color-aqua-12);
+
+  --color-sand-50: #fbf7f0;
   --color-sand-100: #f6f0e4;
   --color-sand-200: #ecdfc6;
   --color-sand-300: #dcc59d;
@@ -25,23 +53,25 @@
   --color-sand-600: #9d6d30;
   --color-sand-700: #7c5224;
 
+  --shadow-sm: 0 12px 32px rgb(0 36 34 / 10%);
+  --shadow-xs: none;
   --text-xs: 14px;
   --text-xl: 22px;
   --text-2xl: 28px;
   --text-3xl: 28px;
-  --text-4xl: 40px;
-  --text-5xl: 40px;
-  --text-6xl: 64px;
+  --text-4xl: 46px;
+  --text-5xl: 46px;
+  --text-6xl: 76px;
   --radius-xs: 6px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 10px;
+  --radius-lg: 16px;
   --radius-xl: 16px;
   --radius-2xl: 16px;
 }
 @theme inline {
-  --font-heading: var(--font-lora);
-  --font-sans: var(--font-geist);
+  --font-heading: var(--font-bricolage);
+  --font-sans: var(--font-publicSans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -63,37 +93,61 @@
 }
 :root {
   --background: var(--color-sand-50);
-  --foreground: #14242b;
-  --card: #fffdfa;
+  --foreground: var(--color-aqua-12);
+  --card: #fff;
   --popover: var(--card);
-  --primary: var(--color-ocean-600);
+  --primary: var(--color-aqua-9);
+  --action: var(--color-coral-9);
+  --action-hover: var(--color-coral-10);
+  --action-pressed: var(--color-coral-11);
   --primary-foreground: var(--card);
   --muted: var(--color-sand-100);
-  --muted-foreground: #4b5a60;
+  --muted-foreground: var(--color-aqua-11);
   --secondary: var(--color-sand-200);
   --accent: var(--color-ocean-100);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --accent-foreground: var(--foreground);
-  --destructive: var(--color-sand-700);
-  --border: #d9ddd5;
-  --input: var(--muted-foreground);
+  --destructive: var(--color-coral-11);
+  --border: var(--color-aqua-6);
+  --input: var(--color-aqua-7);
   --ring: var(--color-ocean-700);
-  --radius: 10px;
+  --radius: 16px;
 }
 @layer base {
   * { @apply border-border; }
   html {scroll-behavior:smooth;}
   body { @apply bg-background font-sans text-foreground antialiased; line-height:1.7; }
   h1,h2,h3,h4,h5,h6 { @apply font-heading font-bold; line-height:1.2; }
-  h1,h2,h3 { text-wrap: balance; }
-  h1 { @apply text-4xl lg:text-6xl; }
+  h1,h2,h3,h4,h5,h6 { text-wrap: balance; }
+  h1,h2 { letter-spacing: -0.025em; }
+  p { text-wrap: pretty; }
+  h1 { @apply text-4xl lg:text-6xl; line-height: 1.02; }
   h2 { @apply text-2xl lg:text-4xl; }
   h3 { @apply text-xl; }
   a:not([class]) {color:var(--color-ocean-700);}
   a:not([class]):hover {text-decoration:underline;}
   ::selection {background:var(--color-ocean-200);color:var(--color-ocean-900);}
+}
+/* Selection and persistent navigation stay aqua. Coral belongs to the action. */
+[data-slot="button"][data-variant="default"] {
+  background: var(--action);
+  font-weight: 600;
+  &:hover { background: var(--action-hover); }
+  &:active { background: var(--action-pressed); }
+}
+[data-mobile-actions] {
+  --action: var(--primary);
+  --action-hover: var(--color-aqua-10);
+  --action-pressed: var(--color-aqua-11);
+}
+.bg-ocean-900, .bg-ocean-950 {
+  --ring: var(--color-aqua-3);
+}
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
 }
 @media (width < 48rem) {
   body:has([data-mobile-actions]) {padding-bottom:calc(69px + env(safe-area-inset-bottom));}
