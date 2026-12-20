@@ -89,7 +89,7 @@ export function itinerary(d: Draft) {
   const fields = {
     name: d.name.trim(), email: d.email.trim(), phone: d.phone, notes: d.notes,
     trip, dates, flexible: !specific && d.flexible, experience: d.experience, anglers: String(d.anglers), nights, estimate,
-    ...(day ? { provoDates: dates || "flexible", dayPreference: d.dayPreference } : {}),
+    ...(day ? { provoDates: specific ? "" : dates || "flexible", dayPreference: d.dayPreference } : {}),
   };
   return { rows, errors, fields, day, lodge, specific, dayTotal };
 }
