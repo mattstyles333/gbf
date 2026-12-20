@@ -15,7 +15,7 @@ export default function GuidedDay() {
       title={title}
       image={image}
       alt="Darrel fishing the flats"
-      answer="Fish Bottle Creek from 8am to about 2pm, in time for the 4:30pm ferry back to Providenciales. Start by wading beside your guide when conditions suit, then cast from the skiff. Tell Darrel early if you prefer the bow, more wading or a particular kind of water."
+      answer="We usually fish Bottle Creek from 8am to about 2pm, in time for the 4:30pm ferry back to Providenciales. Start by wading beside your guide when conditions suit, then cast from the skiff. Tell Darrel early if you prefer the bow, more wading or a particular kind of water."
       faq={[
         {
           q: "Can we focus only on bonefish?",

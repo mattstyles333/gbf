@@ -53,7 +53,7 @@ export default function Fishing() {
       title="Guided bonefishing on North Caicos"
       image={image}
       alt="Sight-fishing on the North Caicos flats"
-      answer="Darrel, our primary guide, has guided the Bottle Creek flats for decades. Fish from 8am to about 2pm, minutes from the launch on North Caicos. A guided day costs $700 per boat for up to two anglers. That’s $784 with 12% TCI tax, or $392 each for two."
+      answer="Darrel, our primary guide, has guided the Bottle Creek flats for decades. We usually fish from 8am to about 2pm, minutes from the launch on North Caicos. A guided day costs $700 per boat for up to two anglers. That’s $784 with 12% TCI tax, or $392 each for two."
       faq={[
         {
           q: "Can I fish from the bow?",

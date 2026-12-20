@@ -100,8 +100,13 @@ export function Timeline() {
       ]}
     >
       <p>
-        <strong>8am.</strong> We meet ferry guests at Sandy Point and take them
-        to the boats. When conditions suit, we start by sight-fishing on foot.
+        <strong>Ferry arrival.</strong> We meet you at Sandy Point and take you
+        to the boats. Sunday’s first ferry leaves Providenciales at 8am. Check
+        Sunday and holiday times before booking.
+      </p>
+      <p>
+        <strong>Usually around 8am.</strong> When conditions suit, we start by
+        sight-fishing on foot.
       </p>
       <p>
         <strong>On the flats.</strong> Wade beside your guide in calf-deep water
