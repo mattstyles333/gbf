@@ -59,7 +59,7 @@ export function Grid({
             <Photo
               {...photo}
               src={preview ?? photo.src}
-              priority={masonry && i === 0}
+              priority={masonry && (i === 0 || photo.height > 1.7 * photo.width)}
               sizes={
                 masonry
                   ? "(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
