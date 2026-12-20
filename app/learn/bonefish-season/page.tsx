@@ -4,7 +4,8 @@ const description =
   "How spawning affects the behaviour of larger bonefish in Turks & Caicos.";
 export const metadata = pageMetadata({
   title: "Bonefish Season & Spawning in Turks & Caicos",
-  description,
+  description:
+    "Bonefish in Turks & Caicos typically spawn in late spring through the end of May. Most spawning takes place in deeper channels, often offshore.",
   path: "/learn/bonefish-season/",
 });
 export default function Page() {

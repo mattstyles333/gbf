@@ -5,7 +5,8 @@ const description =
   "Plan your first day on the flats of Bottle Creek, from choosing a tide to releasing a bonefish.";
 export const metadata = pageMetadata({
   title: "Learn About Bonefishing in Turks & Caicos",
-  description,
+  description:
+    "Plan a day on the North Caicos flats, a ferry ride from Providenciales. Learn when to fish, which flies to pack and how to release a bonefish.",
   path: "/learn/",
 });
 export default function Page() {

@@ -4,7 +4,8 @@ const description =
   "How to hold, revive and release a bonefish on the North Caicos flats.";
 export const metadata = pageMetadata({
   title: "Catch & Release Bonefish Handling in Turks & Caicos",
-  description,
+  description:
+    "Releasing a bonefish on the North Caicos flats? Wet your hands, support its belly and tail, and check for sharks before letting it go.",
   path: "/learn/catch-and-release/",
 });
 export default function Page() {

@@ -88,6 +88,13 @@ async function getArea({ params }: Props) {
   if (!area || !notes[slug]) throw new Error(`Missing fishing area: ${slug}`);
   return area;
 }
+const areaDescriptions: Partial<Record<string, string>> = {
+  "bottle-creek":
+    "Wade the hard-bottom flats of Bottle Creek on North Caicos. The clear water is ankle to calf deep just minutes from the lodge and boat launch.",
+  "east-bay":
+    "Fish the ocean side of East Bay on a falling tide or wade the South Cays as the tide rises and larger bonefish move up from deeper channels.",
+};
+
 export async function generateMetadata(props: Props) {
   const area = await getArea(props);
   return pageMetadata({
@@ -95,7 +102,7 @@ export async function generateMetadata(props: Props) {
       area.slug === "bottle-creek"
         ? "Bottle Creek, North Caicos: Bonefishing Guide"
         : `${area.name} — Bonefishing in Turks & Caicos`,
-    description: area.description,
+    description: areaDescriptions[area.slug] ?? area.description,
     path: `/fishing/${area.slug}/`,
     image: area.imageUrl,
   });

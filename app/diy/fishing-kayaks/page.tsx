@@ -4,7 +4,8 @@ const description =
   "Kayak sizes, hire and launch access at the lodge on Bottle Creek.";
 export const metadata = pageMetadata({
   title: "Fishing Kayaks: Access After a Guided Day",
-  description,
+  description:
+    "After a guided day, experienced anglers can hire an 11 ft or 14 ft kayak for $110 a day plus tax and launch from the lodge on Bottle Creek.",
   path: "/diy/fishing-kayaks/",
 });
 export default function Page() {

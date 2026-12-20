@@ -4,7 +4,8 @@ const description =
   "Choose a pattern, colour and hook size for the flats around Bottle Creek.";
 export const metadata = pageMetadata({
   title: "Best Bonefish Flies for Turks & Caicos",
-  description,
+  description:
+    "Try a size 4 to 6 Crazy Charlie or a sparse pink and white Gotcha for bonefish on the clear, shallow flats around Bottle Creek.",
   path: "/learn/bonefish-flies/",
 });
 export default function Page() {

@@ -5,7 +5,8 @@ const description =
   "Rods, reels, leaders and wading gear for Bottle Creek and the nearby North Caicos flats.";
 export const metadata = pageMetadata({
   title: "Bonefish Tackle & Gear for Turks & Caicos",
-  description,
+  description:
+    "Tackle is included on a guided day at Bottle Creek. Bring your own fly rod and reel or hire ours for $60 plus tax. See which leaders and flies to pack.",
   path: "/learn/tackle-and-gear/",
 });
 export default function Page() {
