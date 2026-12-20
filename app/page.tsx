@@ -14,7 +14,7 @@ import { ReviewQuote } from "@/components/site/review-quote";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
 import { pageMetadata } from "@/lib/seo";
-import { addOns, ferry, fishingHours, gearPolicy, lodge, offers, payment, reviews, water } from "@/lib/site";
+import { addOns, ferry, fishingHours, gearPolicy, lodge, offers, payment, reviews, site, water } from "@/lib/site";
 
 const trip = offers.find(offer => offer.id === "day")!;
 const schema = touristTripSchema(trip);
@@ -48,6 +48,33 @@ const review = (name: string) => reviews.find((item) => item.reviewer === name)!
 const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 const split = "grid items-center gap-8 md:grid-cols-2 lg:gap-16";
 
+const reasons = [
+  {
+    title: "A guide who finds the fish",
+    body: "Darrel grew up on Bottle Creek. After decades guiding here, he spots fish at a distance and talks you through the cast.",
+    quotes: [
+      ["wheresmatt", "spotting bonefish 100' away and instructing us exactly when and where to cast"],
+      ["rtailshie", "He took his time to work with us on our casting"],
+    ],
+    photo: "darel-bonefishing-on-the-flats", alt: "Darrel holding a bonefish on the flats",
+  },
+  {
+    title: "Flats nobody else is fishing",
+    body: "Wade the hard-bottom flats of Bottle Creek or fish East Bay and the South Cays on a moving tide. Fishing pressure on North Caicos is light. You can fish with no other angler in sight.",
+    quotes: [["WanderlustRG", "Lots of places to look for fish and incredible scenery"]],
+    photo: "typical-flat-in-better", alt: "Shallow water stretching to the mangroves on North Caicos",
+  },
+  {
+    title: "Fish that are worth the trip",
+    body: "Bonefish here average 4–5 lb. Double figures are possible.",
+    quotes: [
+      ["Cullen H", "Hooked 6 and caught five"],
+      ["rickt505", "Bonefish are abundant and the size is way above average"],
+    ],
+    photo: "double-figure-bonefish", alt: "A wading angler holding a large bonefish above the water",
+  },
+];
+
 export default function Home() {
   return (
     <div className="lg:text-lg [&_h2]:text-balance">
@@ -67,6 +94,31 @@ export default function Home() {
           description: `${trip.priceUnit} plus ${addOns.taxPercent}% TCI tax ($${trip.allInUsd} with tax).`,
         },
       }} />}
+      <Section ground="paper">
+        <h2>Why guests catch fish with us</h2>
+        <ol className="mt-8 divide-y border-y">
+          {reasons.map(({ title, body, quotes, photo, alt }, index) => (
+            <li key={title} className={`${split} py-8 lg:py-12`}>
+              <div className="grid gap-4">
+                <h3 className="flex gap-4 text-2xl">
+                  <span aria-hidden className="text-muted-foreground">0{index + 1}</span>{title}
+                </h3>
+                <p>{body}</p>
+                {quotes.map(([name, quote]) => (
+                  <blockquote key={name} className="text-base">
+                    “{quote}” <cite className="whitespace-nowrap text-sm text-muted-foreground not-italic">{name}, {review(name).source}</cite>
+                  </blockquote>
+                ))}
+              </div>
+              <div className={index % 2 ? "md:order-first" : undefined}>
+                <Photo src={`/images/gallery/${photo}.jpg`} alt={alt} width={800} height={600}
+                  sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover" />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <a className={`${link} mt-4`} href={site.tripAdvisorUrl}>Read all {site.rating.count} reviews on Tripadvisor</a>
+      </Section>
       <Section>
         <div className="mb-12 grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="grid gap-6">
