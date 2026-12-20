@@ -2,11 +2,11 @@ import { ferry, gearPolicy, payment } from "@/lib/site";
 
 export const groups = [
   {
-    name: "Booking & cost",
+    name: "Can I fish North Caicos in a day from Provo?",
     items: [
       {
-        q: "What kind of trip should I book first?",
-        a: "Start with a guided day or a lodge package with guided fishing. Kayaks suit experienced anglers who can read tides and flats after local orientation.",
+        q: "Which day of my stay should I fish?",
+        a: "Send us your Providenciales dates. We’ll help you choose a day around the tides and conditions.",
       },
       {
         q: "How do deposits and final payment work?",
@@ -33,10 +33,6 @@ export const groups = [
       {
         q: "Where do you meet guests coming by ferry?",
         a: "We meet you at Sandy Point and take you to the boats.",
-      },
-      {
-        q: "Where do guests meet after the ferry?",
-        a: "Meet us at the Sandy Point ferry on North Caicos.",
       },
       {
         q: "Does the ferry run on Sundays and holidays?",

@@ -4,7 +4,7 @@ import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { pageMetadata } from "@/lib/seo";
 const description =
-  "Booking, ferry times, fishing and gear for your trip to North Caicos.";
+  "Can you fish North Caicos in a day from Provo? A guided boat costs $784 for two with tax. Find ferry times, gear advice and our weather refund policy.";
 export const metadata = pageMetadata({
   title: "Bonefishing FAQ for Turks & Caicos",
   description,
@@ -14,9 +14,10 @@ export default function Page() {
   return (
     <Guide
       title="Bonefishing questions and answers"
-      lead={description}
+      lead="Ferry times, tackle and booking a day on the flats."
       answer="A guided day on North Caicos costs $700 per boat for up to two anglers. That’s $784 with 12% TCI tax, or $392 each for two. We meet you at Sandy Point and fish from 8am to about 2pm, in time for the 4:30pm ferry."
       links={[
+        ["/providenciales-bonefishing/", "Day trip from Provo: itinerary and cost for two"],
         ["/rates/", "Trips and rates"],
         ["/travel/", "Ferry timetable"],
       ]}

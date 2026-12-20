@@ -10,7 +10,7 @@ const trip = offers.find((offer) => offer.id === "flats-trip")!;
 export const metadata = pageMetadata({
   title: "Fly Fishing in Turks & Caicos: Where, When & What It Costs",
   description:
-    "Compare fishing from Providenciales with staying on Bottle Creek. Plan around tailing bonefish, tides, tackle and the cost of a guided day.",
+    "Learn where to fly fish in Turks & Caicos, when to spot tailing bonefish and which flies to bring. Guided fishing costs $784 for two with tax on North Caicos.",
   path: "/flyfishing-in-the-turks-and-caicos/",
   image,
 });
@@ -48,6 +48,7 @@ export default function FlyFishing() {
       <Note
         title="Where should I base a fly fishing trip?"
         links={[
+          ["Day trip from Provo →", "/providenciales-bonefishing/"],
           ["Where to bonefish", "/where-to-bonefish-turks-caicos/"],
           ["Bottle Creek flats", "/fishing/bottle-creek/"],
         ]}
@@ -119,7 +120,7 @@ export default function FlyFishing() {
       <section className="mx-auto max-w-4xl space-y-4">
         <h2 className="text-center md:text-left">What does fly fishing cost on North Caicos?</h2>
         <dl className="divide-y border-y">
-          {[trip, day].map((offer) => (
+          {[day, trip].map((offer) => (
             <div key={offer.id} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-4">
               <dt className="text-lg font-semibold">
                 {offer.name}
