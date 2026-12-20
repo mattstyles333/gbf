@@ -11,14 +11,17 @@ const trip = offers.find((offer) => offer.featured)!;
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[80svh] items-end overflow-clip bg-ocean-950 text-sand-50">
-      <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
-        width={1400} height={1281} className="absolute inset-x-0 top-0 h-72 w-full object-cover object-[50%_23%] md:h-full" />
-      <HeroVideo poster={poster} />
-      <div className="relative mt-36 w-full bg-linear-to-t from-ocean-950 from-60% via-ocean-950/85 via-85% to-transparent pt-24 pb-8 md:mt-0 md:from-0% md:pt-32 md:pb-16">
-        <Container>
-          <h1 className="max-w-[20ch] font-semibold text-balance">Bonefish the flat across from your bed.</h1>
-          <p className="mt-4 max-w-[54ch] text-lg text-pretty lg:text-xl">
+    <section className="relative flex items-end overflow-clip bg-ocean-950 text-sand-50">
+      <div className="absolute inset-x-0 top-0 h-64 md:h-[42svh]">
+        <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
+          width={1400} height={1281} className="size-full object-cover object-[50%_23%]" />
+        <HeroVideo poster={poster} />
+      </div>
+      <div className="relative mt-56 w-full bg-ocean-950/95 py-8 md:mt-[36svh] lg:py-12">
+        <Container className="lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-x-12">
+          <h1 className="max-w-[18ch]">Bonefish the flat across from your bed.</h1>
+          <div>
+          <p className="mt-4 max-w-[54ch] text-lg text-pretty lg:mt-0 lg:text-xl">
             Four nights on Bottle Creek and one guided day with Darrel. ${trip.allInUsd.toLocaleString("en-US")} per angler with tax, based on two sharing.
           </p>
           <p className="mt-2 max-w-[48ch]">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
@@ -27,6 +30,7 @@ export function Hero() {
             <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
           </div>
           <RatingLine />
+          </div>
         </Container>
       </div>
     </section>

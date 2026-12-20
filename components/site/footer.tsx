@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "../brand/logo";
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { site, nav } from "@/lib/site";
 import { Container } from "./section";
@@ -7,12 +8,12 @@ export function Footer() {
   return (
     <footer className="bg-ocean-950 py-16 text-sand-50 lg:py-24">
       <Container className="grid gap-8 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] [&_a]:hover:underline">
-        <div className="space-y-4">
+        <div className="space-y-2">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center font-heading text-2xl font-bold"
+            className="inline-flex"
           >
-            {site.name}
+            <Logo footer />
           </Link>
           <p>{site.address}</p>
           <RatingLine />

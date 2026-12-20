@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Geist } from "next/font/google";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -9,15 +9,16 @@ import { site as siteConfig } from "@/lib/site";
 import { JsonLd } from "@/components/site/json-ld";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
-const lora = Lora({
+const fraunces = Fraunces({
+  axes: ["SOFT", "WONK"],
   subsets: ["latin"],
-  variable: "--font-lora",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const geist = Geist({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-source-sans",
   display: "swap",
 });
 
@@ -43,7 +44,7 @@ export default function RootLayout({
     <html
       data-scroll-behavior="smooth"
       lang="en"
-      className={`${lora.variable} ${geist.variable}`}
+      className={`${fraunces.variable} ${sourceSans.variable}`}
     >
       <body className="min-h-screen flex flex-col">
         <JsonLd data={localBusinessSchema()} />

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
+import { Logo } from "../brand/logo";
 import { nav, site } from "@/lib/site";
 import { Button } from "../ui/button";
 import {
@@ -130,12 +131,12 @@ export function Header() {
   const showBooking = path !== "/book/" && path !== "/book";
   return (
     <header className="relative z-30 border-b bg-background">
-      <Container className="flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
+      <Container className="flex min-h-16 items-center justify-between gap-3 lg:min-h-20">
         <Link
           href="/"
-          className="flex min-h-11 items-center font-heading text-xl font-bold text-ocean-900"
+          className="flex min-h-11 items-center text-ocean-900"
         >
-          {site.name}
+          <Logo />
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-4">
