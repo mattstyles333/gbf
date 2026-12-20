@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lora, Geist } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/header";
+import { OfferModal } from "@/components/offer/offer-modal";
 import { Footer } from "@/components/site/footer";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
 import { pageMetadata } from "@/lib/seo";
@@ -53,6 +54,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileActionBar />
+        <OfferModal />
       </body>
     </html>
   );
