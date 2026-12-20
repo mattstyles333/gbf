@@ -71,7 +71,7 @@ export default function Home() {
       </Section>
       <Section ground="paper">
         <h2>Trips and prices, tax included</h2>
-        <p className="mt-4 max-w-prose">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
+        <p className="mt-4 max-w-[48ch]">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr] lg:[&>:nth-child(2)]:order-first">
           {[trip, ...offers.filter((offer) => !offer.featured)].map((offer) => (
             <OfferCard key={offer.id} offer={offer} />
@@ -109,7 +109,7 @@ export default function Home() {
       </Section>
       <Section>
         <h2>Wake up on the water</h2>
-        <p className="mt-4 max-w-prose">One- and two-bedroom units with air conditioning, a full kitchen and a deck over the creek. Kayaks launch from the property.</p>
+        <p className="mt-4 max-w-[48ch]">One- and two-bedroom units with air conditioning, a full kitchen and a deck over the creek. Kayaks launch from the property.</p>
         <div className="mt-8 mb-4 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4 [&_img]:size-full [&_img]:object-cover">
           <Photo src="/images/gbf/Balcony.jpg" width={640} height={427} className="col-span-2 md:row-span-2" alt="Lodge deck overlooking Bottle Creek" />
           <Photo src="/images/gbf/Lodge-Bedroom-1.jpg" width={6629} height={4417} alt="Bedroom at the Bottle Creek lodge" />
@@ -118,7 +118,7 @@ export default function Home() {
         <Link className={link} href="/lodge/">See the lodge</Link>
       </Section>
       <Section ground="paper">
-        <div className="grid max-w-prose gap-6">
+        <div className="grid max-w-[48ch] gap-6">
           <h2>If the weather or the tides don’t cooperate</h2>
           <p>If your dates have poor tides, we’ll tell you before you pay a deposit.</p>
           {weather && <p>{weather.line}</p>}
@@ -127,7 +127,7 @@ export default function Home() {
       </Section>
       <Section>
         <h2>Quick answers</h2>
-        <div className="mt-8 max-w-prose">
+        <div className="mt-8 max-w-[48ch]">
           <div className="[@media(scripting:none)]:hidden"><FaqList items={questions} /></div>
           <noscript>
             {questions.map(({ q, a }) => <details key={q}><summary className="py-4">{q}</summary>{a}</details>)}

@@ -109,7 +109,7 @@ export default async function LodgePage() {
       </Section>
       <Section id="package">
         <h2>4 nights · 1 guided day on Bottle Creek</h2>
-        <p className="mt-4 mb-8 max-w-prose">The other days are yours: fish from the lodge by kayak if you’re an experienced flats angler (kayak rental included for the stay), or add guided days.</p>
+        <p className="mt-4 mb-8 max-w-[48ch]">The other days are yours: fish from the lodge by kayak if you’re an experienced flats angler (kayak rental included for the stay), or add guided days.</p>
         <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <OfferCard offer={trip} />
@@ -131,7 +131,7 @@ export default async function LodgePage() {
         </div>
       </Section>
       <Section>
-        <div className="max-w-prose">
+        <div className="max-w-[48ch]">
           <h2 className="mb-6">Planning your stay</h2>
           <FaqList items={questions} />
         </div>
