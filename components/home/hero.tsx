@@ -9,7 +9,7 @@ export const poster = "/images/gallery/fishing-along-the-mangroves.jpg";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[80svh] items-end bg-ocean-950 text-sand-50">
+    <section className="relative flex min-h-[80svh] items-end overflow-clip bg-ocean-950 text-sand-50">
       <Photo src={poster} alt="Fishing along the mangroves on Bottle Creek" priority
         width={2000} height={1500} className="absolute inset-x-0 top-0 aspect-4/5 w-full object-cover md:aspect-video md:h-full" />
       <HeroVideo poster={poster} />
