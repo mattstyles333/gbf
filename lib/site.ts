@@ -26,7 +26,7 @@ export const launchOffer = {
   bonuses: [
     "Darrel’s Bottle Creek fly box, with local patterns to keep.",
     "A stocked fridge for your first night, with breakfast basics and cold drinks.",
-    "Your tide plan before you fly, with each day’s best windows.",
+    "Your written tide plan before you fly, with each day’s best windows.",
     "Photos of your fish from your guided day.",
   ],
 } as const;
@@ -38,7 +38,7 @@ export const site = {
   name: "Great Bone Fishing",
   altName: "The Great Bonefishing Company",
   tripAdvisorUrl,
-  rating: { value: 4.7, count: 62 },
+  rating: { value: 4.6, count: 62 },
   phoneUSA: "(336) 655-0541",
   phoneTCI: "(649) 241-6263",
   email: "GreatBonefishing@gmail.com",
@@ -191,11 +191,6 @@ export type Offer = {
   cta: { label: "Check my dates"; href: string };
 };
 const promises = [
-  {
-    removes: "Tide plan for your dates",
-    line: "Before you arrive, we send a short written list of the best tide windows for each day of your stay.",
-    proposed: true,
-  },
   {
     removes: "Licence sorted",
     line: "We arrange your fishing licence before you arrive. The $15/day still applies.",

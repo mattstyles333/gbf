@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/site/section";
 import { OfferCard } from "@/components/site/offer-card";
+import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { ValueStack } from "@/components/site/value-stack";
 import { FaqList } from "@/components/site/faq-list";
 import { CtaBand } from "@/components/site/cta-band";
@@ -113,7 +114,7 @@ export default async function LodgePage() {
         <p className="mt-4 mb-8 max-w-[48ch]">The other days are yours: fish from the lodge by kayak if you’re an experienced flats angler (kayak rental included for the stay), or add guided days.</p>
         <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <OfferCard offer={trip} />
+            <OfferCard offer={trip} bonus={<LaunchBonus />} />
           </div>
           <ValueStack items={trip.includes} />
         </div>

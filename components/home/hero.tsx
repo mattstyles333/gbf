@@ -3,34 +3,49 @@ import { Photo } from "@/components/site/photo";
 import { RatingLine } from "@/components/site/rating-line";
 import { Button } from "@/components/ui/button";
 import { HeroVideo } from "./hero-video";
-import { AnswerBox } from "@/components/site/answer-box";
-import { ferry, fishingHours, offers } from "@/lib/site";
+import { offers, site } from "@/lib/site";
 
 export const poster = "/images/gallery/big-north-caicos-bonefish.jpg";
+const sizes = "(min-width: 1024px) 50vw, 100vw";
+const widths: number[] = JSON.parse(process.env.PHOTO_MANIFEST ?? "{}")[poster]?.widths ?? [];
+const posterSet = widths.map(w => `${poster.replace("/images/", "/_img/").replace(".jpg", "")}-${w}.avif ${w}w`).join(", ");
 const trip = offers.find((offer) => offer.featured)!;
 
 export function Hero() {
   return (
-    <section className="grid bg-background lg:grid-cols-[1fr_minmax(0,568px)_minmax(0,568px)_1fr] lg:px-8">
-      <div className="px-5 pt-8 pb-6 lg:col-start-2 lg:px-0 lg:py-16 lg:pr-12">
-        <h1>Bonefish the empty flats of North Caicos, a ferry ride from Provo.</h1>
+    <section className="mx-auto grid max-w-[1200px] gap-x-8 gap-y-4 bg-background px-5 py-6 md:px-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:py-8">
+      {posterSet && <link rel="preload" as="image" type="image/avif" imageSrcSet={posterSet} imageSizes={sizes} fetchPriority="high" />}
+      <div className="grid gap-3">
+        <p className="text-sm">Guided bonefishing day trips from Providenciales</p>
+        <h1>The local guide who puts you on bonefish.</h1>
+        <p className="text-base leading-snug">Darrel grew up on Bottle Creek and has guided these flats for decades. Two anglers a boat, hard-bottom flats and creeks with no other anglers in sight, and a guide who spots the fish and tells you when to cast.</p>
       </div>
-      <div className="relative order-last aspect-[3/2] overflow-hidden md:aspect-video lg:col-span-full lg:row-start-2 lg:-mx-8">
-        <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
-          width={1400} height={1281} className="size-full object-cover object-[50%_23%] md:object-[50%_15%]" />
-        <HeroVideo poster={poster} />
-      </div>
-      <div className="px-5 pb-6 lg:col-start-3 lg:row-start-1 lg:self-center lg:px-0 lg:py-12 lg:pl-8">
-        <AnswerBox>
-          <p className="leading-snug lg:text-xl">Guided day: <strong>${trip.allInUsd} per boat</strong> · {trip.perAnglerNote}, tax included.</p>
-          <p className="mt-3 max-w-[48ch] text-base text-muted-foreground lg:text-lg">
-            Take the {ferry.crossingMinutes}-minute ferry from Leeward, Providenciales. We meet you at Sandy Point. Fish from {fishingHours} with tackle included. Ferry and licence extra.
-          </p>
-        </AnswerBox>
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t pt-4 text-sm">
-          <Button asChild><Link href={trip.cta.href}>{trip.cta.label}</Link></Button>
+      <div className="contents text-sm lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+        <div className="relative order-last -mx-5 aspect-[4/3] overflow-hidden md:mx-0">
+          <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
+            width={1400} height={1281} sizes={sizes} className="size-full object-cover object-[50%_23%]" />
+          <HeroVideo poster={poster} />
+        </div>
+        <div className="grid gap-2 lg:gap-4 lg:text-base">
           <RatingLine />
-          <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/lodge/">Staying longer? Stay on the water →</Link>
+          <blockquote>“Darrel put me all over fish.” <cite className="whitespace-nowrap not-italic text-muted-foreground">Cullen H, Google</cite></blockquote>
+          <blockquote>“a ‘bonefish whisperer’” <cite className="whitespace-nowrap not-italic text-muted-foreground">wheresmatt, Tripadvisor</cite></blockquote>
+        </div>
+      </div>
+      <div className="grid content-start gap-3 border-t pt-4">
+        <p className="text-base font-semibold">Ferry at 7:30 from Leeward. Fishing at 8. Back on Provo by about 5.</p>
+        <div>
+          <p className="text-xl font-semibold leading-tight">${trip.allInUsd} a boat for two, tax included (${trip.allInUsd / 2} each).</p>
+          <p className="mt-1 text-sm text-muted-foreground">About $954 for two all in, with ferry and licences. Sundays the first ferry is 8:00am.</p>
+        </div>
+        <div className="grid items-center gap-2 sm:grid-cols-[auto_1fr] sm:gap-4">
+          <Button asChild><Link href={trip.cta.href}>{trip.cta.label}</Link></Button>
+          <p className="text-sm">Tell us your Provo dates and we&apos;ll pick your best tide day. Nothing to pay now.</p>
+        </div>
+        <p className="text-sm">If we call off your trip for weather, your deposit comes back.</p>
+        <div className="flex flex-wrap gap-x-6 text-sm underline-offset-4 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
+          <Link href="/lodge/">Staying longer? Stay on the water →</Link>
+          <a className="text-foreground" href="tel:+13366550541">Call {site.phoneUSA}</a>
         </div>
       </div>
     </section>
