@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Photo } from "@/components/site/photo";
 import { RatingLine } from "@/components/site/rating-line";
-import { Container } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { HeroVideo } from "./hero-video";
 import { offers } from "@/lib/site";
@@ -11,23 +10,25 @@ const trip = offers.find((offer) => offer.featured)!;
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[80svh] items-end overflow-clip bg-ocean-950 text-sand-50">
-      <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
-        width={1400} height={1281} className="absolute inset-x-0 top-0 h-72 w-full object-cover object-[50%_23%] md:h-full" />
-      <HeroVideo poster={poster} />
-      <div className="relative mt-36 w-full bg-linear-to-t from-ocean-950 from-60% via-ocean-950/85 via-85% to-transparent pt-24 pb-8 md:mt-0 md:from-0% md:pt-32 md:pb-16">
-        <Container>
-          <h1 className="max-w-[20ch] font-semibold text-balance">Bonefish the flat across from your bed.</h1>
-          <p className="mt-4 max-w-[54ch] text-lg text-pretty lg:text-xl">
-            Four nights on Bottle Creek and one guided day with Darrel. ${trip.allInUsd.toLocaleString("en-US")} per angler with tax, based on two sharing.
-          </p>
-          <p className="mt-2 max-w-[48ch]">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
-          <div className="mt-6 mb-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Button asChild className="border border-ocean-200"><Link href="/book/">Check my dates</Link></Button>
-            <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
-          </div>
+    <section className="grid bg-background lg:grid-cols-[1fr_minmax(0,568px)_minmax(0,568px)_1fr] lg:px-8">
+      <div className="px-5 pt-8 pb-6 lg:col-start-2 lg:px-0 lg:py-16 lg:pr-12">
+        <h1>Bonefish the flat across from your bed.</h1>
+      </div>
+      <div className="relative aspect-[3/2] overflow-hidden md:aspect-[2/1] lg:col-span-full lg:row-start-2 lg:-mx-8 lg:aspect-[5/2]">
+        <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
+          width={1400} height={1281} className="size-full object-cover object-[50%_23%]" />
+        <HeroVideo poster={poster} />
+      </div>
+      <div className="px-5 py-6 lg:col-start-3 lg:row-start-1 lg:self-center lg:px-0 lg:py-12 lg:pl-8">
+        <p className="max-w-[54ch] text-lg leading-snug lg:text-xl">
+          Four nights on Bottle Creek and one guided day with Darrel. ${trip.allInUsd.toLocaleString("en-US")} per angler with tax, based on two sharing.
+        </p>
+        <p className="mt-3 max-w-[48ch] text-muted-foreground">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t pt-4 text-sm">
+          <Button asChild><Link href="/book/">Check my dates</Link></Button>
+          <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
           <RatingLine />
-        </Container>
+        </div>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Logo } from "../brand/logo";
 import Link from "next/link";
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { site, nav } from "@/lib/site";
@@ -6,13 +7,13 @@ import { RatingLine } from "./rating-line";
 export function Footer() {
   return (
     <footer className="bg-ocean-950 py-16 text-sand-50 lg:py-24">
-      <Container className="grid gap-8 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] [&_a]:hover:underline">
+      <Container className="grid gap-12 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] [&_a]:hover:underline">
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center font-heading text-2xl font-bold"
+            className="inline-flex min-h-11 items-center"
           >
-            {site.name}
+            <Logo footer />
           </Link>
           <p>{site.address}</p>
           <RatingLine />
