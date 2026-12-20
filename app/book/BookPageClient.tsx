@@ -11,15 +11,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { BookingBonus, useLaunchBonus } from "@/components/offer/launch-bonus";
-import { launchOffer, offers, payment, site } from "@/lib/site";
+import { addOns, ferry, launchOffer, offers, payment, site } from "@/lib/site";
 import { enquiryMailtoHref, getWeb3FormsAccessKey, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
 const steps = ["Trip", "Dates", "Group", "You"];
+const cards = ["day", "flats-trip", "flats-week"].map(id => offers.find(o => o.id === id)!);
+const dayBonuses = (launchOffer as typeof launchOffer & { dayBonuses?: readonly string[] }).dayBonuses;
 const validationStep = { trip: 1, dates: 2, experience: 3, name: 4, email: 4, phone: 4 };
 type Field = keyof typeof validationStep;
 const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-foreground has-checked:border-foreground has-checked:ring-1 has-checked:ring-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2";
 
-function Planner({ source, confirmed }: { source: string; confirmed: boolean }) {
+function Planner({ source, confirmed }: { source: string; confirmed: string | null }) {
   const [d, setDraft] = useState(() => restore(source));
   const [touched, setTouched] = useState<Field[]>([]);
   const [failure, setFailure] = useState("");
@@ -29,8 +31,8 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = d;
   const { rows, errors, fields, lodge, day } = itinerary(d);
-  const showBonus = useLaunchBonus() && launchOffer.appliesTo.some(id => id === d.trip);
-  const { dates, nights, estimate } = fields;
+  const showBonus = useLaunchBonus() && launchOffer.appliesTo.some(id => id === d.trip) && (!day || !!dayBonuses?.length);
+  const { dates, nights, estimate, provoDates } = fields;
   const configured = !!getWeb3FormsAccessKey();
 
   useEffect(() => {
@@ -82,7 +84,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
     if (result.ok) {
       try { sessionStorage.removeItem(storageKey); } catch { /* Storage blocked. */ }
       setSent("just-sent");
-      window.history.replaceState(null, "", "/book/?sent=1");
+      window.history.replaceState(null, "", day ? "/book/?sent=day" : "/book/?sent=1");
       return;
     }
     setFailure(result.error);
@@ -93,7 +95,9 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
 
   if (sent) return (
     <div className="max-w-2xl space-y-6 break-words">
-      <h2 ref={heading} tabIndex={-1} className="outline-none">{sent === "just-sent"
+      <h2 ref={heading} tabIndex={-1} className="outline-none">{(sent === "just-sent" ? day : confirmed === "day")
+        ? `${sent === "just-sent" ? `Thanks, ${fields.name.split(/\s/)[0]}.` : "Thanks."} We'll reply with your best tide day and the ferry plan.`
+        : sent === "just-sent"
         ? `Thanks, ${fields.name.split(/\s/)[0]}. We'll reply to ${fields.email} with tide windows for your dates.`
         : "Thanks. We’ll reply by email with tide windows for your dates."}</h2>
       <ol className="list-decimal space-y-4 pl-6">
@@ -123,15 +127,19 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
         <p className="text-sm">Estimate — we confirm by email</p>
         <p className="mt-1 text-2xl font-semibold tabular-nums">{estimate}</p>
         {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
+        {day && <p className="mt-2 text-sm">Plus ferry {usd(ferry.roundTripUsd)} and licence {usd(addOns.licencePerDayUsd)} per angler</p>}
       </div>
-      {showBonus && <BookingBonus />}
+      {showBonus && (day ? <div className="grid gap-2 text-sm">
+        <p className="font-semibold">Includes the {launchOffer.headline} if booked by 31 January</p>
+        <ul className="list-disc pl-5">{dayBonuses?.map(line => <li key={line}>{line}</li>)}</ul>
+      </div> : <BookingBonus />)}
       <div className="border-t border-border pt-5">
         <p className="font-medium">${payment.depositUsd} deposit holds your dates</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{payment.cancellation}</p>
       </div>
     </div>
   );
-  const titles = ["Choose your trip", lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
+  const titles = ["Choose your trip", day ? "When are you on Providenciales?" : lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-14">
       <details className="group rounded-xl border border-border bg-card px-4 open:pb-4 lg:hidden">
@@ -155,8 +163,8 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
         <fieldset disabled={sending} className="min-w-0">
           {step === 1 && <div role="radiogroup" aria-label="Trip" aria-describedby="trip-error" className="grid gap-3"
             onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("trip"); }}>
-            {[...offers, null].map((offer, i) => {
-              const id = offer?.id ?? "unsure";
+            {[...cards, null].map((offer, i) => {
+              const id = offer?.id ?? "not-sure";
               const [name, detail] = offer?.name.split(": ") ?? ["Not sure yet"];
               return <label key={id} className={choice}>
                 {offer && <Photo src={photos[id]} alt="" priority width={160} height={120} sizes="(min-width: 768px) 144px, 76px"
@@ -170,13 +178,13 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
                   </>}
                 </span>
                 <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-6 shrink-0 accent-foreground"
-                  checked={d.trip === id} value={id} onChange={() => update({ trip: id, end: id === "day" || !offer ? "" : d.end })} />
+                  checked={d.trip === id} value={id} onChange={() => update({ trip: id, end: offer ? d.end : "", fishingDate: "" })} />
               </label>;
             })}
             {feedback("trip")}
           </div>}
           {step === 2 && <div id="dates" tabIndex={-1} aria-describedby="dates-error">
-            <p aria-live="polite" className="mb-5 text-muted-foreground">{dates || (lodge ? "Select arrival, then departure." : "Choose a fishing date.")}{nights > 0 && ` · ${nights} ${nights === 1 ? "night" : "nights"}`}</p>
+            <p aria-live="polite" className="mb-5 text-muted-foreground">{day || lodge ? d.start ? provoDates || dates : "Select arrival, then departure." : dates || "Choose a fishing date."}{nights > 0 && ` · ${nights} ${nights === 1 ? "night" : "nights"}`}</p>
             <Dates stay={d} day={day} lodge={lodge} update={update} blur={() => touch("dates")} />
             {feedback("dates")}
           </div>}
@@ -240,5 +248,6 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
 export default function BookPageClient() {
   const params = useSearchParams();
   const source = offers.find(o => o.id === params.get("trip"))?.id ?? "";
-  return <Planner source={source} confirmed={params.get("sent") === "1"} />;
+  const sent = params.get("sent");
+  return <Planner source={source} confirmed={sent === "1" || sent === "day" ? sent : null} />;
 }

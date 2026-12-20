@@ -9,6 +9,8 @@ export type EnquiryFields = {
   phone: string;
   trip: string;
   dates: string;
+  provoDates?: string;
+  dayPreference?: "best-tide" | "specific";
   flexible: boolean;
   anglers: string;
   experience: string;
@@ -45,6 +47,7 @@ export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): strin
       `Anglers: ${fields.anglers || "Not specified"}`,
       `Experience: ${fields.experience || "Not specified"}`,
       `Dates: ${fields.dates || (fields.flexible ? "flexible" : "Not specified")}`,
+      ...(fields.dayPreference ? [`Provo dates: ${fields.provoDates}`, `Day preference: ${fields.dayPreference}`] : []),
       ...(fields.nights ? [`Nights: ${fields.nights}`] : []),
       ...(fields.estimate ? [`Estimate with tax: ${fields.estimate}`] : []),
       ...(fields.flexible ? ["Flexible: Yes"] : []),
@@ -110,6 +113,8 @@ export async function submitEnquiry(
         phone: fields.phone,
         trip: fields.trip,
         dates: fields.dates || "flexible",
+        provoDates: fields.provoDates,
+        dayPreference: fields.dayPreference,
         flexible: fields.flexible ? "Yes" : "No",
         anglers: fields.anglers,
         experience: fields.experience,
