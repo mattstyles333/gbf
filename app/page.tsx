@@ -4,7 +4,9 @@ import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { OfferCard } from "@/components/site/offer-card";
 import { Photo } from "@/components/site/photo";
-import { RatingLine } from "@/components/site/rating-line";
+import { RatingSummary } from "@/components/reviews/rating-summary";
+import { FeaturedReview, ReviewCard } from "@/components/reviews/review-card";
+import { ReviewRail } from "@/components/reviews/review-rail";
 import { ReviewQuote } from "@/components/site/review-quote";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
@@ -44,18 +46,20 @@ export default function Home() {
     <div className="lg:text-lg [&_h2]:text-balance">
       <Hero />
       <Section>
-        <h2>What anglers say after a day with Darrel</h2>
-        <div className="mt-4"><RatingLine /></div>
-        <div className="my-8 grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <div className="[&_blockquote]:text-2xl">
-            <ReviewQuote review={review("Cullen H")} size="lg" />
+        <div className="mb-12 grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div className="grid gap-6">
+            <h2>What anglers say after a day with Darrel</h2>
+            <RatingSummary />
           </div>
-          <div className="grid gap-8">
-            <ReviewQuote review={review("tbarkerboston")} />
-            <ReviewQuote review={review("Mitch F")} />
+          <div role="group" aria-label={`Review 1 of ${reviews.length}`}>
+            <FeaturedReview review={review("Cullen H")} />
           </div>
         </div>
-        <Link className={link} href="/reviews/">Read all reviews</Link>
+        <ReviewRail link={<Link className={link} href="/reviews/">Read all reviews</Link>}>
+          {reviews.filter(item => item.reviewer !== "Cullen H").map((item, index) => (
+            <ReviewCard key={item.reviewer} review={item} rail label={`Review ${index + 2} of ${reviews.length}`} />
+          ))}
+        </ReviewRail>
       </Section>
       <Section ground="ocean">
         <h2>How the Flats Trip works</h2>

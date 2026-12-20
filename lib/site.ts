@@ -30,7 +30,9 @@ export const site = {
 };
 export interface Review {
   reviewer: string;
-  meta: string;
+  highlight: string;
+  location?: string;
+  date: string;
   quote: string;
   source: "Tripadvisor" | "Google";
 }
@@ -38,56 +40,68 @@ export interface Review {
 export const reviews: Review[] = [
   {
     reviewer: "WanderlustRG",
-    meta: "Ketchum, Idaho · January 2025",
+    highlight: "This fishery is pretty darn special",
+    location: "Ketchum, Idaho",
+    date: "January 2025",
     quote:
       "This fishery is pretty darn special. Lots of places to look for fish and incredible scenery. We went out with Darrel and he moved us all around Bottle Creek. We saw ample amounts of fish early in the day.",
     source: "Tripadvisor",
   },
   {
     reviewer: "tbarkerboston",
-    meta: "Richmond, Virginia · December 2024",
+    highlight: "my first bonefishing on the fly",
+    location: "Richmond, Virginia",
+    date: "December 2024",
     quote:
       "I had a great experience doing my first bonefishing on the fly. Darrel is an expert guide knowledgeable about the fish, the area, and a great instructor. An incredible setting.",
     source: "Tripadvisor",
   },
   {
     reviewer: "Cullen H",
-    meta: "June 2024",
+    highlight: "Hooked 6 and caught five",
+    date: "June 2024",
     quote:
       "Had a great time fishing with Darrel. Even though I wasn’t casting well Darrel put me all over fish. Hooked 6 and caught five. Unique opportunity to fish in an unbelievable setting.",
     source: "Google",
   },
   {
     reviewer: "Mitch F",
-    meta: "November 2024",
+    highlight: "Incredible fishery, incredible guiding. 10/10",
+    date: "November 2024",
     quote:
       "Incredible fishery, incredible guiding. 10/10. If you don’t bonefish often and want to catch fish — get a guide. Spotting these fish and fooling them is very difficult if you’re not accustomed to it.",
     source: "Tripadvisor",
   },
   {
     reviewer: "Kim G",
-    meta: "January 2025",
+    highlight: "Smiles from ear to ear",
+    date: "January 2025",
     quote:
       "Husband and friend went with Rudy. They had the best time ever. Smiles from ear to ear — caught 4 apiece.",
     source: "Google",
   },
   {
     reviewer: "wheresmatt",
-    meta: "Denver, Colorado · June 2022",
+    highlight: "a ‘bonefish whisperer’",
+    location: "Denver, Colorado",
+    date: "June 2022",
     quote:
       "My 15-year-old son and I went out on a guided fly fishing trip. Our guide Derral was definitely a ‘bonefish whisperer’ — spotting bonefish 100' away and instructing us exactly when and where to cast.",
     source: "Tripadvisor",
   },
   {
     reviewer: "rtailshie",
-    meta: "April 2022",
+    highlight: "He took his time to work with us on our casting",
+    date: "April 2022",
     quote:
       "Great trip and absolutely beautiful scenery. Had a very nice day with Darrel. He took his time to work with us on our casting and helping with the small details involved with hooking up on fish.",
     source: "Tripadvisor",
   },
   {
     reviewer: "rickt505",
-    meta: "Kaslo, Canada · January 2022",
+    highlight: "the size is way above average",
+    location: "Kaslo, Canada",
+    date: "January 2022",
     quote:
       "My wife and I just spent 4 days at the lodge and we’re very pleased with everything. The fishing here is exceptional under the skillful guiding of Derral. Bonefish are abundant and the size is way above average.",
     source: "Tripadvisor",

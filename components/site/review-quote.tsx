@@ -16,7 +16,7 @@ export function ReviewQuote({
         “{review.quote}”
       </blockquote>
       <figcaption className="mt-4 text-sm">
-        {review.reviewer} · {review.source} · {review.meta}
+        {[review.reviewer, review.source, review.location, review.date].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );

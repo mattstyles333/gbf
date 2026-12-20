@@ -1,6 +1,6 @@
 import { JsonLd } from "@/components/site/json-ld";
-import { RatingLine } from "@/components/site/rating-line";
-import { ReviewQuote } from "@/components/site/review-quote";
+import { RatingSummary } from "@/components/reviews/rating-summary";
+import { FeaturedReview, ReviewCard } from "@/components/reviews/review-card";
 import { Section } from "@/components/site/section";
 import { CtaBand } from "@/components/site/cta-band";
 import { pageMetadata } from "@/lib/seo";
@@ -48,26 +48,23 @@ export default function ReviewsPage() {
     <>
       <JsonLd data={reviewsSchema} />
       <Section>
-        <h1>Guest reviews</h1>
-        <div className="mt-6 text-xl md:text-2xl [&_a]:min-h-11 [&_a]:items-center">
-          <RatingLine />
-        </div>
-        <div className="mt-12 max-w-3xl">
-          <ReviewQuote review={reviews[0]} size="lg" />
+        <div className="grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div className="grid gap-6">
+            <h1>Guest reviews</h1>
+            <RatingSummary />
+          </div>
+          <FeaturedReview review={reviews[0]} />
         </div>
       </Section>
       <Section ground="paper">
-        <div className="grid gap-x-16 gap-y-12 md:grid-cols-2">
-          {reviews.slice(1).map((review) => (
-            <ReviewQuote key={review.reviewer} review={review} />
+        <div className="columns-1 gap-6 space-y-6 md:columns-2 lg:columns-3">
+          {reviews.map((review, index) => (
+            <ReviewCard key={review.reviewer} review={review} label={`Review ${index + 1} of ${reviews.length}`} />
           ))}
-          <a
-            href={site.tripAdvisorUrl}
-            className="inline-flex min-h-11 items-center self-center justify-self-start underline underline-offset-4 hover:no-underline"
-          >
-            Read all {site.rating.count} on Tripadvisor
-          </a>
         </div>
+        <a href={site.tripAdvisorUrl} className="mt-8 inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline">
+          Read all {site.rating.count} on Tripadvisor
+        </a>
       </Section>
       <CtaBand
         heading="Fish the North Caicos flats"
