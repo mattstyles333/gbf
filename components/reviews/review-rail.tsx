@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const button = "grid size-11 place-items-center rounded-full border border-current hover:bg-muted active:bg-secondary disabled:opacity-30 disabled:hover:bg-transparent";
+const button = "grid size-11 place-items-center rounded-md border border-current hover:bg-muted active:bg-secondary disabled:opacity-30 disabled:hover:bg-transparent";
 
 export function ReviewRail({ children, link }: { children: ReactNode; link: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);

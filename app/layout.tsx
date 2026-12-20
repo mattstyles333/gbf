@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Geist } from "next/font/google";
+import { Newsreader, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/header";
 import { OfferModal } from "@/components/offer/offer-modal";
@@ -10,15 +10,17 @@ import { site as siteConfig } from "@/lib/site";
 import { JsonLd } from "@/components/site/json-ld";
 import { localBusinessSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 
-const lora = Lora({
+const newsreader = Newsreader({
+  weight: ["500", "600"],
   subsets: ["latin"],
-  variable: "--font-lora",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const geist = Geist({
+const publicSans = Public_Sans({
+  weight: ["400", "600"],
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-public-sans",
   display: "swap",
 });
 
@@ -44,7 +46,7 @@ export default function RootLayout({
     <html
       data-scroll-behavior="smooth"
       lang="en"
-      className={`${lora.variable} ${geist.variable}`}
+      className={`${newsreader.variable} ${publicSans.variable}`}
     >
       <body className="min-h-screen flex flex-col">
         <JsonLd data={localBusinessSchema()} />

@@ -24,7 +24,7 @@ export default function PlannerDialog({ close, complete }: { close: () => void; 
           event.preventDefault();
           previous.current?.focus({ preventScroll: true });
         }}>
-        <DialogTitle className="pr-8 text-balance text-2xl">
+        <DialogTitle className="pr-8 font-heading text-balance text-2xl leading-tight">
           {done ? "Here’s your planner" : "Fishing Bottle Creek in 2027?"}
         </DialogTitle>
         {!done && live && <p>{launchOffer.lead} for a fly box, a stocked fridge on arrival, a daily tide plan and photos of your fish.</p>}

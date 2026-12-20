@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "../brand/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -133,9 +134,9 @@ export function Header() {
       <Container className="flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
         <Link
           href="/"
-          className="flex min-h-11 items-center font-heading text-xl font-bold text-ocean-900"
+          className="flex min-h-11 items-center"
         >
-          {site.name}
+          <Logo />
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-4">

@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function TripPlanner() {
   return (
-    <article className="mx-auto grid max-w-3xl gap-8 px-6 py-12 print:block print:p-0 [&_section]:grid [&_section]:gap-2">
+    <article className="mx-auto grid max-w-xl gap-8 px-5 py-12 md:px-8 print:block print:max-w-none print:p-0 [&_section]:grid [&_section]:gap-2">
       <style>{`@media print {
         @page { size: auto; margin: 15mm }
         body > :not(main), .woot-widget-holder, [role=dialog] { display:none!important }

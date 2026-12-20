@@ -4,44 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-ocean-50: #eef8f8;
-  --color-ocean-100: #d8eded;
-  --color-ocean-200: #b7dcdc;
-  --color-ocean-300: #89c1c7;
-  --color-ocean-400: #569faa;
-  --color-ocean-500: #2e7c8c;
-  --color-ocean-600: #1f6574;
-  --color-ocean-700: #174f5d;
-  --color-ocean-800: #113f4b;
-  --color-ocean-900: #0b2f39;
-  --color-ocean-950: #061923;
-
-  --color-sand-50: #fbf8f2;
-  --color-sand-100: #f6f0e4;
-  --color-sand-200: #ecdfc6;
-  --color-sand-300: #dcc59d;
-  --color-sand-400: #caa56c;
-  --color-sand-500: #b88741;
-  --color-sand-600: #9d6d30;
-  --color-sand-700: #7c5224;
+  --shadow-*: initial;
+  --font-weight-bold: 600;
+  --font-weight-medium: 600;
+  --color-ocean-50: var(--ink-2);
+  --color-ocean-200: var(--ink-4);
+  --color-ocean-600: var(--ink-9);
+  --color-ocean-700: var(--ink-10);
+  --color-ocean-900: var(--ink-12);
+  --color-ocean-950: var(--ink-12);
+  --color-sand-50: var(--bone-2);
 
   --text-xs: 14px;
   --text-xl: 22px;
   --text-2xl: 28px;
   --text-3xl: 28px;
-  --text-4xl: 40px;
-  --text-5xl: 40px;
-  --text-6xl: 64px;
-  --radius-xs: 6px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 10px;
-  --radius-xl: 16px;
-  --radius-2xl: 16px;
+  --text-4xl: 44px;
+  --text-5xl: 44px;
+  --text-6xl: 72px;
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
 }
 @theme inline {
-  --font-heading: var(--font-lora);
-  --font-sans: var(--font-geist);
+  --font-heading: var(--font-newsreader);
+  --font-sans: var(--font-public-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -62,39 +52,98 @@
   --color-ring: var(--ring);
 }
 :root {
-  --background: var(--color-sand-50);
-  --foreground: #14242b;
-  --card: #fffdfa;
+  /* bone · OKLCH from #eee5da */
+  --bone-1: #fefdfc;
+  --bone-2: #faf8f4;
+  --bone-3: #f5efe8;
+  --bone-4: #eee5da;
+  --bone-5: #ddd4ca;
+  --bone-6: #847f79;
+  --bone-7: #7a756f;
+  --bone-8: #726e68;
+  --bone-9: #64605b;
+  --bone-10: #57534f;
+  --bone-11: #484541;
+  --bone-12: #23211f;
+  /* ink · OKLCH from #14242b */
+  --ink-1: #fdfdfd;
+  --ink-2: #f8f8f8;
+  --ink-3: #eff0f1;
+  --ink-4: #e4e6e7;
+  --ink-5: #d3d6d8;
+  --ink-6: #788286;
+  --ink-7: #6d787d;
+  --ink-8: #667176;
+  --ink-9: #576368;
+  --ink-10: #49565c;
+  --ink-11: #3a484e;
+  --ink-12: #14242b;
+  /* channel · OKLCH from #287f7f */
+  --channel-1: #fcfdfd;
+  --channel-2: #f5f9f9;
+  --channel-3: #eaf2f2;
+  --channel-4: #dde9e9;
+  --channel-5: #c6dbda;
+  --channel-6: #478d8d;
+  --channel-7: #348484;
+  --channel-8: #287f7f;
+  --channel-9: #216d6d;
+  --channel-10: #1c5f5f;
+  --channel-11: #164f4f;
+  --channel-12: #072727;
+  /* danger · OKLCH from #ab3030 */
+  --danger-1: #fefdfc;
+  --danger-2: #fdf6f6;
+  --danger-3: #faedeb;
+  --danger-4: #f6e1de;
+  --danger-5: #efccc9;
+  --danger-6: #c05e58;
+  --danger-7: #b94f4b;
+  --danger-8: #b44441;
+  --danger-9: #ab3030;
+  --danger-10: #a72f2f;
+  --danger-11: #7b2020;
+  --danger-12: #400c0c;
+
+  --background: var(--bone-2);
+  --foreground: var(--ink-12);
+  --card: var(--bone-1);
   --popover: var(--card);
-  --primary: var(--color-ocean-600);
-  --primary-foreground: var(--card);
-  --muted: var(--color-sand-100);
-  --muted-foreground: #4b5a60;
-  --secondary: var(--color-sand-200);
-  --accent: var(--color-ocean-100);
+  --primary: var(--channel-9);
+  --primary-foreground: white;
+  --muted: var(--bone-3);
+  --muted-foreground: var(--ink-10);
+  --secondary: var(--bone-4);
+  --accent: var(--ink-3);
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --accent-foreground: var(--foreground);
-  --destructive: var(--color-sand-700);
-  --border: #d9ddd5;
-  --input: var(--muted-foreground);
-  --ring: var(--color-ocean-700);
-  --radius: 10px;
+  --destructive: var(--danger-9);
+  --border: var(--ink-6);
+  --input: var(--ink-7);
+  --ring: var(--ink-8);
+  --radius: 4px;
 }
 @layer base {
   * { @apply border-border; }
   html {scroll-behavior:smooth;}
   body { @apply bg-background font-sans text-foreground antialiased; line-height:1.7; }
-  h1,h2,h3,h4,h5,h6 { @apply font-heading font-bold; line-height:1.2; }
-  h1,h2,h3 { text-wrap: balance; }
-  h1 { @apply text-4xl lg:text-6xl; }
-  h2 { @apply text-2xl lg:text-4xl; }
+  h1,h2,h3,h4,h5,h6 { @apply font-heading font-semibold; line-height:1.2; }
+  h1,h2,h3,h4,h5,h6 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  h1,h2 { letter-spacing: -0.02em; }
+  strong,b { font-weight: 600; }
+  .bg-ocean-900, .bg-ocean-950 { --ring: var(--bone-2); }
+  h1 { @apply text-4xl lg:text-6xl; font-weight:500; line-height:1.04; }
+  h2 { @apply text-2xl lg:text-4xl; line-height:1.12; }
   h3 { @apply text-xl; }
   a:not([class]) {color:var(--color-ocean-700);}
   a:not([class]):hover {text-decoration:underline;}
   ::selection {background:var(--color-ocean-200);color:var(--color-ocean-900);}
 }
+/* Keep an opaque focus edge outside controls with translucent utility rings. */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 @media (width < 48rem) {
   body:has([data-mobile-actions]) {padding-bottom:calc(69px + env(safe-area-inset-bottom));}
   html:has([data-mobile-actions]) {scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom));}

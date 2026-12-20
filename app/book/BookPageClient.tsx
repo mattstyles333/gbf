@@ -121,7 +121,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
       {answers()}
       <div className="border-t border-border pt-5">
         <p className="text-sm">Estimate — we confirm by email</p>
-        <p className="mt-1 font-heading text-2xl font-bold">{estimate}</p>
+        <p className="mt-1 text-2xl font-semibold tabular-nums">{estimate}</p>
         {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
       </div>
       {showBonus && <BookingBonus />}
