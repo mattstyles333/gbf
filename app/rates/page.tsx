@@ -4,7 +4,6 @@ import {
   day,
   extras,
   questions,
-  rainCheck,
   trip,
   usd,
 } from "@/components/rates/data";
@@ -12,6 +11,7 @@ import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { OfferCard } from "@/components/site/offer-card";
+import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
@@ -55,7 +55,7 @@ export default function RatesPage() {
                 }
                 className="absolute top-0 scroll-mt-24"
               />
-              <OfferCard offer={offer} />
+              <OfferCard offer={offer} bonus={offer.featured && <LaunchBonus />} />
             </div>
           ))}
         </div>
@@ -65,9 +65,7 @@ export default function RatesPage() {
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           <h2>What’s included in the {trip.name}?</h2>
           <div className="max-w-[44ch] lg:col-span-2">
-            <ValueStack
-              items={trip.includes.filter((item) => item !== rainCheck)}
-            />
+            <ValueStack items={trip.includes} />
           </div>
         </div>
       </Section>
@@ -127,6 +125,7 @@ export default function RatesPage() {
                 Pay a {usd(payment.depositUsd)} deposit
               </Link>{" "}
               by {payment.depositMethods.join(" or ")} to confirm your trip.
+              <p>{payment.cancellation}</p>
             </li>
             <li>
               Pay the balance. {payment.balance} Venmo, card and PayPal add{" "}
@@ -143,7 +142,7 @@ export default function RatesPage() {
               If your dates have poor tides, we’ll tell you before you pay a
               deposit.
             </p>
-            <p>{rainCheck.line}</p>
+            <p>{payment.cancellation}</p>
           </div>
         </div>
       </Section>

@@ -14,6 +14,21 @@ export interface Area {
   imageUrl: string;
 }
 
+export const launchOffer = {
+  id: "launch-2027",
+  proposed: true,
+  deadline: "2027-01-31",
+  appliesTo: ["flats-trip", "flats-week"],
+  headline: "2027 launch bonus",
+  lead: "Book a Bottle Creek Flats Trip or Flats Week for 2027 by 31 January 2027",
+  bonuses: [
+    "Darrel’s Bottle Creek fly box, with local patterns to keep.",
+    "A stocked fridge for your first night, with breakfast basics and cold drinks.",
+    "Your tide plan before you fly, with each day’s best windows.",
+    "Photos of your fish from your guided day.",
+  ],
+} as const;
+
 export const tripAdvisorUrl =
   "https://www.tripadvisor.com/Attraction_Review-g656907-d12094913-Reviews-The_Great_Bonefishing_Company-North_Caicos_Turks_and_Caicos.html";
 
@@ -30,7 +45,9 @@ export const site = {
 };
 export interface Review {
   reviewer: string;
-  meta: string;
+  highlight: string;
+  location?: string;
+  date: string;
   quote: string;
   source: "Tripadvisor" | "Google";
 }
@@ -38,56 +55,68 @@ export interface Review {
 export const reviews: Review[] = [
   {
     reviewer: "WanderlustRG",
-    meta: "Ketchum, Idaho · January 2025",
+    highlight: "This fishery is pretty darn special",
+    location: "Ketchum, Idaho",
+    date: "January 2025",
     quote:
       "This fishery is pretty darn special. Lots of places to look for fish and incredible scenery. We went out with Darrel and he moved us all around Bottle Creek. We saw ample amounts of fish early in the day.",
     source: "Tripadvisor",
   },
   {
     reviewer: "tbarkerboston",
-    meta: "Richmond, Virginia · December 2024",
+    highlight: "my first bonefishing on the fly",
+    location: "Richmond, Virginia",
+    date: "December 2024",
     quote:
       "I had a great experience doing my first bonefishing on the fly. Darrel is an expert guide knowledgeable about the fish, the area, and a great instructor. An incredible setting.",
     source: "Tripadvisor",
   },
   {
     reviewer: "Cullen H",
-    meta: "June 2024",
+    highlight: "Hooked 6 and caught five",
+    date: "June 2024",
     quote:
       "Had a great time fishing with Darrel. Even though I wasn’t casting well Darrel put me all over fish. Hooked 6 and caught five. Unique opportunity to fish in an unbelievable setting.",
     source: "Google",
   },
   {
     reviewer: "Mitch F",
-    meta: "November 2024",
+    highlight: "Incredible fishery, incredible guiding. 10/10",
+    date: "November 2024",
     quote:
       "Incredible fishery, incredible guiding. 10/10. If you don’t bonefish often and want to catch fish — get a guide. Spotting these fish and fooling them is very difficult if you’re not accustomed to it.",
     source: "Tripadvisor",
   },
   {
     reviewer: "Kim G",
-    meta: "January 2025",
+    highlight: "Smiles from ear to ear",
+    date: "January 2025",
     quote:
       "Husband and friend went with Rudy. They had the best time ever. Smiles from ear to ear — caught 4 apiece.",
     source: "Google",
   },
   {
     reviewer: "wheresmatt",
-    meta: "Denver, Colorado · June 2022",
+    highlight: "a ‘bonefish whisperer’",
+    location: "Denver, Colorado",
+    date: "June 2022",
     quote:
       "My 15-year-old son and I went out on a guided fly fishing trip. Our guide Derral was definitely a ‘bonefish whisperer’ — spotting bonefish 100' away and instructing us exactly when and where to cast.",
     source: "Tripadvisor",
   },
   {
     reviewer: "rtailshie",
-    meta: "April 2022",
+    highlight: "He took his time to work with us on our casting",
+    date: "April 2022",
     quote:
       "Great trip and absolutely beautiful scenery. Had a very nice day with Darrel. He took his time to work with us on our casting and helping with the small details involved with hooking up on fish.",
     source: "Tripadvisor",
   },
   {
     reviewer: "rickt505",
-    meta: "Kaslo, Canada · January 2022",
+    highlight: "the size is way above average",
+    location: "Kaslo, Canada",
+    date: "January 2022",
     quote:
       "My wife and I just spent 4 days at the lodge and we’re very pleased with everything. The fishing here is exceptional under the skillful guiding of Derral. Bonefish are abundant and the size is way above average.",
     source: "Tripadvisor",
@@ -166,28 +195,24 @@ const promises = [
     proposed: true,
   },
   {
-    removes: "Weather rain-check",
-    line: "If your guide calls off a guided day for weather, we move it to another day of your stay or refund that day.",
-    proposed: true,
-  },
-  {
     removes: "Licence sorted",
     line: "We arrange your fishing licence before you arrive. The $15/day still applies.",
     proposed: true,
   },
 ];
+const flyGearUsd = 60;
+export const gearPolicy = `Tackle is included. Fly rod and reel: bring your own or hire ours for $${flyGearUsd} + tax.`;
 const guided = [
   {
     removes: "Packing rods",
-    line: "All tackle and equipment included. Fly gear hire $60 + tax",
+    line: gearPolicy,
   },
   {
     removes: "Choosing dates",
     line: "We match your dates to the tides before you book.",
   },
 ];
-const trip = [
-  { line: "4 nights at the Bottle Creek lodge." },
+const lodgeBenefits = [
   {
     removes: "Getting here",
     line: "We meet you at the Sandy Point ferry. Transfers both ways are included.",
@@ -215,13 +240,13 @@ function priced(offer: Omit<Offer, "allInUsd" | "cta">): Offer {
 }
 const week = priced({
   id: "flats-week",
-  name: "Bottle Creek Flats Trip + 2 guided days",
-  for: "Anglers who want a guide every day",
+  name: "Bottle Creek Flats Week: 6 nights · 3 guided days",
+  for: "Anglers who want more time with a guide",
   priceUsd: 2300,
   priceUnit: "per angler (2 sharing)",
-  summary: "4 nights at the lodge and 3 guided days in total, based on 2 sharing.",
+  summary: "6 nights at the lodge and 3 guided days in total, based on 2 sharing.",
   exclusions: lodgeExclusions,
-  includes: [...trip, { line: "3 guided days in total.", proposed: true }],
+  includes: [{ line: "6 nights at the Bottle Creek lodge and 3 guided days in total.", proposed: true }, ...lodgeBenefits],
   proposed: true,
 });
 export const offers: Offer[] = [
@@ -232,7 +257,7 @@ export const offers: Offer[] = [
     priceUsd: 700,
     priceUnit: "per boat (up to 2 anglers)",
     perAnglerNote: "$392 each for two",
-    summary: "Wade and pole from a classic flats skiff with up to 2 anglers. All tackle and equipment included. Fly gear hire $60 + tax",
+    summary: `Wade and pole from a classic flats skiff with up to 2 anglers. ${gearPolicy}`,
     exclusions: "Not included: fishing licence $15/day; ferry $70 round trip from Providenciales; 3.5% fee if you pay the balance by card, PayPal or Venmo.",
     includes: [
       {
@@ -250,24 +275,28 @@ export const offers: Offer[] = [
     priceUsd: 1250,
     priceUnit: "per angler (2 sharing)",
     featured: true,
-    includes: trip,
+    includes: [{ line: "4 nights at the Bottle Creek lodge." }, ...lodgeBenefits],
   }),
   week,
 ];
 export const PROPOSED_FOR_OWNER: string[] = [
   ...promises.map((p) => `${p.removes}: ${p.line}`),
-  `${week.name}: from $2,300 per angler sharing ($2,576 with tax).`,
+  `${week.name}: $2,300 per angler sharing ($2,576 with tax).`,
 ];
 export const addOns = {
-  flyGearUsd: 60,
+  flyGearUsd,
   licencePerDayUsd: 15,
-  extraGuidedDayPerBoatUsd: 1050,
+  guidedDays: [
+    { name: "Add a guided day during your stay", unit: "per boat", price: 700 },
+    { name: "Add a day with a lodge night and a guided day", unit: "per boat, 2 anglers sharing", price: 1050 },
+  ],
   kayakPerAnglerPerDayUsd: 110,
   kayakLengthsFt: [11, 14],
   kayakAccess: "For experienced anglers after a guided day.",
   taxPercent: 12,
 };
 export const payment = {
+  cancellation: "If we call off your trip for weather, we refund your deposit. Otherwise the $175 deposit is non-refundable; any refund or change of dates is at our discretion.",
   depositUsd: 175,
   depositMethods: ["card", "PayPal"],
   depositPath: "/deposit/",

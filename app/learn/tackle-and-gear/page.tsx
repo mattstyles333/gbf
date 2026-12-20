@@ -1,5 +1,6 @@
 import { Guide, Notes } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
+import { gearPolicy } from "@/lib/site";
 const description =
   "Rods, reels, leaders and wading gear for Bottle Creek and the nearby North Caicos flats.";
 export const metadata = pageMetadata({
@@ -12,7 +13,7 @@ export default function Page() {
     <Guide
       title="Bonefish tackle and gear"
       lead={description}
-      answer="Bring a 9-foot 7- or 8-weight rod for bonefish on North Caicos. Pair it with a smooth drag reel, at least 150 yards of backing and a weight-forward floating line. Guided days include tackle and equipment. Fly gear hire costs $60 plus tax."
+      answer={`Bring a 9-foot 7- or 8-weight rod for bonefish on North Caicos. Pair it with a smooth drag reel, at least 150 yards of backing and a weight-forward floating line. ${gearPolicy}`}
       image={[
         "gallery/ideal-gear-for-bonefishing.jpg",
         "Bonefishing gear for North Caicos",
@@ -28,7 +29,7 @@ export default function Page() {
         ],
         [
           "Can I hire fly gear?",
-          "Yes, for $60 plus tax. Tell us what you already own and we can help you choose.",
+          gearPolicy,
         ],
         [
           "What should I pack for kayak fishing?",

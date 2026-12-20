@@ -21,6 +21,7 @@ export default function PaymentSuccessfulPage() {
       <div className="mt-8 grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-24">
         <div className="space-y-6">
           <p className="text-lg">Thank you. We’ll match your ${payment.depositUsd} deposit to your dates and send details of where to meet us.</p>
+          <p>{payment.cancellation}</p>
           <h2>Your remaining balance</h2>
           <p>{payment.balance} Venmo, card and PayPal add {payment.electronicFeePercent}%.</p>
           <Button asChild><Link href="/travel/">Plan your ferry trip</Link></Button>
