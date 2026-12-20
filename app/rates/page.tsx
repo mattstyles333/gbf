@@ -8,16 +8,16 @@ import {
   trip,
   usd,
 } from "@/components/rates/data";
-import { CtaBand } from "@/components/site/cta-band";
+import { DayCtaBand } from "@/components/provo/day-cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
-import { OfferCard } from "@/components/site/offer-card";
+import { DayEstimate, OfferCard } from "@/components/site/offer-card";
 import { LaunchBonus } from "@/components/offer/launch-bonus";
 import { PageHeader } from "@/components/site/page-header";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
 import { pageMetadata } from "@/lib/seo";
-import { addOns, offers, payment } from "@/lib/site";
+import { addOns, ferry, fishingHours, offers, payment } from "@/lib/site";
 
 export const metadata = pageMetadata({
   path: "/rates/",
@@ -26,14 +26,14 @@ export const metadata = pageMetadata({
   description: `A guided day on North Caicos costs ${usd(day.allInUsd)} for two with tax. Compare boat and lodge prices, ferry fares, licences, fly gear hire and payment options.`,
 });
 
+const week = offers.find(({ id }) => id === "flats-week")!;
 const comparison = [
-  { ...day, featured: true },
+  day,
   {
     ...trip,
-    featured: false,
     summary: "Stay on the water. Experienced flats anglers can fish from the lodge by kayak after the guided day. Kayak rental is included. You can also add guided days.",
   },
-  { ...offers.find(({ id }) => id === "flats-week")!, featured: false },
+  { ...week, name: `Proposed: ${week.name}` },
 ];
 
 export default function RatesPage() {
@@ -42,15 +42,18 @@ export default function RatesPage() {
       <JsonLd data={catalog} />
       <PageHeader
         title="Trips and rates"
-        lead={`A guided day costs ${usd(day.allInUsd)} per boat with tax, or ${day.perAnglerNote}.`}
+        lead={`Guided day: ${usd(day.allInUsd)} per boat · ${day.perAnglerNote}, tax included.`}
       />
       <Section ground="paper">
         <h2 className="mb-4">How much does a bonefishing guide cost in Turks and Caicos?</h2>
         <div className="mb-8">
           <AnswerBox>
-            Pay {usd(day.priceUsd)} plus 12% tax ({usd(day.allInUsd)} for two) for a guided day with tackle included.
-            Fish from 8am to about 2pm, in time for the 4:30pm ferry to Provo.
-            Send your dates and we’ll help you choose a day.
+            <DayEstimate />
+            <p className="mt-4">
+              From Grace Bay: {ferry.driveMinutes} minutes to Leeward, a {ferry.crossingMinutes}-minute ferry.
+              Fish {fishingHours}, then take the {ferry.return} ferry back.
+            </p>
+            <p className="mt-2 text-base">First ferry: {ferry.first} ({ferry.sunday} Sunday; holidays differ). Tackle is included.</p>
           </AnswerBox>
         </div>
         <div className="relative grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr]">
@@ -82,7 +85,7 @@ export default function RatesPage() {
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           <h2>What’s included in the {trip.name}?</h2>
           <div className="max-w-[44ch] lg:col-span-2">
-            <ValueStack items={trip.includes} />
+            <ValueStack items={trip.includes.filter(item => !item.proposed)} />
           </div>
         </div>
       </Section>
@@ -171,7 +174,7 @@ export default function RatesPage() {
           </div>
         </div>
       </Section>
-      <CtaBand
+      <DayCtaBand
         heading="When would you like to fish?"
         lead="Tell us your dates and how many anglers are coming. We’ll check the tides before you book."
       />

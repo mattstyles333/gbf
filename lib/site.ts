@@ -315,6 +315,8 @@ export const addOns = {
   kayakAccess: "For experienced anglers after a guided day.",
   taxPercent: 12,
 };
+export const dayAllInForTwo = offers.find(({ id }) => id === "day")!.allInUsd
+  + 2 * (ferry.roundTripUsd + addOns.licencePerDayUsd);
 export const payment = {
   cancellation,
   depositUsd: 175,

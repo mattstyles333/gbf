@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AnswerBox } from "@/components/site/answer-box";
-import { CtaBand } from "@/components/site/cta-band";
+import { DayCtaBand } from "@/components/provo/day-cta-band";
+import { DayEstimate } from "@/components/site/offer-card";
 import { FaqList } from "@/components/site/faq-list";
 import { JsonLd } from "@/components/site/json-ld";
 import { Photo } from "@/components/site/photo";
@@ -8,12 +9,11 @@ import { Section } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { breadcrumbSchema, touristTripSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { addOns, ferry, gearPolicy, offers, payment } from "@/lib/site";
+import { addOns, dayAllInForTwo as estimate, ferry, fishingHours, gearPolicy, offers, payment } from "@/lib/site";
 
 const path = "/providenciales-bonefishing/";
 const image = "/images/gallery/typical-flat-in-better.jpg";
 const day = offers.find(({ id }) => id === "day")!;
-const estimate = day.allInUsd + 2 * (ferry.roundTripUsd + addOns.licencePerDayUsd);
 const departures = `${ferry.first} (${ferry.sunday} Sunday; holidays differ)`;
 
 export const metadata = pageMetadata({
@@ -50,9 +50,13 @@ export default function Provo() {
         <h1 className="max-w-[22ch] text-balance">Bonefishing from Providenciales</h1>
         <div className="my-6">
           <AnswerBox>
-            Take the ferry to North Caicos and fish from 8am to about 2pm.
-            We meet you at Sandy Point. A guided day costs ${day.allInUsd} per boat for two with tax.
-            Tackle is included. Send us your Provo dates and we’ll help you pick a day around the tides.
+            <p className="mb-2"><strong>${day.allInUsd} per boat</strong> · {day.perAnglerNote}, tax included.</p>
+            <DayEstimate />
+            <p className="mt-4">
+              From Grace Bay: {ferry.driveMinutes} minutes to Leeward, a {ferry.crossingMinutes}-minute ferry.
+              Fish {fishingHours}, then take the {ferry.return} ferry back.
+            </p>
+            <p className="mt-2 text-base">First ferry: {departures}. We meet you at Sandy Point. Tackle is included.</p>
           </AnswerBox>
         </div>
         <Button asChild><Link href={day.cta.href}>Check my dates</Link></Button>
@@ -123,7 +127,7 @@ export default function Provo() {
           <FaqList items={questions} />
         </div>
       </Section>
-      <CtaBand heading="When are you on Provo?" lead="Tell us your dates and we’ll help match your fishing day to the tides and conditions." />
+      <DayCtaBand heading="When are you on Provo?" lead="Tell us your dates and we’ll help match your fishing day to the tides and conditions." />
     </>
   );
 }
