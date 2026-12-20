@@ -48,7 +48,7 @@ export default function Home() {
       <Section>
         <div className="mb-12 grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="grid gap-6">
-            <h2>What anglers say after a day with Darrel</h2>
+            <h2>What anglers say about fishing on North Caicos</h2>
             <RatingSummary />
           </div>
           <div role="group" aria-label={`Review 1 of ${reviews.length}`}>

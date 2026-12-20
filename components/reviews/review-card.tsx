@@ -12,7 +12,7 @@ function Attribution({ review }: { review: Review }) {
       <div>
         <div className="flex flex-wrap items-center gap-x-3">
           <strong className="text-base font-semibold">{reviewer}</strong>
-          <span className="inline-flex items-center gap-1 text-muted-foreground"><Glyph />{source}</span>
+          <span className="inline-flex items-center gap-1 leading-6 text-muted-foreground"><Glyph />{source}</span>
         </div>
         <p className="text-muted-foreground">{location && `${location} · `}<span className="whitespace-nowrap">{date}</span></p>
       </div>
