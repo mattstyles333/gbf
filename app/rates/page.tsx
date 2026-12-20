@@ -24,6 +24,10 @@ export const metadata = pageMetadata({
   description: `Compare North Caicos bonefishing trips: ${usd(day.allInUsd)} per boat for a guided day or ${usd(trip.allInUsd)} per angler sharing for the lodge package, including tax.`,
 });
 
+const comparison = ["flats-trip", "day", "flats-week"].map(
+  (id) => offers.find((offer) => offer.id === id)!,
+);
+
 export default function RatesPage() {
   return (
     <>
@@ -34,10 +38,14 @@ export default function RatesPage() {
       />
       <Section ground="paper">
         <h2 className="sr-only">Compare bonefishing trips</h2>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {offers.map((offer) => (
-            <div key={offer.id} id={offer.id} className="scroll-mt-24">
-              <div
+        <div className="relative grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr]">
+          {comparison.map((offer) => (
+            <div
+              key={offer.id}
+              className={`relative lg:contents ${offer.id === "day" ? "lg:[&>*]:order-first" : ""}`}
+            >
+              <span id={offer.id} className="absolute top-0 scroll-mt-24" />
+              <span
                 id={
                   offer.id === "day"
                     ? "guided"
@@ -45,19 +53,18 @@ export default function RatesPage() {
                       ? "lodge-packages"
                       : undefined
                 }
-                className="h-full scroll-mt-24 lg:[&_h3]:min-h-[2.4em]"
-              >
-                <OfferCard offer={offer} />
-              </div>
+                className="absolute top-0 scroll-mt-24"
+              />
+              <OfferCard offer={offer} />
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-prose">
+        <p className="mt-6 max-w-[56ch]">
           {day.includes[0].line} {day.includes[1].line}
         </p>
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           <h2>What’s included in the {trip.name}?</h2>
-          <div className="lg:col-span-2">
+          <div className="max-w-[56ch] lg:col-span-2">
             <ValueStack
               items={trip.includes.filter((item) => item !== rainCheck)}
             />
@@ -66,7 +73,7 @@ export default function RatesPage() {
       </Section>
       <Section>
         <div className="grid gap-8 lg:grid-cols-3">
-          <div>
+          <div className="max-w-[56ch]">
             <h2>Add-ons</h2>
             <p className="mt-4">Kayak access: {addOns.kayakAccess}</p>
             <p className="mt-4">
@@ -111,7 +118,7 @@ export default function RatesPage() {
       <Section ground="paper">
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>How payment works</h2>
-          <ol className="grid list-decimal gap-6 pl-6 text-lg lg:col-span-2">
+          <ol className="grid max-w-[56ch] list-decimal gap-6 pl-6 text-lg lg:col-span-2">
             <li>
               <Link
                 href={payment.depositPath}
@@ -131,7 +138,7 @@ export default function RatesPage() {
       <Section>
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>If plans change</h2>
-          <div className="grid max-w-prose gap-4 text-lg lg:col-span-2">
+          <div className="grid max-w-[56ch] gap-4 text-lg lg:col-span-2">
             <p>
               If your dates have poor tides, we’ll tell you before you pay a
               deposit.
@@ -143,7 +150,7 @@ export default function RatesPage() {
       <Section ground="paper">
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>Questions about rates</h2>
-          <div className="lg:col-span-2">
+          <div className="max-w-[56ch] lg:col-span-2">
             <FaqList items={questions} />
           </div>
         </div>

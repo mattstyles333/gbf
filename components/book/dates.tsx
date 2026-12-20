@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Label } from "@/components/ui/label";
 
-export function Dates({ onChange, onBlur, error }: {
+export function Dates({ label, onChange, onBlur, error }: {
+  label: string;
   onChange: (dates: string, flexible: boolean) => void;
   onBlur: () => void;
   error?: string;
@@ -24,7 +25,7 @@ export function Dates({ onChange, onBlur, error }: {
     <div className="grid gap-2" onBlur={event => {
       if (!open && !event.currentTarget.contains(event.relatedTarget)) onBlur();
     }}>
-      <Label htmlFor="dates" className="text-base">Fishing dates</Label>
+      <Label htmlFor="dates" className="text-base">{label}</Label>
       <p id="hint" className="text-sm">Choose one day or select a start and end date.</p>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -33,7 +34,7 @@ export function Dates({ onChange, onBlur, error }: {
             {describe(range) || "Choose dates"}
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" collisionPadding={8} className="w-auto p-0" aria-label="Fishing dates">
+        <PopoverContent align="start" collisionPadding={8} className="w-auto p-0" aria-label={label}>
           <Calendar mode="range" min={1} autoFocus resetOnSelect
             className="[--cell-size:min(11vw,44px)]"
             defaultMonth={range?.from} startMonth={today} disabled={{ before: today }}
