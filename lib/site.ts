@@ -18,7 +18,9 @@ export const launchOffer = {
   id: "launch-2027",
   proposed: true,
   deadline: "2027-01-31",
-  appliesTo: ["flats-trip", "flats-week"],
+  appliesTo: ["day", "flats-trip", "flats-week"],
+  dayLead: "Book a 2027 guided day by 31 January 2027",
+  dayBonuses: ["Photos of your fish.", "One of Darrel’s Bottle Creek flies to keep."],
   headline: "2027 launch bonus",
   lead: "Book a Bottle Creek Flats Trip or Flats Week for 2027 by 31 January 2027",
   bonuses: [
@@ -249,9 +251,24 @@ const week = priced({
   includes: [{ line: "6 nights at the Bottle Creek lodge and 3 guided days in total.", proposed: true }, ...lodgeBenefits],
   proposed: true,
 });
+export const ferry = {
+  from: "Leeward, Providenciales",
+  to: "Sandy Point, North Caicos",
+  driveMinutes: 10,
+  crossingMinutes: 30,
+  roundTripUsd: 70,
+  reservationRequired: false,
+  first: "7:30am Monday to Saturday",
+  sunday: "8:00am",
+  return: "4:30pm",
+  note: "Sunday and holiday times differ. Check before booking flights.",
+};
+export const fishingHours = "8am to about 2pm";
+const cancellation = "If we call off your trip for weather, we refund your deposit. Otherwise the $175 deposit is non-refundable; any refund or change of dates is at our discretion.";
 export const offers: Offer[] = [
   priced({
     id: "day",
+    featured: true,
     name: "Ferry-to-Flats Guided Day",
     for: "Guests staying on Providenciales",
     priceUsd: 700,
@@ -260,10 +277,12 @@ export const offers: Offer[] = [
     summary: `Wade and pole from a classic flats skiff with up to 2 anglers. ${gearPolicy}`,
     exclusions: "Not included: fishing licence $15/day; ferry $70 round trip from Providenciales; 3.5% fee if you pay the balance by card, PayPal or Venmo.",
     includes: [
-      {
-        line: "We meet you at Sandy Point. Wade and pole from a classic flats skiff from 8am to about 2pm, in time for the 4:30pm ferry.",
-      },
-      ...guided,
+      { removes: `About ${ferry.driveMinutes + ferry.crossingMinutes} minutes from Grace Bay`, line: `Allow ${ferry.driveMinutes} minutes for the drive to Leeward and ${ferry.crossingMinutes} minutes for the crossing, plus time to board.` },
+      { removes: "No North Caicos transfer to arrange", line: "We meet you at Sandy Point and take you to the boat." },
+      { removes: "Back for dinner", line: `Fish from ${fishingHours}, in time for the ${ferry.return} ferry.` },
+      { removes: "Your best tide day", line: "Tell us your Provo dates and we’ll suggest a day based on tides and conditions." },
+      { removes: "Gear on the boat", line: gearPolicy },
+      { removes: "Weather refund", line: cancellation },
     ],
   }),
   priced({
@@ -274,7 +293,6 @@ export const offers: Offer[] = [
     for: "Anglers planning a fishing trip",
     priceUsd: 1250,
     priceUnit: "per angler (2 sharing)",
-    featured: true,
     includes: [{ line: "4 nights at the Bottle Creek lodge." }, ...lodgeBenefits],
   }),
   week,
@@ -283,6 +301,7 @@ export const PROPOSED_FOR_OWNER: string[] = [
   ...promises.map((p) => `${p.removes}: ${p.line}`),
   `${week.name}: $2,300 per angler sharing ($2,576 with tax).`,
   `P5 ${launchOffer.headline}: ${launchOffer.lead}. ${launchOffer.bonuses.join(" ")}`,
+  `P5 ${launchOffer.dayLead}: ${launchOffer.dayBonuses.join(" ")}`,
 ];
 export const addOns = {
   flyGearUsd,
@@ -297,23 +316,13 @@ export const addOns = {
   taxPercent: 12,
 };
 export const payment = {
-  cancellation: "If we call off your trip for weather, we refund your deposit. Otherwise the $175 deposit is non-refundable; any refund or change of dates is at our discretion.",
+  cancellation,
   depositUsd: 175,
   depositMethods: ["card", "PayPal"],
   depositPath: "/deposit/",
   balance: "Cash on the day or Venmo, card or PayPal the day before.",
   electronicFeePercent: 3.5,
   venmo: "@Kevin-Styles-1",
-};
-export const ferry = {
-  from: "Leeward, Providenciales",
-  to: "Sandy Point, North Caicos",
-  roundTripUsd: 70,
-  reservationRequired: false,
-  first: "7:30am Monday to Saturday",
-  sunday: "8:00am",
-  return: "4:30pm",
-  note: "Sunday and holiday times differ. Check before booking flights.",
 };
 export const lodge = {
   season: "Lodge 2026/27",
@@ -334,6 +343,7 @@ export const stays = [
   },
 ];
 export const nav: NavItem[] = [
+  { label: "Day trips", href: "/providenciales-bonefishing/" },
   {
     label: "Fishing",
     href: "/fishing/",
