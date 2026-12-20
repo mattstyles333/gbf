@@ -109,9 +109,9 @@ function Enquiry({ initialTrip }: { initialTrip: string }) {
 
   return (
     <form noValidate onSubmit={send} className="min-w-0 space-y-8">
-      <p className="max-w-prose text-lg">Tell us when you’d like to come. We’ll reply by email with the tide windows for those dates and what we recommend.</p>
+      <p className="max-w-[56ch] text-lg">Tell us when you’d like to come. We’ll reply by email with the tide windows for those dates and what we recommend.</p>
       {!configured && <div role="status">
-        <p>The enquiry form is not configured yet. Please email or call us using the links below.</p>
+        <p className="max-w-[56ch]">The enquiry form is not configured yet. Please email or call us using the links below.</p>
         <Contact mailto={enquiryMailtoHref(fields, site.email)} />
       </div>}
       <input hidden type="text" name={HONEYPOT_FIELD_NAME} autoComplete="off" tabIndex={-1} aria-label="Website" />

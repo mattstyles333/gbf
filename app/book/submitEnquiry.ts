@@ -16,6 +16,9 @@ export type EnquiryFields = {
 };
 
 function subjectFor(fields: EnquiryFields) {
+  if (!fields.trip || !fields.anglers || (!fields.dates && !fields.flexible)) {
+    return "[new site] Trip enquiry";
+  }
   return `[new site] Trip enquiry: ${fields.trip} · ${fields.dates || "flexible"} · ${fields.anglers}`;
 }
 
@@ -35,11 +38,11 @@ export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): strin
       `Name: ${fields.name}`,
       `Email: ${fields.email}`,
       `Phone: ${fields.phone || "—"}`,
-      `Trip: ${fields.trip}`,
-      `Anglers: ${fields.anglers}`,
-      `Experience: ${fields.experience}`,
-      `Dates: ${fields.dates || "flexible"}`,
-      `Flexible: ${fields.flexible ? "Yes" : "No"}`,
+      `Trip: ${fields.trip || "Not specified"}`,
+      `Anglers: ${fields.anglers || "Not specified"}`,
+      `Experience: ${fields.experience || "Not specified"}`,
+      `Dates: ${fields.dates || (fields.flexible ? "flexible" : "Not specified")}`,
+      ...(fields.flexible ? ["Flexible: Yes"] : []),
       "",
       fields.notes || "No additional message.",
     ].join("\n"),
