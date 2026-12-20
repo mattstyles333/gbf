@@ -60,7 +60,7 @@ export default function RatesPage() {
           {comparison.map((offer) => (
             <div
               key={offer.id}
-              className={`relative lg:contents ${offer.id === "flats-trip" ? "lg:[&>*]:order-first" : ""}`}
+              className={`relative lg:grid lg:row-span-7 lg:grid-rows-subgrid ${offer.id === "flats-trip" ? "lg:order-first" : ""}`}
             >
               <span id={offer.id} className="absolute top-0 scroll-mt-24" />
               <span
