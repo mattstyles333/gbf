@@ -5,6 +5,7 @@ import { Header } from "@/components/site/header";
 import { OfferModal } from "@/components/offer/offer-modal";
 import { Footer } from "@/components/site/footer";
 import { MobileActionBar } from "@/components/site/mobile-action-bar";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { pageMetadata } from "@/lib/seo";
 import { site as siteConfig } from "@/lib/site";
 import { JsonLd } from "@/components/site/json-ld";
@@ -55,7 +56,10 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <MobileActionBar />
+        <MobileActionBar
+          chat={process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL?.trim() &&
+            process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN?.trim() ? <ChatLauncher /> : null}
+        />
         <OfferModal />
       </body>
     </html>

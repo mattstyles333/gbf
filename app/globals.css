@@ -145,8 +145,11 @@
 /* Keep an opaque focus edge outside controls with translucent utility rings. */
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 @media (width < 48rem) {
-  body:has([data-mobile-actions]) {padding-bottom:calc(69px + env(safe-area-inset-bottom));}
-  html:has([data-mobile-actions]) {scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom));}
+  html:has([data-mobile-actions]) {
+    --mobile-actions-height: calc(69px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: var(--mobile-actions-height);
+  }
+  body:has([data-mobile-actions]) {padding-bottom:var(--mobile-actions-height);}
 }
 
 /* Keep the home and rates anchor wrappers in the comparison grid. */

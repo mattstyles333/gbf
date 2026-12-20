@@ -3,6 +3,7 @@
 import { LoaderCircle, Mail, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
+import { buttonVariants } from "../ui/button";
 
 declare global {
   interface Window {
@@ -85,9 +86,11 @@ function Launcher({
     document.head.append(script);
   }
 
-  // Booking bar: 44px controls + 24px padding + 1px border, then 12px clear.
-  const style =
-    "fixed right-4 bottom-[calc(5rem+1px+env(safe-area-inset-bottom))] z-30 grid size-14 place-items-center rounded-full bg-ocean-900 text-sand-50 shadow-md hover:bg-ocean-950 md:right-6 md:bottom-6";
+  const style = buttonVariants({
+    variant: "ghost",
+    className:
+      "max-[375px]:has-[>svg]:px-2 md:fixed md:right-6 md:bottom-6 md:z-30 md:size-14 md:rounded-full md:bg-ocean-900 md:text-sand-50 md:shadow-md md:hover:bg-ocean-950 md:hover:text-sand-50 md:[&_svg]:size-6",
+  });
   if (state === "failed") {
     return (
       <a
@@ -96,6 +99,7 @@ function Launcher({
         aria-label="Chat unavailable. Email us"
       >
         <Mail aria-hidden />
+        <span className="md:hidden">Email</span>
       </a>
     );
   }
@@ -104,6 +108,7 @@ function Launcher({
       type="button"
       className={style}
       aria-label="Questions? Chat with us"
+      aria-busy={state === "loading"}
       disabled={state === "loading"}
       onClick={openChat}
     >
@@ -112,6 +117,7 @@ function Launcher({
       ) : (
         <MessageCircle aria-hidden />
       )}
+      <span className="md:hidden">Chat</span>
     </button>
   );
 }
