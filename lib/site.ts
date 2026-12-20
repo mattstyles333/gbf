@@ -166,28 +166,24 @@ const promises = [
     proposed: true,
   },
   {
-    removes: "Weather rain-check",
-    line: "If your guide calls off a guided day for weather, we move it to another day of your stay or refund that day.",
-    proposed: true,
-  },
-  {
     removes: "Licence sorted",
     line: "We arrange your fishing licence before you arrive. The $15/day still applies.",
     proposed: true,
   },
 ];
+const flyGearUsd = 60;
+export const gearPolicy = `Tackle is included. Fly rod and reel: bring your own or hire ours for $${flyGearUsd} + tax.`;
 const guided = [
   {
     removes: "Packing rods",
-    line: "All tackle and equipment included. Fly gear hire $60 + tax",
+    line: gearPolicy,
   },
   {
     removes: "Choosing dates",
     line: "We match your dates to the tides before you book.",
   },
 ];
-const trip = [
-  { line: "4 nights at the Bottle Creek lodge." },
+const lodgeBenefits = [
   {
     removes: "Getting here",
     line: "We meet you at the Sandy Point ferry. Transfers both ways are included.",
@@ -215,13 +211,13 @@ function priced(offer: Omit<Offer, "allInUsd" | "cta">): Offer {
 }
 const week = priced({
   id: "flats-week",
-  name: "Bottle Creek Flats Trip + 2 guided days",
-  for: "Anglers who want a guide every day",
+  name: "Bottle Creek Flats Week: 6 nights · 3 guided days",
+  for: "Anglers who want more time with a guide",
   priceUsd: 2300,
   priceUnit: "per angler (2 sharing)",
-  summary: "4 nights at the lodge and 3 guided days in total, based on 2 sharing.",
+  summary: "6 nights at the lodge and 3 guided days in total, based on 2 sharing.",
   exclusions: lodgeExclusions,
-  includes: [...trip, { line: "3 guided days in total.", proposed: true }],
+  includes: [{ line: "6 nights at the Bottle Creek lodge and 3 guided days in total.", proposed: true }, ...lodgeBenefits],
   proposed: true,
 });
 export const offers: Offer[] = [
@@ -232,7 +228,7 @@ export const offers: Offer[] = [
     priceUsd: 700,
     priceUnit: "per boat (up to 2 anglers)",
     perAnglerNote: "$392 each for two",
-    summary: "Wade and pole from a classic flats skiff with up to 2 anglers. All tackle and equipment included. Fly gear hire $60 + tax",
+    summary: `Wade and pole from a classic flats skiff with up to 2 anglers. ${gearPolicy}`,
     exclusions: "Not included: fishing licence $15/day; ferry $70 round trip from Providenciales; 3.5% fee if you pay the balance by card, PayPal or Venmo.",
     includes: [
       {
@@ -250,24 +246,28 @@ export const offers: Offer[] = [
     priceUsd: 1250,
     priceUnit: "per angler (2 sharing)",
     featured: true,
-    includes: trip,
+    includes: [{ line: "4 nights at the Bottle Creek lodge." }, ...lodgeBenefits],
   }),
   week,
 ];
 export const PROPOSED_FOR_OWNER: string[] = [
   ...promises.map((p) => `${p.removes}: ${p.line}`),
-  `${week.name}: from $2,300 per angler sharing ($2,576 with tax).`,
+  `${week.name}: $2,300 per angler sharing ($2,576 with tax).`,
 ];
 export const addOns = {
-  flyGearUsd: 60,
+  flyGearUsd,
   licencePerDayUsd: 15,
-  extraGuidedDayPerBoatUsd: 1050,
+  guidedDays: [
+    { name: "Add a guided day during your stay", unit: "per boat", price: 700 },
+    { name: "Add a day with a lodge night and a guided day", unit: "per boat, 2 anglers sharing", price: 1050 },
+  ],
   kayakPerAnglerPerDayUsd: 110,
   kayakLengthsFt: [11, 14],
   kayakAccess: "For experienced anglers after a guided day.",
   taxPercent: 12,
 };
 export const payment = {
+  cancellation: "If we call off your trip for weather, we refund your deposit. Otherwise the $175 deposit is non-refundable; any refund or change of dates is at our discretion.",
   depositUsd: 175,
   depositMethods: ["card", "PayPal"],
   depositPath: "/deposit/",

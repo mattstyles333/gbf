@@ -1,5 +1,6 @@
 import { Guide } from "@/components/guides/guide";
 import { pageMetadata } from "@/lib/seo";
+import { gearPolicy } from "@/lib/site";
 const description =
   "Plan your first day on the flats of Bottle Creek, from choosing a tide to releasing a bonefish.";
 export const metadata = pageMetadata({
@@ -39,7 +40,7 @@ export default function Page() {
         ],
         [
           "Do I need tackle?",
-          "Guided days include tackle and equipment. Fly gear hire costs $60 plus tax.",
+          gearPolicy,
         ],
       ]}
     >

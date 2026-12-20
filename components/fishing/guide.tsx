@@ -51,7 +51,7 @@ export function Guide({
       </Section>
       <CtaBand
         heading="How do the tides look for your dates?"
-        lead="Tell us when you’re coming and how you like to fish. If your dates have poor tides, we’ll tell you before you pay a deposit."
+        lead="Tell us when you’re coming and how you like to fish. If your dates have poor tides, we’ll tell you before you book."
       />
     </>
   );

@@ -1,32 +1,26 @@
-import { addOns, ferry, offers, site } from "@/lib/site";
+import { addOns, ferry, gearPolicy, offers, payment, site } from "@/lib/site";
 
 export const usd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
 export const day = offers.find((offer) => offer.id === "day")!;
 export const trip = offers.find((offer) => offer.featured)!;
-export const rainCheck = trip.includes.find(
-  (item) => item.removes === "Weather rain-check",
-)!;
 
-export const extras = [
-  {
-    name: "Extra guided day",
-    unit: "per boat",
-    price: addOns.extraGuidedDayPerBoatUsd,
-  },
+const rows: { name: string; unit?: string; price: number; id?: string; taxExempt?: boolean }[] = [
+  ...addOns.guidedDays,
   {
     name: "Kayak day",
     unit: "per angler",
     price: addOns.kayakPerAnglerPerDayUsd,
     id: "diy-options",
   },
-  { name: "Fly gear hire", price: addOns.flyGearUsd },
+  { name: "Fly rod and reel hire", price: addOns.flyGearUsd },
   {
     name: "Fishing licence",
     unit: "per day · government fee, no tax added",
     price: addOns.licencePerDayUsd,
     taxExempt: true,
   },
-].map((row) => ({
+];
+export const extras = rows.map((row) => ({
   ...row,
   total: row.taxExempt
     ? null
@@ -36,7 +30,7 @@ export const extras = [
 export const questions = [
   {
     q: "How much does bonefishing in Turks & Caicos cost?",
-    a: `A guided day on North Caicos costs ${usd(day.priceUsd)} per boat, or ${usd(day.allInUsd)} with tax (${day.perAnglerNote}). The Bottle Creek Flats Trip includes four nights at the lodge and one guided day for ${usd(trip.priceUsd)} per angler sharing, or ${usd(trip.allInUsd)} with tax.`,
+    a: `A guided day on North Caicos costs ${usd(day.priceUsd)} per boat, or ${usd(day.allInUsd)} with tax (${day.perAnglerNote}). The Bottle Creek Flats Trip includes four nights at the lodge and one guided day for ${usd(trip.priceUsd)} per angler sharing, or ${usd(trip.allInUsd)} with tax. ${payment.cancellation}`,
   },
   {
     q: "Is the guided day per person or per boat?",
@@ -48,8 +42,9 @@ export const questions = [
   },
   {
     q: "What's not included?",
-    a: `Budget for the ferry (${usd(ferry.roundTripUsd)} round trip) and your fishing licence. Fly gear hire is extra. The lodge package includes transfers from Sandy Point and back, but not the ferry fare.`,
+    a: `Budget for the ferry (${usd(ferry.roundTripUsd)} round trip) and your fishing licence. ${gearPolicy} The lodge package includes transfers from Sandy Point and back, but not the ferry fare. Additional guided days cost extra.`,
   },
+  { q: "How do I pay, and what if I cancel?", a: `Pay the $175 deposit by card or PayPal. ${payment.cancellation} Balance: ${payment.balance} Card, PayPal and Venmo add 3.5%.` },
   { q: "Can one angler book?", a: "Yes. Ask us for solo prices." },
 ];
 

@@ -9,7 +9,7 @@ import { ReviewQuote } from "@/components/site/review-quote";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
 import { pageMetadata } from "@/lib/seo";
-import { offers, reviews, water } from "@/lib/site";
+import { gearPolicy, offers, payment, reviews, water } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Turks & Caicos Bonefishing on North Caicos — Great Bone Fishing",
@@ -27,15 +27,14 @@ const steps = [
 ];
 
 const questions = [
-  { q: "What does a trip cost with tax?", a: "The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day." },
+  { q: "What does a trip cost with tax?", a: `The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day. ${payment.cancellation}` },
   { q: "How do I get there from Provo?", a: "Take the ferry from Leeward to Sandy Point, where we meet you. It’s $70 round trip, no reservation needed. The first ferry leaves at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). Check times before booking flights." },
   { q: "Can I come if I’ve never caught a bonefish?", a: "Start with a guided day. Darrel can help you spot fish and work on your cast. Kayak fishing on your own is for experienced anglers after a guided day." },
-  { q: "Is fishing gear included?", a: "All tackle and equipment included. Fly gear hire $60 + tax." },
+  { q: "Is fishing gear included?", a: gearPolicy },
   { q: "When is the best time to see tailing bonefish?", a: "Winter: “The best time for tailing fish. Daytime temperatures in the 70s, night time in the 60s.”" },
 ];
 
 const trip = offers.find((offer) => offer.featured)!;
-const weather = trip.includes.find((item) => item.removes === "Weather rain-check");
 const review = (name: string) => reviews.find((item) => item.reviewer === name)!;
 const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 const split = "grid items-center gap-8 md:grid-cols-2 lg:gap-16";
@@ -121,7 +120,7 @@ export default function Home() {
         <div className="grid max-w-[48ch] gap-6">
           <h2>If the weather or the tides don’t cooperate</h2>
           <p>If your dates have poor tides, we’ll tell you before you pay a deposit.</p>
-          {weather && <p>{weather.line}</p>}
+          <p>{payment.cancellation}</p>
           <p>Two anglers per boat, never more.</p>
         </div>
       </Section>
