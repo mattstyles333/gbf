@@ -1,66 +1,55 @@
-import { useState } from "react";
-import { format } from "date-fns";
-import type { DateRange } from "react-day-picker";
+import { useEffect, useState } from "react";
+import { format, parseISO } from "date-fns";
+import { Switch } from "radix-ui";
+import type { Modifiers } from "react-day-picker";
 import { Calendar } from "@/components/ui/calendar";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Label } from "@/components/ui/label";
 
-export function Dates({ label, onChange, onBlur, error }: {
-  label: string;
-  onChange: (dates: string, flexible: boolean) => void;
-  onBlur: () => void;
-  error?: string;
+export type Stay = { start: string; end: string; flexible: boolean };
+
+export function Dates({ stay, lodge, day, update, blur }: {
+  stay: Stay; lodge: boolean; day: boolean;
+  update: (change: Partial<Stay>) => void; blur: () => void;
 }) {
-  const [range, setRange] = useState<DateRange>();
-  const [flexible, setFlexible] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [today] = useState(() => new Date());
-
-  function describe(value?: DateRange) {
-    return [value?.from, value?.to].map(day => day && format(day, "d MMM yyyy")).filter(Boolean).join(" – ");
-  }
-
+  const [months, setMonths] = useState(1);
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 768px)");
+    const resize = () => setMonths(wide.matches ? 2 : 1);
+    resize();
+    wide.addEventListener("change", resize);
+    return () => wide.removeEventListener("change", resize);
+  }, []);
+  const from = stay.start ? parseISO(stay.start) : undefined;
+  const to = stay.end ? parseISO(stay.end) : undefined;
+  const iso = (date?: Date) => date ? format(date, "yyyy-MM-dd") : "";
+  const today = new Date();
+  const common = {
+    labels: {
+      labelDayButton: (date: Date, modifiers: Modifiers) =>
+        [format(date, "d MMMM yyyy, EEEE"), modifiers.today && "today", modifiers.selected && "selected"].filter(Boolean).join(", "),
+    },
+    numberOfMonths: months, startMonth: today, defaultMonth: from,
+    disabled: { before: today }, showOutsideDays: false,
+    className: "mx-auto p-0 [--cell-size:min(11.3vw,44px)] md:[--cell-size:44px] lg:[--cell-size:min(3.8vw,44px)]",
+  };
   return (
-    <div className="grid gap-2" onBlur={event => {
-      if (!open && !event.currentTarget.contains(event.relatedTarget)) onBlur();
-    }}>
-      <Label htmlFor="dates" className="text-base">{label}</Label>
-      <p id="hint" className="text-sm">Choose one day or select a start and end date.</p>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <Button id="dates" type="button" variant="outline" className="justify-start text-base"
-            aria-invalid={!!error} aria-describedby="hint dates-error">
-            {describe(range) || "Choose dates"}
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent align="start" collisionPadding={8} className="w-auto p-0" aria-label={label}>
-          <Calendar mode="range" min={1} autoFocus resetOnSelect
-            className="[--cell-size:min(11vw,44px)]"
-            defaultMonth={range?.from} startMonth={today} disabled={{ before: today }}
-            selected={range} onSelect={value => {
-              setRange(value);
-              onChange(describe(value), flexible);
-              if (value?.to) setOpen(false);
-            }} />
-          <div className="flex justify-between px-3 pb-3">
-            <Button type="button" variant="ghost" onClick={() => {
-              setRange(undefined);
-              onChange("", flexible);
-            }}>Clear</Button>
-            <Button type="button" onClick={() => setOpen(false)}>Done</Button>
-          </div>
-        </PopoverContent>
-      </Popover>
-      <Label className="min-h-11 cursor-pointer text-base font-normal">
-        <input type="checkbox" className="size-6 accent-primary" checked={flexible}
-          onChange={event => {
-            setFlexible(event.target.checked);
-            onChange(describe(range), event.target.checked);
-          }} />
-        My dates are flexible
-      </Label>
-      <p role="alert" id="dates-error" className="text-destructive empty:hidden">{error}</p>
+    <div onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) blur(); }}>
+      {lodge ? (
+        <Calendar {...common} mode="range" min={1} resetOnSelect
+          selected={{ from, to }} onSelect={range => update({ start: iso(range?.from), end: iso(range?.to) })} />
+      ) : (
+        <Calendar {...common} mode="single" selected={from} onSelect={date => update({ start: iso(date) })} />
+      )}
+      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3">
+          <Switch.Root checked={stay.flexible} onCheckedChange={flexible => update({ flexible })}
+            className="w-12 rounded-full border border-input bg-card p-1 focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-primary">
+            <Switch.Thumb className="block size-5 rounded-full bg-primary transition-transform data-[state=checked]:translate-x-[18px] data-[state=checked]:bg-card" />
+          </Switch.Root>
+          My dates are flexible
+        </label>
+        {from && <button type="button" className="min-h-11 underline" onClick={() => update({ start: "", end: "" })}>Clear</button>}
+      </div>
+      {day && <p className="mt-2 text-sm text-muted-foreground">First ferry 7:30am Mon–Sat; 8:00am Sunday.</p>}
     </div>
   );
 }

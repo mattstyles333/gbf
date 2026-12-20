@@ -1,8 +1,6 @@
 import { Suspense } from "react";
-import { Help } from "@/components/book/contact";
 import { Section } from "@/components/site/section";
 import { pageMetadata } from "@/lib/seo";
-import { payment } from "@/lib/site";
 import BookPageClient from "./BookPageClient";
 
 export const metadata = pageMetadata({
@@ -14,20 +12,11 @@ export const metadata = pageMetadata({
 
 export default function BookPage() {
   return (
-    <Section>
-      <h1>Check my dates</h1>
-      <div className="mt-6 grid items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-24">
-        <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
-          <BookPageClient />
-        </Suspense>
-        <div className="space-y-8">
-          <Help />
-          <details>
-            <summary className="cursor-pointer py-3 font-medium">Deposit and cancellation terms</summary>
-            <p>{payment.cancellation}</p>
-          </details>
-        </div>
-      </div>
+    <Section className="py-6 lg:py-12">
+      <h1 className="mb-4 lg:mb-8">Check my dates</h1>
+      <Suspense fallback={<p className="min-h-screen">Loading enquiry form…</p>}>
+        <BookPageClient />
+      </Suspense>
     </Section>
   );
 }

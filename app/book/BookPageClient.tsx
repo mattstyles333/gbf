@@ -1,174 +1,242 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ChevronDown, Minus, Plus } from "lucide-react";
 import { Dates } from "@/components/book/dates";
 import { Contact } from "@/components/book/contact";
+import { experience, itinerary, photos, restore, storageKey, usd, type Draft } from "@/components/book/planner";
+import { Photo } from "@/components/site/photo";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { offers, payment, site } from "@/lib/site";
-import {
-  type EnquiryFields, enquiryMailtoHref, getWeb3FormsAccessKey,
-  HONEYPOT_FIELD_NAME, submitEnquiry,
-} from "./submitEnquiry";
+import { enquiryMailtoHref, getWeb3FormsAccessKey, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
-const trips = [...offers.map(o => o.name), "Not sure yet"];
-const experience = ["First bonefish", "Some flats fishing", "Experienced flats angler"];
-const contacts = [
-  ["name", "Name", "text", "name"],
-  ["email", "Email", "email", "email"],
-  ["phone", "Phone (optional)", "tel", "tel"],
-] as const;
+const steps = ["Trip", "Dates", "Group", "You"];
+const validationStep = { trip: 1, dates: 2, experience: 3, name: 4, email: 4, phone: 4 };
+type Field = keyof typeof validationStep;
+const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-primary has-checked:border-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
 
-function validate(fields: EnquiryFields) {
-  return {
-    trip: !fields.trip && "Choose a trip or select Not sure yet.",
-    dates: !fields.dates && !fields.flexible && "Choose dates or tell us they’re flexible.",
-    anglers: !fields.anglers && "Select the number of anglers.",
-    experience: !fields.experience && "Choose your level of flats fishing experience.",
-    name: !fields.name.trim() && "Enter your name.",
-    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()) && "Enter an email address like name@example.com.",
-    phone: !!fields.phone.trim() && !/\d/.test(fields.phone) && "Include your phone number or leave this blank.",
-  };
-}
-type Field = keyof ReturnType<typeof validate>;
-
-function Enquiry({ initialTrip }: { initialTrip: string }) {
-  const [fields, setFields] = useState<EnquiryFields>({
-    trip: initialTrip, dates: "", flexible: false, anglers: "", experience: "",
-    name: "", email: "", phone: "", notes: "",
-  });
-  const tripId = offers.find(o => o.name === fields.trip)?.id;
-  const dateLabel = tripId === "day" ? "Fishing date" : tripId ? "Arrival and departure dates" : "Dates";
-  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
-  const [attempted, setAttempted] = useState(false);
-  const [sending, setSending] = useState(false);
+function Planner({ source, confirmed }: { source: string; confirmed: boolean }) {
+  const [d, setDraft] = useState(() => restore(source));
+  const [touched, setTouched] = useState<Field[]>([]);
   const [failure, setFailure] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState<"restored" | "just-sent" | null>(confirmed ? "restored" : null);
   const locked = useRef(false);
-  const errors = validate(fields);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const { step } = d;
+  const { rows, errors, fields, lodge, day } = itinerary(d);
+  const { dates, nights, estimate } = fields;
   const configured = !!getWeb3FormsAccessKey();
 
-  function touch(key: Field) {
-    setTouched(previous => ({ ...previous, [key]: true }));
+  useEffect(() => {
+    if (sent) return;
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ source, draft: d })); }
+    catch { /* Keep the in-memory draft if storage is blocked. */ }
+  }, [d, sent, source]);
+
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [step, sent]);
+
+  function update(change: Partial<Draft>) {
+    if (change.trip && source && source !== change.trip) {
+      window.history.replaceState(null, "", "/book/");
+    }
+    setDraft(previous => ({ ...previous, ...change }));
   }
-  function error(key: Field) {
-    return (attempted || touched[key]) && errors[key] || undefined;
+  function go(step: number) {
+    setFailure("");
+    setTouched([]);
+    update({ step });
+  }
+  function touch(key: Field) {
+    setTouched(old => old.includes(key) ? old : [...old, key]);
   }
   function feedback(key: Field) {
-    return <p role="alert" id={`${key}-error`} className="text-destructive empty:hidden">{error(key)}</p>;
+    return <p id={`${key}-error`} role="alert" className="mt-2 font-medium empty:hidden">{touched.includes(key) && errors[key]}</p>;
   }
-  function radios(key: "trip" | "experience", title: string, choices: string[]) {
-    return (
-      <div className="grid gap-2">
-        <span className="font-medium" id={`${key}-label`}>{title}</span>
-        <RadioGroup aria-labelledby={`${key}-label`} aria-describedby={`${key}-error`}
-          aria-invalid={!!error(key)} required value={fields[key]}
-          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) touch(key); }}
-          onValueChange={value => setFields({ ...fields, [key]: value })}
-          className="gap-2">
-          {choices.map((choice, index) => (
-            <Label key={choice} htmlFor={`${key}-${index}`}
-              className="min-h-12 cursor-pointer gap-3 rounded-lg border bg-card p-3 text-base leading-6 hover:border-primary has-[[aria-checked=true]]:border-primary has-[[aria-checked=true]]:bg-ocean-50">
-              <RadioGroupItem className="border-muted-foreground" id={`${key}-${index}`} value={choice} />
-              {choice}
-            </Label>
-          ))}
-        </RadioGroup>
-        {feedback(key)}
-      </div>
-    );
-  }
-
-  async function send(event: FormEvent<HTMLFormElement>) {
+  async function advance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
-    setAttempted(true);
-    const form = event.currentTarget;
-    const invalid = (Object.keys(errors) as Field[]).find(key => errors[key]);
-    if (invalid) {
-      form.querySelector<HTMLElement>(`#${invalid}, #${invalid}-0`)?.focus();
+    const invalid = (Object.keys(errors) as Field[]).filter(k => validationStep[k] <= step && errors[k]);
+    if (invalid.length) {
+      const key = invalid[0];
+      if (validationStep[key] !== step) go(validationStep[key]);
+      setTouched(invalid);
+      requestAnimationFrame(() => document.getElementById(key)?.focus());
       return;
     }
+    if (step < 4) return go(step + 1);
+    if (!configured) return;
     locked.current = true;
     setSending(true);
     setFailure("");
-    const honeypot = String(new FormData(form).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry({ ...fields, name: fields.name.trim(), email: fields.email.trim() }, { honeypot });
+    const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
+    const result = await submitEnquiry(fields, { honeypot });
     if (result.ok) {
+      try { sessionStorage.removeItem(storageKey); } catch { /* Storage blocked. */ }
+      setSent("just-sent");
       window.history.replaceState(null, "", "/book/?sent=1");
-      window.scrollTo(0, 0);
       return;
     }
     setFailure(result.error);
     locked.current = false;
     setSending(false);
+    requestAnimationFrame(() => document.getElementById("fallback")?.focus());
   }
 
+  if (sent) return (
+    <div className="max-w-2xl space-y-6 break-words">
+      <h2 ref={heading} tabIndex={-1} className="outline-none">{sent === "just-sent"
+        ? `Thanks, ${fields.name.split(/\s/)[0]}. We'll reply to ${fields.email} with tide windows for your dates.`
+        : "Thanks. We’ll reply by email with tide windows for your dates."}</h2>
+      <ol className="list-decimal space-y-4 pl-6">
+        <li>We’ll email our recommendation and availability.</li>
+        <li>Once we agree on dates, <a className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</a>. {payment.cancellation}</li>
+        <li>Book flights and plan your <a className="inline-block min-h-6 underline" href="/travel/">ferry crossing</a>. No ferry reservation is needed.</li>
+      </ol>
+      <Button asChild><a href="/book/">Send another</a></Button>
+    </div>
+  );
+
+  function answers(edit = false) {
+    return <dl className="divide-y divide-border">
+      {rows.map(([label, value, target]) => (
+        <div key={label} className="flex items-center gap-3 py-2">
+          <dt className="text-sm text-muted-foreground">{label}</dt>
+          <dd className="ml-auto text-right font-medium">{value || "—"}</dd>
+          {edit && <dd><button type="button" className="min-h-10 min-w-11 underline" aria-label={`Edit ${label}`} onClick={() => go(target)}>Edit</button></dd>}
+        </div>
+      ))}
+    </dl>;
+  }
+  const summary = (
+    <div aria-live="polite" className="space-y-5">
+      {answers()}
+      <div className="border-t border-border pt-5">
+        <p className="text-sm">Estimate — we confirm by email</p>
+        <p className="mt-1 font-heading text-2xl font-bold">{estimate}</p>
+        {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
+      </div>
+      {/* launch-bonus slot */}
+      <div className="border-t border-border pt-5">
+        <p className="font-medium">${payment.depositUsd} deposit holds your dates</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{payment.cancellation}</p>
+      </div>
+    </div>
+  );
+  const titles = ["Choose your trip", lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
   return (
-    <form noValidate onSubmit={send} className="min-w-0 space-y-8">
-      <p className="max-w-[56ch] text-lg">Tell us when you’d like to come. We’ll reply by email with the tide windows for those dates and what we recommend.</p>
-      {!configured && <div role="status">
-        <p className="max-w-[56ch]">The enquiry form is not configured yet. Please email or call us using the links below.</p>
-        <Contact mailto={enquiryMailtoHref(fields, site.email)} />
-      </div>}
-      <input hidden type="text" name={HONEYPOT_FIELD_NAME} autoComplete="off" tabIndex={-1} aria-label="Website" />
-      <fieldset disabled={sending} className="min-w-0 space-y-6">
-        {radios("trip", "Which trip interests you?", trips)}
-        <Dates label={dateLabel} error={error("dates")} onBlur={() => touch("dates")}
-          onChange={(dates, flexible) => setFields({ ...fields, dates, flexible })} />
-        <div className="grid gap-2">
-          <Label className="text-base" htmlFor="anglers">Number of anglers</Label>
-          <Select required value={fields.anglers} onValueChange={anglers => setFields({ ...fields, anglers })}>
-            <SelectTrigger id="anglers" className="w-full text-base" aria-invalid={!!error("anglers")}
-              aria-describedby="anglers-error" onBlur={() => touch("anglers")}>
-              <SelectValue placeholder="Select group size" />
-            </SelectTrigger>
-            <SelectContent>
-              {["1", "2", "3–4", "5+"].map(size => <SelectItem className="min-h-11 text-base" key={size} value={size}>{size}</SelectItem>)}
-            </SelectContent>
-          </Select>
-          {feedback("anglers")}
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-14">
+      <details className="group rounded-xl border border-border bg-card px-4 open:pb-4 lg:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium">
+          Your trip <span className="ml-auto text-sm">{estimate.startsWith("$") ? `Estimate ${estimate} incl. tax` : "View summary"}</span>
+          <ChevronDown className="size-4 group-open:rotate-180" />
+        </summary>
+        {summary}
+      </details>
+      <form noValidate onSubmit={advance} className="min-w-0 max-lg:[&_:focus]:scroll-mb-24">
+        <input type="text" name={HONEYPOT_FIELD_NAME} tabIndex={-1} autoComplete="off" hidden />
+        <div className="mb-5">
+          <p className="text-sm lg:hidden">Step {step} of 4 · {steps[step - 1]}</p>
+          <ol className="hidden grid-cols-4 lg:grid">
+            {steps.map((s, i) => <li key={s} aria-current={step === i + 1 ? "step" : undefined}
+              className="text-muted-foreground aria-[current=step]:font-bold aria-[current=step]:text-foreground">{i + 1}. {s}</li>)}
+          </ol>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-primary/15"><div className="h-full bg-primary" style={{ width: `${step * 25}%` }} /></div>
         </div>
-        {radios("experience", "Fishing experience", experience)}
-        {contacts.map(([key, label, type, complete]) => (
-          <div key={key} className="grid gap-2">
-            <Label className="text-base" htmlFor={key}>{label}</Label>
-            <Input id={key} name={key} type={type} required={key !== "phone"} autoComplete={complete}
-              value={fields[key]} aria-invalid={!!error(key)} aria-describedby={`${key}-error`}
-              onBlur={() => touch(key)} onChange={e => setFields({ ...fields, [key]: e.target.value })} />
-            {feedback(key)}
-          </div>
-        ))}
-        <div className="grid gap-2">
-          <Label className="text-base" htmlFor="notes">Notes (optional)</Label>
-          <Textarea id="notes" name="notes" autoComplete="off" value={fields.notes}
-            onChange={e => setFields({ ...fields, notes: e.target.value })} />
+        <h2 ref={heading} tabIndex={-1} className="mb-4 outline-none">{titles[step - 1]}</h2>
+        <fieldset disabled={sending} className="min-w-0">
+          {step === 1 && <div role="radiogroup" aria-label="Trip" aria-describedby="trip-error" className="grid gap-3"
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("trip"); }}>
+            {[...offers, null].map((offer, i) => {
+              const id = offer?.id ?? "unsure";
+              const [name, detail] = offer?.name.split(": ") ?? ["Not sure yet"];
+              return <label key={id} className={choice}>
+                {offer && <Photo src={photos[id]} alt="" priority width={160} height={120} sizes="(min-width: 768px) 144px, 76px"
+                  className="h-24 w-[22%] shrink-0 rounded-lg object-cover md:h-28" />}
+                <span className="grow">
+                  <span className="block font-heading text-lg font-bold leading-tight md:text-2xl">{name}</span>
+                  {offer?.proposed && <span className="text-sm text-muted-foreground">Proposed</span>}
+                  {offer && <>
+                    <span className="my-1 block text-sm text-muted-foreground">{detail ?? "Wade and pole from a skiff"}</span>
+                    <span className="text-sm"><strong className="text-base">{usd(offer.allInUsd)}</strong> {offer.priceUnit} incl. tax</span>
+                  </>}
+                </span>
+                <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-6 shrink-0 accent-primary"
+                  checked={d.trip === id} value={id} onChange={() => update({ trip: id, end: id === "day" || !offer ? "" : d.end })} />
+              </label>;
+            })}
+            {feedback("trip")}
+          </div>}
+          {step === 2 && <div id="dates" tabIndex={-1} aria-describedby="dates-error">
+            <p aria-live="polite" className="mb-5 text-muted-foreground">{dates || (lodge ? "Select arrival, then departure." : "Choose a fishing date.")}{nights > 0 && ` · ${nights} ${nights === 1 ? "night" : "nights"}`}</p>
+            <Dates stay={d} day={day} lodge={lodge} update={update} blur={() => touch("dates")} />
+            {feedback("dates")}
+          </div>}
+          {step === 3 && <>
+            <div className="mb-8 flex items-center justify-between border-b border-border pb-6">
+              <span className="font-medium">Anglers</span>
+              <div className="flex items-center gap-5">
+                <Button type="button" variant="outline" className="size-12" aria-label="Remove angler" disabled={d.anglers <= 1} onClick={() => update({ anglers: d.anglers - 1 })}><Minus /></Button>
+                <output className="text-2xl font-bold tabular-nums">{d.anglers}</output>
+                <Button type="button" variant="outline" className="size-12" aria-label="Add angler" disabled={d.anglers >= 6} onClick={() => update({ anglers: d.anglers + 1 })}><Plus /></Button>
+              </div>
+            </div>
+            <p className="mb-3 font-medium">Fishing experience</p>
+            <div role="radiogroup" aria-label="Fishing experience" aria-describedby="experience-error"
+              className="grid grid-cols-3 gap-1 md:gap-2" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("experience"); }}>
+              {experience.map(([value, detail], i) => (
+                <label key={value} className={`${choice} flex-col px-1 text-center text-sm md:text-base`}>
+                  <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-6 accent-primary" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
+                  <strong>{["First time", "Some", "Experienced"][i]}</strong>
+                  <span className="text-sm text-muted-foreground">{detail}</span>
+                </label>
+              ))}
+            </div>
+            {feedback("experience")}
+          </>}
+          {step === 4 && <div className="grid gap-4">
+            {(["name", "email", "phone"] as const).map(key => (
+              <div key={key}>
+                <label htmlFor={key}>{key === "phone" ? "Phone (optional)" : key === "email" ? "Email" : "Name"}</label>
+                <Input id={key} name={key} className="mt-1 h-12 bg-card" type={key === "phone" ? "tel" : key === "name" ? "text" : key}
+                  autoComplete={key === "phone" ? "tel" : key} required={key !== "phone"} value={d[key]}
+                  aria-invalid={touched.includes(key) && !!errors[key]} aria-describedby={`${key}-error`}
+                  onBlur={() => touch(key)} onChange={e => update({ [key]: e.target.value })} />
+                {feedback(key)}
+              </div>
+            ))}
+            <label>Notes (optional)<Textarea name="notes" autoComplete="off" className="mt-1 bg-card" value={d.notes} onChange={e => update({ notes: e.target.value })} /></label>
+            <h3 className="mt-3 text-xl">Review your trip</h3>
+            {answers(true)}
+            {(failure || !configured) && <div role="alert" id="fallback" tabIndex={-1}>
+              <p>{failure || "The enquiry form is not configured yet. Please email or call us using the links below."}</p>
+              <Contact mailto={enquiryMailtoHref(fields, site.email)} />
+            </div>}
+          </div>}
+        </fieldset>
+        <div className="sticky bottom-0 z-10 mt-4 flex gap-4 border-t border-border bg-background pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] lg:static lg:mt-7 lg:pt-5">
+          {step > 1 && <Button type="button" variant="ghost" className="h-12 px-6" disabled={sending} onClick={() => go(step - 1)}>Back</Button>}
+          <Button key={step} type="submit" className="h-12 grow text-base lg:ml-auto lg:min-w-56 lg:grow-0" disabled={sending || (step === 4 && !configured)}>
+            {step < 4 ? "Continue" : sending ? "Sending…" : "Send my dates"}
+          </Button>
         </div>
-      </fieldset>
-      <Button type="submit" disabled={sending} className="w-full text-base">{sending ? "Sending…" : "Send my dates"}</Button>
-      {failure && <div role="alert"><p>{failure}</p><Contact mailto={enquiryMailtoHref(fields, site.email)} /></div>}
-    </form>
+      </form>
+      <aside className="sticky top-6 hidden rounded-2xl border border-border bg-card p-6 lg:block">
+        <h2 className="mb-4 text-2xl">Your trip</h2>
+        {summary}
+      </aside>
+    </div>
   );
 }
 
 export default function BookPageClient() {
   const params = useSearchParams();
-  const trip = offers.find(o => o.id === params.get("trip"))?.name ?? "";
-  if (params.get("sent") !== "1") return <Enquiry key={trip} initialTrip={trip} />;
-  return (
-    <div className="space-y-6">
-      <h2 role="status">Got it. We’ll reply with tide windows for your dates.</h2>
-      <ol className="list-decimal space-y-3 pl-6">
-        <li>We’ll email our recommendation and availability.</li>
-        <li>Once we agree on dates, <Link className="inline-block min-h-6 underline" href={payment.depositPath}>pay the ${payment.depositUsd} deposit</Link> to hold them. {payment.cancellation}</li>
-        <li>Book your flights and plan your <Link className="inline-block min-h-6 underline" href="/travel/">ferry crossing</Link>. No ferry reservation is needed.</li>
-      </ol>
-      <Button onClick={() => window.history.replaceState(null, "", "/book/")}>Send another</Button>
-    </div>
-  );
+  const source = offers.find(o => o.id === params.get("trip"))?.id ?? "";
+  return <Planner source={source} confirmed={params.get("sent") === "1"} />;
 }
