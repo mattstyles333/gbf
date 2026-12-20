@@ -59,12 +59,12 @@ export default function RatesPage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-[56ch]">
+        <p className="mt-6 max-w-[44ch]">
           {day.includes[0].line} {day.includes[1].line}
         </p>
         <div className="mt-16 grid gap-8 lg:grid-cols-3">
           <h2>What’s included in the {trip.name}?</h2>
-          <div className="max-w-[56ch] lg:col-span-2">
+          <div className="max-w-[44ch] lg:col-span-2">
             <ValueStack
               items={trip.includes.filter((item) => item !== rainCheck)}
             />
@@ -73,7 +73,7 @@ export default function RatesPage() {
       </Section>
       <Section>
         <div className="grid gap-8 lg:grid-cols-3">
-          <div className="max-w-[56ch]">
+          <div className="max-w-[44ch]">
             <h2>Add-ons</h2>
             <p className="mt-4">Kayak access: {addOns.kayakAccess}</p>
             <p className="mt-4">
@@ -118,7 +118,7 @@ export default function RatesPage() {
       <Section ground="paper">
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>How payment works</h2>
-          <ol className="grid max-w-[56ch] list-decimal gap-6 pl-6 text-lg lg:col-span-2">
+          <ol className="grid max-w-[44ch] list-decimal gap-6 pl-6 text-lg lg:col-span-2">
             <li>
               <Link
                 href={payment.depositPath}
@@ -138,7 +138,7 @@ export default function RatesPage() {
       <Section>
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>If plans change</h2>
-          <div className="grid max-w-[56ch] gap-4 text-lg lg:col-span-2">
+          <div className="grid max-w-[44ch] gap-4 text-lg lg:col-span-2">
             <p>
               If your dates have poor tides, we’ll tell you before you pay a
               deposit.
@@ -150,7 +150,7 @@ export default function RatesPage() {
       <Section ground="paper">
         <div className="grid gap-8 lg:grid-cols-3">
           <h2>Questions about rates</h2>
-          <div className="max-w-[56ch] lg:col-span-2">
+          <div className="max-w-[44ch] lg:col-span-2">
             <FaqList items={questions} />
           </div>
         </div>
