@@ -117,7 +117,7 @@ export default function FlyFishing() {
         </p>
       </Note>
       <section className="mx-auto max-w-4xl space-y-4">
-        <h2>What does fly fishing cost on North Caicos?</h2>
+        <h2 className="text-center md:text-left">What does fly fishing cost on North Caicos?</h2>
         <dl className="divide-y border-y">
           {[trip, day].map((offer) => (
             <div key={offer.id} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-4">
