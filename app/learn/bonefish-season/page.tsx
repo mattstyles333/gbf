@@ -1,102 +1,50 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import PageHero from "../../components/PageHero";
-import BookingCTA from "../../components/BookingCTA";
-import JsonLd from "../../components/JsonLd";
-import { breadcrumbList } from "../../schema";
-
-export const metadata: Metadata = {
-  title: "Bonefish Season & Spawning — Turks & Caicos",
-  description:
-    "When bonefish spawn in the Turks & Caicos, how it affects fishing behavior, and why late spring is peak season for large bonefish.",
-  alternates: {
-    canonical: "/learn/bonefish-season/",
-  },
-  openGraph: {
-    title: "Bonefish Season & Spawning — Turks & Caicos",
-    description: "When bonefish spawn in the Turks & Caicos and why late spring is peak season for large bonefish.",
-    images: [
-      {
-        url: "/images/gallery/double-figure-bonefish-alt.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Bonefish spawning season in Turks & Caicos",
-      },
-    ],
-  },
-};
-
-export default function BonefishSeasonPage() {
+import { Guide, Notes } from "@/components/guides/guide";
+import { pageMetadata } from "@/lib/seo";
+const description =
+  "How spawning affects the behaviour of larger bonefish in Turks & Caicos.";
+export const metadata = pageMetadata({
+  title: "Bonefish Season & Spawning in Turks & Caicos",
+  description,
+  path: "/learn/bonefish-season/",
+});
+export default function Page() {
   return (
-    <>
-      <JsonLd
-        data={breadcrumbList([
-          { name: "Home", path: "/" },
-          { name: "Learn", path: "/learn/" },
-          { name: "Bonefish Season", path: "/learn/bonefish-season/" },
-        ])}
+    <Guide
+      title="When do bonefish spawn?"
+      lead={description}
+      answer="In Turks & Caicos, bonefish typically spawn in late spring through the end of May. Most spawning takes place in deeper channels, often offshore in deep ravines and cuts. Larger bonefish become more active and aggressive, making this an excellent time to target double-figure fish."
+      image={[
+        "gallery/double-figure-bonefish-alt.jpg",
+        "A large bonefish supported above the water",
+      ]}
+      links={[["/learn/seasons/", "Compare all four seasons"]]}
+      questions={[
+        [
+          "Does spawning always happen in spring?",
+          "No. In some regions bonefish spawn year-round. Elsewhere spawning is seasonal.",
+        ],
+        [
+          "What affects the timing?",
+          "Water temperature, salinity and food availability all play a part.",
+        ],
+        [
+          "Do bonefish travel to spawn?",
+          "Yes. They can travel long distances to find feeding and spawning grounds.",
+        ],
+      ]}
+    >
+      <Notes
+        items={[
+          [
+            "Where do bonefish live?",
+            "Bonefish (Albula vulpes) inhabit shallow tropical and subtropical Atlantic waters, including the Caribbean Sea. They adapt to estuaries, lagoons and flats, even in strong currents and murky water. Inshore spawning habitats include coral reefs and mangroves.",
+          ],
+          [
+            "How do bonefish spawn?",
+            "Usually at night, fish release eggs and sperm into the water. Fertilisation happens outside the body. The current carries the eggs until they hatch into larvae.",
+          ],
+        ]}
       />
-      <PageHero
-        title="Bonefish Season"
-        subtitle="When and where bonefish spawn in the Turks & Caicos — and what it means for your fishing."
-      />
-      <section className="py-16 sm:py-20" style={{ background: "var(--background)" }}>
-        <div className="section-container">
-          <div className="max-w-3xl mx-auto">
-            <div className="relative h-72 rounded-xl overflow-hidden shadow-2xl mb-12">
-              <Image
-                src="/images/gallery/double-figure-bonefish-alt.jpg"
-                alt="Bonefish catch and release"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 75vw"
-              />
-            </div>
-
-            <h2 className="text-3xl font-bold mb-6">Bonefish Spawning in the Caicos Islands</h2>
-            <div className="space-y-5 text-slate-500 leading-relaxed mb-8">
-              <p>
-                Bonefish (<em>Albula vulpes</em>) are found in the shallow waters of the
-                tropical and subtropical Atlantic Ocean, including the Caribbean Sea. They
-                typically spawn in shallow, inshore waters near coral reefs, mangrove
-                forests, and other coastal habitats.
-              </p>
-              <p>
-                Spawning usually occurs at night, with the fish releasing their eggs and
-                sperm into the water column. The eggs are fertilized externally and then
-                drift with the current until they hatch into larvae.
-              </p>
-              <p>
-                Bonefish are known for their wide range of habitats and their ability to
-                adapt to different environments. They can be found in a variety of shallow
-                water habitats, including estuaries, lagoons, and flats. They are often
-                found in areas with strong currents and high turbidity, and are known to
-                migrate long distances in search of suitable spawning and feeding grounds.
-              </p>
-              <p>
-                The specific timing of bonefish spawning can vary depending on the region
-                and environmental conditions. In some areas, spawning may occur
-                year-round, while in others it may be more seasonal. Factors that can
-                influence spawning include water temperature, salinity, and food
-                availability.
-              </p>
-            </div>
-
-            <div className="card p-8 bg-ocean-50 border border-ocean-100">
-              <h3 className="text-xl font-bold mb-3">When Bonefish Spawn Here</h3>
-              <p className="text-slate-600 leading-relaxed">
-                The bonefish in the Turks &amp; Caicos typically spawn in{" "}
-                <strong>late spring and continue through the end of May</strong>. This
-                mostly occurs in the deeper channels and in many cases actually offshore
-                in deepwater ravines and cuts. During this period, larger bonefish become
-                more active and aggressive, making it an excellent time to target
-                double-digit fish.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <BookingCTA />
-    </>
+    </Guide>
   );
 }
