@@ -10,13 +10,14 @@ import { Photo } from "@/components/site/photo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { offers, payment, site } from "@/lib/site";
+import { BookingBonus, useLaunchBonus } from "@/components/offer/launch-bonus";
+import { launchOffer, offers, payment, site } from "@/lib/site";
 import { enquiryMailtoHref, getWeb3FormsAccessKey, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
 const steps = ["Trip", "Dates", "Group", "You"];
 const validationStep = { trip: 1, dates: 2, experience: 3, name: 4, email: 4, phone: 4 };
 type Field = keyof typeof validationStep;
-const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-primary has-checked:border-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring";
+const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-foreground has-checked:border-foreground has-checked:ring-1 has-checked:ring-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2";
 
 function Planner({ source, confirmed }: { source: string; confirmed: boolean }) {
   const [d, setDraft] = useState(() => restore(source));
@@ -28,6 +29,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = d;
   const { rows, errors, fields, lodge, day } = itinerary(d);
+  const showBonus = useLaunchBonus() && launchOffer.appliesTo.some(id => id === d.trip);
   const { dates, nights, estimate } = fields;
   const configured = !!getWeb3FormsAccessKey();
 
@@ -76,7 +78,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
     setSending(true);
     setFailure("");
     const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry(fields, { honeypot });
+    const result = await submitEnquiry({ ...fields, launchBonus: showBonus ? "yes" : undefined }, { honeypot });
     if (result.ok) {
       try { sessionStorage.removeItem(storageKey); } catch { /* Storage blocked. */ }
       setSent("just-sent");
@@ -122,7 +124,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
         <p className="mt-1 font-heading text-2xl font-bold">{estimate}</p>
         {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
       </div>
-      {/* launch-bonus slot */}
+      {showBonus && <BookingBonus />}
       <div className="border-t border-border pt-5">
         <p className="font-medium">${payment.depositUsd} deposit holds your dates</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{payment.cancellation}</p>
@@ -147,7 +149,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
             {steps.map((s, i) => <li key={s} aria-current={step === i + 1 ? "step" : undefined}
               className="text-muted-foreground aria-[current=step]:font-bold aria-[current=step]:text-foreground">{i + 1}. {s}</li>)}
           </ol>
-          <div className="mt-2 h-1 overflow-hidden rounded-full bg-primary/15"><div className="h-full bg-primary" style={{ width: `${step * 25}%` }} /></div>
+          <div className="mt-2 h-1 overflow-hidden rounded-full bg-foreground/15"><div className="h-full bg-foreground" style={{ width: `${step * 25}%` }} /></div>
         </div>
         <h2 ref={heading} tabIndex={-1} className="mb-4 outline-none">{titles[step - 1]}</h2>
         <fieldset disabled={sending} className="min-w-0">
@@ -167,7 +169,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
                     <span className="text-sm"><strong className="text-base">{usd(offer.allInUsd)}</strong> {offer.priceUnit} incl. tax</span>
                   </>}
                 </span>
-                <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-6 shrink-0 accent-primary"
+                <input type="radio" name="trip" id={i === 0 ? "trip" : undefined} className="size-6 shrink-0 accent-foreground"
                   checked={d.trip === id} value={id} onChange={() => update({ trip: id, end: id === "day" || !offer ? "" : d.end })} />
               </label>;
             })}
@@ -192,7 +194,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: boolean }) 
               className="grid grid-cols-3 gap-1 md:gap-2" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("experience"); }}>
               {experience.map(([value, detail], i) => (
                 <label key={value} className={`${choice} flex-col px-1 text-center text-sm md:text-base`}>
-                  <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-6 accent-primary" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
+                  <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-6 accent-foreground" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
                   <strong>{["First time", "Some", "Experienced"][i]}</strong>
                   <span className="text-sm text-muted-foreground">{detail}</span>
                 </label>

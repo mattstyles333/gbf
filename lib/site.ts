@@ -282,6 +282,7 @@ export const offers: Offer[] = [
 export const PROPOSED_FOR_OWNER: string[] = [
   ...promises.map((p) => `${p.removes}: ${p.line}`),
   `${week.name}: $2,300 per angler sharing ($2,576 with tax).`,
+  `P5 ${launchOffer.headline}: ${launchOffer.lead}. ${launchOffer.bonuses.join(" ")}`,
 ];
 export const addOns = {
   flyGearUsd,
