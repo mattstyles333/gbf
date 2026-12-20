@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 });
 
 const captions = {
+  "derral-bonefish": "Darrel with a bonefish in shallow water.",
   "fishing-along-the-mangroves": "The skiff follows the mangroves.",
   "double-figure-bonefish": "An angler holds a bonefish just above the water.",
   "calf-deep-wading-for": "Wading calf-deep across a pale flat.",
@@ -20,7 +21,6 @@ const captions = {
   "another-school-size-bonefish": "A bonefish held above the shallows.",
   "big-north-caicos-bonefish": "Two anglers lean over a North Caicos bonefish.",
   "darel-bonefishing-on-the-flats": "Darrel holds a bonefish on the flats.",
-  "derral-bonefish": "Darrel with a bonefish in shallow water.",
   "double-figure-bonefish-alt":
     "An angler lifts a bonefish beside his fly rod.",
   "east-bay-cay-flat": "A bonefish on the East Bay flat.",

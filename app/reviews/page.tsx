@@ -49,7 +49,7 @@ export default function ReviewsPage() {
       <JsonLd data={reviewsSchema} />
       <Section>
         <h1>Guest reviews</h1>
-        <div className="mt-6 text-xl md:text-2xl">
+        <div className="mt-6 text-xl md:text-2xl [&_a]:min-h-11 [&_a]:items-center">
           <RatingLine />
         </div>
         <div className="mt-12 max-w-3xl">
