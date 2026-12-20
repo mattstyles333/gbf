@@ -1,0 +1,320 @@
+export interface NavItem {
+  label: string;
+  href: string;
+  children?: NavItem[];
+  group?: string;
+}
+
+export interface Area {
+  name: string;
+  slug: string;
+  description: string;
+  excerpt: string;
+  highlights: string[];
+  imageUrl: string;
+}
+
+export const tripAdvisorUrl =
+  "https://www.tripadvisor.com/Attraction_Review-g656907-d12094913-Reviews-The_Great_Bonefishing_Company-North_Caicos_Turks_and_Caicos.html";
+
+export const site = {
+  name: "Great Bone Fishing",
+  altName: "The Great Bonefishing Company",
+  tripAdvisorUrl,
+  rating: { value: 4.7, count: 62 },
+  phoneUSA: "(336) 655-0541",
+  phoneTCI: "(649) 241-6263",
+  email: "GreatBonefishing@gmail.com",
+  address: "Bottle Creek, North Caicos, Turks & Caicos Islands",
+  baseUrl: "https://greatbonefishing.com",
+};
+export interface Review {
+  reviewer: string;
+  meta: string;
+  quote: string;
+  source: "Tripadvisor" | "Google";
+}
+
+export const reviews: Review[] = [
+  {
+    reviewer: "WanderlustRG",
+    meta: "Ketchum, Idaho · January 2025",
+    quote:
+      "This fishery is pretty darn special. Lots of places to look for fish and incredible scenery. We went out with Darrel and he moved us all around Bottle Creek. We saw ample amounts of fish early in the day.",
+    source: "Tripadvisor",
+  },
+  {
+    reviewer: "tbarkerboston",
+    meta: "Richmond, Virginia · December 2024",
+    quote:
+      "I had a great experience doing my first bonefishing on the fly. Darrel is an expert guide knowledgeable about the fish, the area, and a great instructor. An incredible setting.",
+    source: "Tripadvisor",
+  },
+  {
+    reviewer: "Cullen H",
+    meta: "Google · June 2024",
+    quote:
+      "Had a great time fishing with Darrel. Even though I wasn’t casting well Darrel put me all over fish. Hooked 6 and caught five. Unique opportunity to fish in an unbelievable setting.",
+    source: "Google",
+  },
+  {
+    reviewer: "Mitch F",
+    meta: "November 2024",
+    quote:
+      "Incredible fishery, incredible guiding. 10/10. If you don’t bonefish often and want to catch fish — get a guide. Spotting these fish and fooling them is very difficult if you’re not accustomed to it.",
+    source: "Tripadvisor",
+  },
+  {
+    reviewer: "Kim G",
+    meta: "Google · January 2025",
+    quote:
+      "Husband and friend went with Rudy. They had the best time ever. Smiles from ear to ear — caught 4 apiece.",
+    source: "Google",
+  },
+  {
+    reviewer: "wheresmatt",
+    meta: "Denver, Colorado · June 2022",
+    quote:
+      "My 15-year-old son and I went out on a guided fly fishing trip. Our guide Derral was definitely a ‘bonefish whisperer’ — spotting bonefish 100' away and instructing us exactly when and where to cast.",
+    source: "Tripadvisor",
+  },
+  {
+    reviewer: "rtailshie",
+    meta: "April 2022",
+    quote:
+      "Great trip and absolutely beautiful scenery. Had a very nice day with Darrel. He took his time to work with us on our casting and helping with the small details involved with hooking up on fish.",
+    source: "Tripadvisor",
+  },
+  {
+    reviewer: "rickt505",
+    meta: "Kaslo, Canada · January 2022",
+    quote:
+      "My wife and I just spent 4 days at the lodge and we’re very pleased with everything. The fishing here is exceptional under the skillful guiding of Derral. Bonefish are abundant and the size is way above average.",
+    source: "Tripadvisor",
+  },
+];
+
+export const water: Area[] = [
+  {
+    name: "Bottle Creek",
+    slug: "bottle-creek",
+    description:
+      "Clear, hard-bottom flats with ankle- to calf-deep wading minutes from the lodge.",
+    excerpt:
+      "Hard-bottom flats, clear water, and productive tidal drains only minutes from the lodge and launch.",
+    highlights: [
+      "Ankle-deep wading flats",
+      "Classic flats skiffs",
+      "Double-digit bonefish possible",
+      "Only minutes from launch",
+    ],
+    imageUrl: "/images/gallery/typical-flat-in-better.jpg",
+  },
+  {
+    name: "East Bay & South Cays",
+    slug: "east-bay",
+    description:
+      "Remote creeks, channels, and ocean-side flats that fish best on moving tides and regularly hold larger bonefish.",
+    excerpt:
+      "Remote creeks, channels, cays, and ocean-side flats that reward good timing on moving water.",
+    highlights: [
+      "Remote creeks",
+      "Large bonefish on tides",
+      "Channels and estuaries",
+    ],
+    imageUrl: "/images/gallery/east-bay-cay-flat.jpg",
+  },
+  {
+    name: "North Caicos",
+    slug: "north-caicos",
+    description:
+      "North Caicos has mangrove nurseries, open flats, and very light fishing pressure around Bottle Creek and nearby North Caicos water.",
+    excerpt:
+      "Lightly pressured North Caicos water with mangrove nurseries, open flats, cuts, and channels.",
+    highlights: [
+      "Average bonefish 4–5 lbs",
+      "Wading directly from land possible",
+      "Little fishing pressure",
+    ],
+    imageUrl: "/images/gallery/north-caicos-flats-around.jpg",
+  },
+];
+
+export type Offer = {
+  id: "day" | "flats-trip" | "flats-week";
+  name: string;
+  for: string;
+  priceUsd: number;
+  priceUnit: "per boat (up to 2 anglers)" | "per angler (2 sharing)";
+  allInUsd: number;
+  perAnglerNote?: string;
+  includes: {
+    line: string;
+    removes?: string;
+    proposed?: boolean;
+  }[];
+  featured?: boolean;
+  proposed?: boolean;
+  cta: { label: "Check my dates"; href: string };
+};
+const promises = [
+  {
+    removes: "Tide plan for your dates",
+    line: "Before you arrive, we send a short written list of the best tide windows for each day of your stay.",
+    proposed: true,
+  },
+  {
+    removes: "Weather rain-check",
+    line: "If your guide calls off a guided day for weather, we move it to another day of your stay or refund that day.",
+    proposed: true,
+  },
+  {
+    removes: "Licence sorted",
+    line: "We arrange your fishing licence before you arrive. The $15/day still applies.",
+    proposed: true,
+  },
+];
+const guided = [
+  {
+    removes: "Packing rods",
+    line: "All tackle and equipment on the guided day.",
+  },
+  {
+    removes: "Choosing dates",
+    line: "We match your dates to the tides before you book.",
+  },
+];
+const trip = [
+  { line: "4 nights / 3 days at the Bottle Creek lodge." },
+  {
+    removes: "Getting here",
+    line: "We meet you at the Sandy Point ferry. Transfers both ways are included.",
+  },
+  {
+    removes: "Reading new water",
+    line: "Your first day is guided with Darrel on the flats skiff, so you learn the flats, tides and safe routes.",
+  },
+  {
+    removes: "Fishing the right tide",
+    line: "Kayak straight from the property when conditions are right. Rental and cleaning included.",
+  },
+  ...guided,
+  { line: "Breakfast and lunch on the guided day." },
+  ...promises,
+];
+const cta = { label: "Check my dates", href: "/book/" } as const;
+function priced(offer: Omit<Offer, "allInUsd" | "cta">): Offer {
+  return { ...offer, allInUsd: Math.round(offer.priceUsd * 1.12), cta };
+}
+const week = priced({
+  id: "flats-week",
+  name: "Bottle Creek Flats Trip + 2 guided days",
+  for: "Anglers who want a guide every day",
+  priceUsd: 2300,
+  priceUnit: "per angler (2 sharing)",
+  includes: [...trip, { line: "Two extra guided days.", proposed: true }],
+  proposed: true,
+});
+export const offers: Offer[] = [
+  priced({
+    id: "day",
+    name: "Ferry-to-Flats Guided Day",
+    for: "Guests staying on Providenciales",
+    priceUsd: 700,
+    priceUnit: "per boat (up to 2 anglers)",
+    perAnglerNote: "$392 each for two",
+    includes: [
+      {
+        line: "We meet you at Sandy Point. Wade and pole from a classic flats skiff from 8am to about 2pm, in time for the 4:30pm ferry.",
+      },
+      ...guided,
+    ],
+  }),
+  priced({
+    id: "flats-trip",
+    name: "Bottle Creek Flats Trip",
+    for: "Anglers planning a fishing trip",
+    priceUsd: 1250,
+    priceUnit: "per angler (2 sharing)",
+    featured: true,
+    includes: trip,
+  }),
+  week,
+];
+export const PROPOSED_FOR_OWNER: string[] = [
+  ...promises.map((p) => `${p.removes}: ${p.line}`),
+  `${week.name}: from $2,300 per angler sharing ($2,576 with tax).`,
+];
+export const addOns = {
+  flyGearUsd: 60,
+  licencePerDayUsd: 15,
+  extraGuidedDayPerBoatUsd: 1050,
+  kayakPerAnglerPerDayUsd: 110,
+  kayakLengthsFt: [11, 14],
+  kayakAccess: "For experienced anglers after a guided day.",
+  taxPercent: 12,
+};
+export const payment = {
+  depositUsd: 175,
+  depositMethods: ["card", "PayPal"],
+  depositPath: "/deposit/",
+  balance: "Cash on the day or Venmo, card or PayPal the day before.",
+  electronicFeePercent: 3.5,
+  venmo: "@Kevin-Styles-1",
+};
+export const ferry = {
+  from: "Leeward, Providenciales",
+  to: "Sandy Point, North Caicos",
+  roundTripUsd: 70,
+  reservationRequired: false,
+  first: "7:30am Monday to Saturday",
+  sunday: "8:00am",
+  return: "4:30pm",
+  note: "Sunday and holiday times differ. Check before booking flights.",
+};
+export const lodge = {
+  season: "Lodge 2026/27",
+  minimumNights: 3,
+  description:
+    "Newly built on Bottle Creek across from our most productive flat. One- and two-bedroom units with air conditioning, full kitchen, bathroom and a deck over the water.",
+  highlights: [
+    "Laundry",
+    "Kayak launch from the property",
+    "Early-morning tailing bonefish",
+  ],
+};
+export const stays = [
+  { name: "Villa Dolce Vita", description: "Luxury beachfront villa." },
+  {
+    name: "Pelican Beach Hotel",
+    description: "In Whitby, run by Clifford and Susie Gardiner.",
+  },
+];
+export const nav: NavItem[] = [
+  {
+    label: "Fishing",
+    href: "/fishing/",
+    children: [
+      { label: "Guided bonefishing", href: "/fishing/" },
+      { label: "Bottle Creek", href: "/fishing/bottle-creek/" },
+      { label: "East Bay & South Cays", href: "/fishing/east-bay/" },
+      { label: "North Caicos", href: "/fishing/north-caicos/" },
+      { label: "Kayak fishing", href: "/diy/" },
+    ],
+  },
+  { label: "Lodge", href: "/lodge/" },
+  { label: "Trips & rates", href: "/rates/" },
+  {
+    label: "Plan your trip",
+    href: "/travel/",
+    children: [
+      { label: "Getting Here", href: "/travel/" },
+      { label: "Tackle & Gear", href: "/learn/tackle-and-gear/" },
+      { label: "Bonefish Flies", href: "/learn/bonefish-flies/" },
+      { label: "What to Wear", href: "/what-to-wear-bonefishing/" },
+      { label: "Seasons", href: "/learn/seasons/" },
+      { label: "FAQ", href: "/faq/" },
+    ],
+  },
+  { label: "Reviews", href: "/reviews/" },
+];

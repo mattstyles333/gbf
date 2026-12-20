@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --color-ocean-50: #eef8f8;
@@ -22,64 +25,87 @@
   --color-sand-600: #9d6d30;
   --color-sand-700: #7c5224;
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Lora", ui-serif, Georgia, serif;
+  --text-xs: 14px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 28px;
+  --text-4xl: 40px;
+  --text-5xl: 40px;
+  --text-6xl: 64px;
+  --radius-xs: 6px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
 }
-
+@theme inline {
+  --font-heading: var(--font-lora);
+  --font-sans: var(--font-geist);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
 :root {
-  --background: #f6f0e4;
+  --background: var(--color-sand-50);
   --foreground: #14242b;
-  --accent: #1f6574;
+  --card: #fffdfa;
+  --popover: var(--card);
+  --primary: var(--color-ocean-600);
+  --primary-foreground: var(--card);
+  --muted: var(--color-sand-100);
+  --muted-foreground: #4b5a60;
+  --secondary: var(--color-sand-200);
+  --accent: var(--color-ocean-100);
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--color-sand-700);
+  --border: #d9ddd5;
+  --input: var(--muted-foreground);
+  --ring: var(--color-ocean-700);
+  --radius: 10px;
+}
+@layer base {
+  * { @apply border-border; }
+  html {scroll-behavior:smooth;}
+  body { @apply bg-background font-sans text-foreground antialiased; line-height:1.7; }
+  h1,h2,h3,h4,h5,h6 { @apply font-heading font-bold; line-height:1.2; }
+  h1 { @apply text-4xl lg:text-6xl; }
+  h2 { @apply text-2xl lg:text-4xl; }
+  h3 { @apply text-xl; }
+  a:not([class]) {color:var(--color-ocean-700);}
+  a:not([class]):hover {text-decoration:underline;}
+  ::selection {background:var(--color-ocean-200);color:var(--color-ocean-900);}
+}
+@media (width < 48rem) {
+  body:has([data-mobile-actions]) {padding-bottom:calc(69px + env(safe-area-inset-bottom));}
+  html:has([data-mobile-actions]) {scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom));}
+}
+/* legacy: delete in s10 */
+:root {
   --accent-dark: #174f5d;
   --text-muted: #56656b;
   --border: #d9ddd5;
   --card-bg: #fffdfa;
   --header-bg: linear-gradient(180deg, rgba(6, 25, 35, 0.96) 0%, rgba(11, 47, 57, 0.93) 100%);
   --footer-bg: #07161f;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background:
-    radial-gradient(circle at top, rgba(137, 193, 199, 0.16), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 18%),
-    var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-a {
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-a:not([class]) {
-  color: var(--accent);
-}
-
-a:not([class]):hover {
-  color: var(--accent-dark);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-::selection {
-  background: rgba(183, 220, 220, 0.9);
-  color: #0b2f39;
 }
 
 .section-container {
@@ -104,7 +130,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-dark) 100%);
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 0.625rem;

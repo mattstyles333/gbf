@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Lora, Geist } from "next/font/google";
 import "./globals.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import { siteConfig } from "./content";
+import { Header } from "@/components/site/header";
+import { Footer } from "@/components/site/footer";
+import { MobileActionBar } from "@/components/site/mobile-action-bar";
+import { pageMetadata } from "@/lib/seo";
+import { site as siteConfig } from "@/lib/site";
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -65,71 +67,27 @@ const organizationSchema = {
 
 const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-heading",
+  variable: "--font-lora",
   display: "swap",
 });
 
 const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist",
   display: "swap",
 });
 
+const homeTitle =
+  "Turks & Caicos Bonefishing on North Caicos — Great Bone Fishing";
 export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description:
-    "World-class bonefishing on the pristine flats of Bottle Creek, North Caicos, Turks & Caicos. Guided trips, lodge accommodation, and kayak access after local orientation.",
-  keywords: [
-    "bonefishing",
-    "turks and caicos",
-    "north caicos",
-    "bottle creek",
-    "fly fishing",
-    "bonefish",
-    "flats fishing",
-    "caribbean fishing",
-  ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  metadataBase: new URL(siteConfig.baseUrl),
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.baseUrl,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  ...pageMetadata({
+    title: homeTitle,
     description:
-      "World-class bonefishing on the pristine flats of Bottle Creek, North Caicos, Turks & Caicos.",
-    images: [
-      {
-        url: "/images/gbf/cropped-fishing-along-the-mangroves.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Bonefishing in the Turks & Caicos",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description:
-      "World-class bonefishing on the pristine flats of Bottle Creek, North Caicos.",
-    images: ["/images/gbf/cropped-fishing-along-the-mangroves.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+      "Guided bonefishing on the flats of Bottle Creek, North Caicos, Turks & Caicos. Plan a day from Providenciales or stay at our waterfront lodge.",
+    path: "/",
+    absoluteTitle: true,
+  }),
+  title: { default: homeTitle, template: `%s | ${siteConfig.name}` },
 };
 
 export default function RootLayout({
@@ -138,11 +96,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${lora.variable} ${geist.variable}`}>
+    <html
+      data-scroll-behavior="smooth"
+      lang="en"
+      className={`${lora.variable} ${geist.variable}`}
+    >
       <body className="min-h-screen flex flex-col">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
         />
         <script
           type="application/ld+json"
@@ -150,11 +114,14 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileActionBar />
       </body>
     </html>
   );
