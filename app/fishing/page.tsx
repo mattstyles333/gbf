@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Guide, Note, Timeline } from "@/components/fishing/guide";
 import { Photo } from "@/components/site/photo";
 import { OfferCard } from "@/components/site/offer-card";
-import { addOns, offers, water } from "@/lib/site";
+import { offers, water } from "@/lib/site";
 const day = offers.find((offer) => offer.id === "day")!;
 import { pageMetadata } from "@/lib/seo";
 const image = "/images/gallery/sightfishing-for-bonefish.jpg";
@@ -145,12 +145,8 @@ export default function Fishing() {
         links={[["What to expect on a guided day", "/fishing/guided-day/"]]}
       >
         <div>
-            <OfferCard offer={day} />
+          <OfferCard offer={day} />
         </div>
-        <p>
-          All tackle and equipment included. Fly gear hire ${addOns.flyGearUsd} + tax.
-          A fishing licence costs ${addOns.licencePerDayUsd} per day.
-        </p>
       </Note>
     </Guide>
   );
