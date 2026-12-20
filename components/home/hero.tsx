@@ -14,9 +14,9 @@ export function Hero() {
       <div className="px-5 pt-8 pb-6 lg:col-start-2 lg:px-0 lg:py-16 lg:pr-12">
         <h1>Bonefish the flat across from your bed.</h1>
       </div>
-      <div className="relative aspect-[3/2] overflow-hidden md:aspect-[2/1] lg:col-span-full lg:row-start-2 lg:-mx-8 lg:aspect-[5/2]">
+      <div className="relative aspect-[3/2] overflow-hidden md:aspect-video lg:col-span-full lg:row-start-2 lg:-mx-8">
         <Photo src={poster} alt="Two anglers with a bonefish beside the mangroves" priority
-          width={1400} height={1281} className="size-full object-cover object-[50%_23%]" />
+          width={1400} height={1281} className="size-full object-cover object-[50%_23%] md:object-[50%_15%]" />
         <HeroVideo poster={poster} />
       </div>
       <div className="px-5 py-6 lg:col-start-3 lg:row-start-1 lg:self-center lg:px-0 lg:py-12 lg:pl-8">
@@ -25,8 +25,8 @@ export function Hero() {
         </p>
         <p className="mt-3 max-w-[48ch] text-muted-foreground">Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point.</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 border-t pt-4 text-sm">
-          <Button asChild><Link href="/book/">Check my dates</Link></Button>
-          <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
+          <Button asChild className="hidden md:inline-flex"><Link href="/book/">Check my dates</Link></Button>
+          <Link className="inline-flex min-h-11 items-center underline underline-offset-4 max-md:order-last" href="/rates/#day">Staying on Provo? Book a guided day →</Link>
           <RatingLine />
         </div>
       </div>

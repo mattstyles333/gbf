@@ -133,7 +133,7 @@
   h1,h2,h3,h4,h5,h6 { text-wrap: balance; }
   p { text-wrap: pretty; }
   h1,h2 { letter-spacing: -0.02em; }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+  strong,b { font-weight: 600; }
   .bg-ocean-900, .bg-ocean-950 { --ring: var(--bone-2); }
   h1 { @apply text-4xl lg:text-6xl; font-weight:500; line-height:1.04; }
   h2 { @apply text-2xl lg:text-4xl; line-height:1.12; }
@@ -142,6 +142,8 @@
   a:not([class]):hover {text-decoration:underline;}
   ::selection {background:var(--color-ocean-200);color:var(--color-ocean-900);}
 }
+/* Keep an opaque focus edge outside controls with translucent utility rings. */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 @media (width < 48rem) {
   body:has([data-mobile-actions]) {padding-bottom:calc(69px + env(safe-area-inset-bottom));}
   html:has([data-mobile-actions]) {scroll-padding-bottom:calc(69px + env(safe-area-inset-bottom));}
