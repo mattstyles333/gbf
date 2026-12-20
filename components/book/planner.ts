@@ -1,5 +1,5 @@
 import { differenceInCalendarDays, format, parseISO } from "date-fns";
-import { offers, type Offer } from "@/lib/site";
+import { addOns, ferry, offers, type Offer } from "@/lib/site";
 
 export const photos: Record<string, string> = {
   day: "/images/gallery/darel-bonefishing-on-the-flats.jpg",
@@ -37,7 +37,18 @@ export function restore(source: string): Draft {
 function quote(offer: Offer | undefined, anglers: number, nights: number) {
   const custom = "We'll quote by email";
   if (!offer || anglers >= 5) return custom;
-  if (offer.id === "day") return usd(offer.allInUsd * Math.ceil(anglers / 2));
+  if (offer.id === "day") {
+    const boats = Math.ceil(anglers / 2);
+    const guided = offer.allInUsd * boats;
+    const crossing = ferry.roundTripUsd * anglers;
+    const licences = addOns.licencePerDayUsd * anglers;
+    const total = usd(guided + crossing + licences);
+    const group = anglers === 1 ? "1 angler" : `${anglers} anglers`;
+    return {
+      total,
+      detail: `${usd(guided)} guided day (${group}${boats > 1 ? `, ${boats} boats` : ""}, tax included) + ferry ${usd(crossing)} + ${anglers === 1 ? "licence" : "licences"} ${usd(licences)} = about ${total}`,
+    };
+  }
   if (anglers === 1) return "Solo price on request";
   if (offer.id !== "flats-trip" || nights !== 4) return custom;
   return usd(offer.allInUsd * anglers);
@@ -52,11 +63,13 @@ export function itinerary(d: Draft) {
   const range = [d.start, d.end].filter(Boolean).map(display).join(" – ");
   const specific = day && d.dayPreference === "specific";
   const dates = specific ? display(d.fishingDate) : range;
-  const estimate = quote(offer, d.anglers, nights);
+  const price = quote(offer, d.anglers, nights);
+  const estimate = typeof price === "string" ? price : price.detail;
+  const dayTotal = typeof price === "string" ? undefined : price.total;
   const trip = offer?.name ?? (d.trip ? "Not sure yet" : "");
   const rows = [
     ["Trip", trip.split(":")[0], 1],
-    [day ? "Provo dates" : "Dates", [range, d.flexible && "Flexible"].filter(Boolean).join(" · "), 2],
+    ...(!specific ? [[day ? "Provo dates" : "Dates", [range, d.flexible && "Flexible"].filter(Boolean).join(" · "), 2] as const] : []),
     ...(day ? [["Fishing day", specific ? dates : "Best tide day", 2] as const] : []),
     ...(lodge ? [["Nights", nights || "—", 2] as const] : []),
     ["Anglers", d.anglers, 3],
@@ -64,20 +77,19 @@ export function itinerary(d: Draft) {
   ] as const;
   const errors = {
     trip: !trip && "Choose a trip or select Not sure yet.",
-    dates: d.start && d.start < format(new Date(), "yyyy-MM-dd") ? "Choose today or a later date."
-      : !range && (!d.flexible || specific) ? "Choose your dates or leave them flexible for a recommendation."
+    dates: specific ? (!dates || d.fishingDate < format(new Date(), "yyyy-MM-dd")) && "Choose a fishing day today or later."
+      : d.start && d.start < format(new Date(), "yyyy-MM-dd") ? "Choose today or a later date."
+      : !range && !d.flexible ? "Choose your dates or leave them flexible for a recommendation."
       : day && d.start && !d.end ? "Choose your departure date or clear your dates."
-      : specific && (!dates || d.fishingDate < d.start || d.fishingDate > d.end) ? "Choose a fishing day during your stay."
       : lodge && d.start && !d.end && "Choose a departure date or clear your dates.",
-    experience: !d.experience && "Choose your fishing experience.",
     name: !d.name.trim() && "Enter your name.",
     email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) && "Enter an email like name@example.com.",
     phone: !!d.phone.trim() && !/\d/.test(d.phone) && "Include a phone number or leave this blank.",
   };
   const fields = {
     name: d.name.trim(), email: d.email.trim(), phone: d.phone, notes: d.notes,
-    trip, dates, flexible: d.flexible, experience: d.experience, anglers: String(d.anglers), nights, estimate,
-    ...(day ? { provoDates: range || "flexible", dayPreference: d.dayPreference } : {}),
+    trip, dates, flexible: !specific && d.flexible, experience: d.experience, anglers: String(d.anglers), nights, estimate,
+    ...(day ? { provoDates: dates || "flexible", dayPreference: d.dayPreference } : {}),
   };
-  return { rows, errors, fields, day, lodge };
+  return { rows, errors, fields, day, lodge, specific, dayTotal };
 }

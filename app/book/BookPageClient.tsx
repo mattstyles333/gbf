@@ -17,7 +17,7 @@ import { enquiryMailtoHref, getWeb3FormsAccessKey, HONEYPOT_FIELD_NAME, submitEn
 const steps = ["Trip", "Dates", "Group", "You"];
 const cards = ["day", "flats-trip", "flats-week"].map(id => offers.find(o => o.id === id)!);
 const dayBonuses = (launchOffer as typeof launchOffer & { dayBonuses?: readonly string[] }).dayBonuses;
-const validationStep = { trip: 1, dates: 2, experience: 3, name: 4, email: 4, phone: 4 };
+const validationStep = { trip: 1, dates: 2, name: 4, email: 4, phone: 4 };
 type Field = keyof typeof validationStep;
 const choice = "flex cursor-pointer items-center gap-3 rounded-xl border border-input bg-card p-3 hover:border-foreground has-checked:border-foreground has-checked:ring-1 has-checked:ring-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2";
 
@@ -30,9 +30,9 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
   const locked = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const { step } = d;
-  const { rows, errors, fields, lodge, day } = itinerary(d);
+  const { rows, errors, fields, lodge, day, dayTotal, specific } = itinerary(d);
   const showBonus = useLaunchBonus() && launchOffer.appliesTo.some(id => id === d.trip) && (!day || !!dayBonuses?.length);
-  const { dates, nights, estimate, provoDates } = fields;
+  const { dates, nights, estimate } = fields;
   const configured = !!getWeb3FormsAccessKey();
 
   useEffect(() => {
@@ -71,7 +71,12 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
       const key = invalid[0];
       if (validationStep[key] !== step) go(validationStep[key]);
       setTouched(invalid);
-      requestAnimationFrame(() => document.getElementById(key)?.focus());
+      requestAnimationFrame(() => {
+        const input = document.getElementById(key);
+        const disclosure = input?.closest("details");
+        if (disclosure) disclosure.open = true;
+        input?.focus();
+      });
       return;
     }
     if (step < 4) return go(step + 1);
@@ -125,9 +130,9 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
       {answers()}
       <div className="border-t border-border pt-5">
         <p className="text-sm">Estimate — we confirm by email</p>
-        <p className="mt-1 text-2xl font-semibold tabular-nums">{estimate}</p>
-        {estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {day ? d.anglers > 2 ? "2 boats" : "1 boat" : `${d.anglers} anglers sharing`}</p>}
-        {day && <p className="mt-2 text-sm">Plus ferry {usd(ferry.roundTripUsd)} and licence {usd(addOns.licencePerDayUsd)} per angler</p>}
+        <p className={dayTotal ? "mt-2 font-medium tabular-nums" : "mt-1 text-2xl font-semibold tabular-nums"}>{estimate}</p>
+        {!day && estimate.startsWith("$") && <p className="text-sm text-muted-foreground">Includes tax · {d.anglers} anglers sharing</p>}
+        {day && !dayTotal && <p className="mt-2 text-sm">Plus ferry {usd(ferry.roundTripUsd)} and licence {usd(addOns.licencePerDayUsd)} per angler</p>}
       </div>
       {showBonus && (day ? <div className="grid gap-2 text-sm">
         <p className="font-semibold">Includes the {launchOffer.headline} if booked by 31 January</p>
@@ -139,12 +144,22 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
       </div>
     </div>
   );
-  const titles = ["Choose your trip", day ? "When are you on Providenciales?" : lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
+  const titles = ["Choose your trip", day && !specific ? "When are you on Providenciales?" : lodge ? "Choose your stay" : "When would you like to fish?", "Who’s fishing?", "Where should we reply?"];
+  function contactField(key: "name" | "email" | "phone") {
+    return <div>
+      <label htmlFor={key}>{key === "phone" ? "Phone (optional)" : key === "email" ? "Email" : "Name"}</label>
+      <Input id={key} name={key} className="mt-1 h-12 bg-card" type={key === "phone" ? "tel" : key === "name" ? "text" : key}
+        autoComplete={key === "phone" ? "tel" : key} required={key !== "phone"} value={d[key]}
+        aria-invalid={touched.includes(key) && !!errors[key]} aria-describedby={`${key}-error`}
+        onBlur={() => touch(key)} onChange={e => update({ [key]: e.target.value })} />
+      {feedback(key)}
+    </div>;
+  }
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] lg:gap-14">
       <details className="group rounded-xl border border-border bg-card px-4 open:pb-4 lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium">
-          Your trip <span className="ml-auto text-sm">{estimate.startsWith("$") ? `Estimate ${estimate} incl. tax` : "View summary"}</span>
+          Your trip <span className="ml-auto text-sm">{dayTotal ? `About ${dayTotal} incl. ferry` : estimate.startsWith("$") ? `Estimate ${estimate} incl. tax` : "View summary"}</span>
           <ChevronDown className="size-4 group-open:rotate-180" />
         </summary>
         {summary}
@@ -184,7 +199,7 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
             {feedback("trip")}
           </div>}
           {step === 2 && <div id="dates" tabIndex={-1} aria-describedby="dates-error">
-            <p aria-live="polite" className="mb-5 text-muted-foreground">{day || lodge ? d.start ? provoDates || dates : "Select arrival, then departure." : dates || "Choose a fishing date."}{nights > 0 && ` · ${nights} ${nights === 1 ? "night" : "nights"}`}</p>
+            {!day && <p aria-live="polite" className="mb-5 text-muted-foreground">{dates || (lodge ? "Select arrival, then departure." : "Choose a fishing date.")}{nights > 0 && ` · ${nights} ${nights === 1 ? "night" : "nights"}`}</p>}
             <Dates stay={d} day={day} lodge={lodge} update={update} blur={() => touch("dates")} />
             {feedback("dates")}
           </div>}
@@ -197,9 +212,8 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
                 <Button type="button" variant="outline" className="size-12" aria-label="Add angler" disabled={d.anglers >= 6} onClick={() => update({ anglers: d.anglers + 1 })}><Plus /></Button>
               </div>
             </div>
-            <p className="mb-3 font-medium">Fishing experience</p>
-            <div role="radiogroup" aria-label="Fishing experience" aria-describedby="experience-error"
-              className="grid grid-cols-3 gap-1 md:gap-2" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) touch("experience"); }}>
+            <p id="experience-label" className="mb-3 font-medium">Fishing experience (optional)</p>
+            <div role="radiogroup" aria-labelledby="experience-label" className="grid grid-cols-3 gap-1 md:gap-2">
               {experience.map(([value, detail], i) => (
                 <label key={value} className={`${choice} flex-col px-1 text-center text-sm md:text-base`}>
                   <input type="radio" name="experience" id={i === 0 ? "experience" : undefined} className="size-6 accent-foreground" value={value} checked={value === d.experience} onChange={() => update({ experience: value })} />
@@ -208,20 +222,15 @@ function Planner({ source, confirmed }: { source: string; confirmed: string | nu
                 </label>
               ))}
             </div>
-            {feedback("experience")}
           </>}
           {step === 4 && <div className="grid gap-4">
-            {(["name", "email", "phone"] as const).map(key => (
-              <div key={key}>
-                <label htmlFor={key}>{key === "phone" ? "Phone (optional)" : key === "email" ? "Email" : "Name"}</label>
-                <Input id={key} name={key} className="mt-1 h-12 bg-card" type={key === "phone" ? "tel" : key === "name" ? "text" : key}
-                  autoComplete={key === "phone" ? "tel" : key} required={key !== "phone"} value={d[key]}
-                  aria-invalid={touched.includes(key) && !!errors[key]} aria-describedby={`${key}-error`}
-                  onBlur={() => touch(key)} onChange={e => update({ [key]: e.target.value })} />
-                {feedback(key)}
-              </div>
-            ))}
-            <label>Notes (optional)<Textarea name="notes" autoComplete="off" className="mt-1 bg-card" value={d.notes} onChange={e => update({ notes: e.target.value })} /></label>
+            {contactField("name")}
+            {contactField("email")}
+            <details open={!!(d.phone || d.notes)} className="space-y-4">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted-foreground">Add a phone number or note</summary>
+              {contactField("phone")}
+              <label className="block">Notes (optional)<Textarea name="notes" autoComplete="off" className="mt-1 bg-card" value={d.notes} onChange={e => update({ notes: e.target.value })} /></label>
+            </details>
             <h3 className="mt-3 text-xl">Review your trip</h3>
             {answers(true)}
             {(failure || !configured) && <div role="alert" id="fallback" tabIndex={-1}>
