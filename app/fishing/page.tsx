@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Guide, Note, Timeline } from "@/components/fishing/guide";
 import { Photo } from "@/components/site/photo";
 import { OfferCard } from "@/components/site/offer-card";
-import { offers, water } from "@/lib/site";
+import { addOns, offers, water } from "@/lib/site";
+const day = offers.find((offer) => offer.id === "day")!;
 import { pageMetadata } from "@/lib/seo";
 const image = "/images/gallery/sightfishing-for-bonefish.jpg";
 export const metadata = pageMetadata({
@@ -53,7 +54,7 @@ export default function Fishing() {
       title="Guided bonefishing on North Caicos"
       image={image}
       alt="Sight-fishing on the North Caicos flats"
-      answer="Darrel, our primary guide, has guided the Bottle Creek flats for decades. We usually fish from 8am to about 2pm, minutes from the launch on North Caicos. A guided day costs $700 per boat for up to two anglers. That’s $784 with 12% TCI tax, or $392 each for two."
+      answer={`Fly into Providenciales, take the ferry to North Caicos, and we meet you at Sandy Point. Darrel has guided the Bottle Creek flats for decades. We fish from 8am to about 2pm. A guided day costs $${day.allInUsd} per boat including tax, or ${day.perAnglerNote}.`}
       faq={[
         {
           q: "Can I fish from the bow?",
@@ -144,11 +145,11 @@ export default function Fishing() {
         links={[["What to expect on a guided day", "/fishing/guided-day/"]]}
       >
         <div>
-          <OfferCard offer={offers[0]} />
+            <OfferCard offer={day} />
         </div>
         <p>
-          All tackle and equipment included. Fly gear hire is $60 plus tax. A
-          fishing licence costs $15 per day.
+          All tackle and equipment included. Fly gear hire ${addOns.flyGearUsd} + tax.
+          A fishing licence costs ${addOns.licencePerDayUsd} per day.
         </p>
       </Note>
     </Guide>
