@@ -74,7 +74,7 @@ const lodgingBusinessSchema = {
 const questions = [
   {
     q: "How long can I stay?",
-    a: `The minimum stay is ${lodge.minimumNights} nights. The Bottle Creek Flats Trip includes 4 nights and 3 days.`,
+    a: `The minimum stay is ${lodge.minimumNights} nights. The Bottle Creek Flats Trip includes 4 nights and 1 guided day.`,
   },
   {
     q: "Can I launch a kayak from the lodge?",
@@ -92,7 +92,7 @@ export default async function LodgePage() {
       <JsonLd data={lodgingBusinessSchema} />
       <PageHeader
         title="A bonefishing lodge on Bottle Creek"
-        lead="Look across the creek from your deck. That’s our most productive flat. Early in the morning, watch for tailing bonefish."
+        lead={`4 nights · 1 guided day from $${trip.allInUsd.toLocaleString("en-US")} per angler with tax, based on two sharing. Look across the creek from your deck to our most productive flat.`}
         image={balcony}
       />
       <Section ground="paper" id="lodge-gallery">
@@ -105,10 +105,11 @@ export default async function LodgePage() {
             <li>Laundry and a kayak launch on the property</li>
           </ul>
         </div>
-        <Grid images={await prepare(lodgeImages)} />
+        <Grid images={await prepare(lodgeImages.filter((image) => image !== balcony))} />
       </Section>
       <Section id="package">
-        <h2 className="mb-8">4 nights / 3 days on Bottle Creek</h2>
+        <h2>4 nights · 1 guided day on Bottle Creek</h2>
+        <p className="mt-4 mb-8 max-w-prose">The other days are yours: fish from the lodge by kayak if you’re an experienced flats angler (kayak rental included for the stay), or add guided days.</p>
         <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <OfferCard offer={trip} />
@@ -130,7 +131,7 @@ export default async function LodgePage() {
         </div>
       </Section>
       <Section>
-        <div className="max-w-3xl">
+        <div className="max-w-prose">
           <h2 className="mb-6">Planning your stay</h2>
           <FaqList items={questions} />
         </div>

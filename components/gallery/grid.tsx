@@ -40,7 +40,7 @@ export function Grid({
         className={
           masonry
             ? "columns-2 gap-3 md:columns-3 lg:columns-4"
-            : "grid grid-cols-2 gap-3 md:grid-cols-3"
+            : "grid grid-cols-2 gap-3 lg:grid-cols-4"
         }
       >
         {images.map((photo, i) => (
@@ -49,7 +49,7 @@ export function Grid({
             type="button"
             aria-haspopup="dialog"
             aria-label={`Enlarge: ${photo.alt}`}
-            className={`block w-full cursor-zoom-in overflow-hidden rounded-lg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-80 ${masonry ? "mb-3 break-inside-avoid" : i === 0 ? "col-span-2 md:row-span-2" : ""}`}
+            className={`block w-full cursor-zoom-in overflow-hidden rounded-lg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 active:opacity-80 ${masonry ? "mb-3 break-inside-avoid" : ""}`}
             onClick={(event) => {
               opener.current = event.currentTarget;
               setIndex(i);
@@ -61,9 +61,7 @@ export function Grid({
               sizes={
                 masonry
                   ? "(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
-                  : i === 0
-                    ? "(min-width: 768px) 66vw, 100vw"
-                    : "(min-width: 768px) 33vw, 50vw"
+                  : "(min-width: 1024px) 25vw, 50vw"
               }
               className={
                 masonry
