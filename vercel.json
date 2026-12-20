@@ -28,17 +28,17 @@
     },
     {
       "source": "/flyfishing-in-the-turks-and-caicos/",
-      "destination": "/learn/tackle-and-gear/",
+      "destination": "/fishing/",
       "permanent": true
     },
     {
       "source": "/flyfishing-in-the-turks-and-caicos",
-      "destination": "/learn/tackle-and-gear/",
+      "destination": "/fishing/",
       "permanent": true
     },
     {
       "source": "/fishing.html",
-      "destination": "/learn/tackle-and-gear/",
+      "destination": "/fishing/",
       "permanent": true
     },
     {

@@ -303,8 +303,9 @@ export const accommodations: Accommodation[] = [
 ];
 
 export const legacyRedirects: Record<string, string> = {
-  "/flyfishing-in-the-turks-and-caicos/": "/learn/tackle-and-gear",
-  "/fishing.html": "/learn/tackle-and-gear",
+  "/flyfishing-in-the-turks-and-caicos/": "/fishing",
+  "/flyfishing-in-the-turks-and-caicos": "/fishing",
+  "/fishing.html": "/fishing",
   "/diy-bonefishing-lodge-turks-caicos/": "/lodge",
   "/flyfishing-for-bonefish-in-the-turks-and-caicos/": "/fishing",
   "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/": "/fishing/bottle-creek",
