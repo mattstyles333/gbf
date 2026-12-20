@@ -52,7 +52,7 @@ export const reviews: Review[] = [
   },
   {
     reviewer: "Cullen H",
-    meta: "Google · June 2024",
+    meta: "June 2024",
     quote:
       "Had a great time fishing with Darrel. Even though I wasn’t casting well Darrel put me all over fish. Hooked 6 and caught five. Unique opportunity to fish in an unbelievable setting.",
     source: "Google",
@@ -66,7 +66,7 @@ export const reviews: Review[] = [
   },
   {
     reviewer: "Kim G",
-    meta: "Google · January 2025",
+    meta: "January 2025",
     quote:
       "Husband and friend went with Rudy. They had the best time ever. Smiles from ear to ear — caught 4 apiece.",
     source: "Google",
@@ -148,6 +148,8 @@ export type Offer = {
   priceUnit: "per boat (up to 2 anglers)" | "per angler (2 sharing)";
   allInUsd: number;
   perAnglerNote?: string;
+  summary?: string;
+  exclusions?: string;
   includes: {
     line: string;
     removes?: string;
@@ -177,7 +179,7 @@ const promises = [
 const guided = [
   {
     removes: "Packing rods",
-    line: "All tackle and equipment on the guided day.",
+    line: "All tackle and equipment included. Fly gear hire $60 + tax",
   },
   {
     removes: "Choosing dates",
@@ -185,7 +187,7 @@ const guided = [
   },
 ];
 const trip = [
-  { line: "4 nights / 3 days at the Bottle Creek lodge." },
+  { line: "4 nights at the Bottle Creek lodge." },
   {
     removes: "Getting here",
     line: "We meet you at the Sandy Point ferry. Transfers both ways are included.",
@@ -202,9 +204,14 @@ const trip = [
   { line: "Breakfast and lunch on the guided day." },
   ...promises,
 ];
-const cta = { label: "Check my dates", href: "/book/" } as const;
+const lodgeExclusions =
+  "Not included: fishing licence $15/day; extra guided days; 3.5% card/PayPal/Venmo fee.";
 function priced(offer: Omit<Offer, "allInUsd" | "cta">): Offer {
-  return { ...offer, allInUsd: Math.round(offer.priceUsd * 1.12), cta };
+  return {
+    ...offer,
+    allInUsd: Math.round(offer.priceUsd * 1.12),
+    cta: { label: "Check my dates", href: `/book/?trip=${offer.id}` },
+  };
 }
 const week = priced({
   id: "flats-week",
@@ -212,7 +219,9 @@ const week = priced({
   for: "Anglers who want a guide every day",
   priceUsd: 2300,
   priceUnit: "per angler (2 sharing)",
-  includes: [...trip, { line: "Two extra guided days.", proposed: true }],
+  summary: "4 nights at the lodge and 3 guided days in total, based on 2 sharing.",
+  exclusions: lodgeExclusions,
+  includes: [...trip, { line: "3 guided days in total.", proposed: true }],
   proposed: true,
 });
 export const offers: Offer[] = [
@@ -223,6 +232,8 @@ export const offers: Offer[] = [
     priceUsd: 700,
     priceUnit: "per boat (up to 2 anglers)",
     perAnglerNote: "$392 each for two",
+    summary: "Wade and pole from a classic flats skiff with up to 2 anglers. All tackle and equipment included. Fly gear hire $60 + tax",
+    exclusions: "Not included: fishing licence $15/day; ferry $70 round trip from Providenciales; 3.5% fee if you pay the balance by card, PayPal or Venmo.",
     includes: [
       {
         line: "We meet you at Sandy Point. Wade and pole from a classic flats skiff from 8am to about 2pm, in time for the 4:30pm ferry.",
@@ -232,7 +243,9 @@ export const offers: Offer[] = [
   }),
   priced({
     id: "flats-trip",
-    name: "Bottle Creek Flats Trip",
+    name: "Bottle Creek Flats Trip: 4 nights · 1 guided day",
+    summary: "The other days are yours: fish from the lodge by kayak if you're an experienced flats angler (kayak rental included for the stay), or add guided days.",
+    exclusions: lodgeExclusions,
     for: "Anglers planning a fishing trip",
     priceUsd: 1250,
     priceUnit: "per angler (2 sharing)",

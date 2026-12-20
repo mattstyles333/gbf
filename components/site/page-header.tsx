@@ -46,7 +46,7 @@ export function PageHeader({
         </>
       ) : null}
       <h1>{title}</h1>
-      <p className="mt-6 max-w-prose text-lg">{lead}</p>
+      <p className="mt-6 max-w-[54ch] text-lg">{lead}</p>
       {image && (
         <Photo
           {...image}

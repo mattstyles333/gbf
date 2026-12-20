@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { Button } from "../ui/button";
@@ -63,7 +64,7 @@ function DesktopNav() {
     </NavigationMenu>
   );
 }
-function MobileNav() {
+function MobileNav({ showBooking }: { showBooking: boolean }) {
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -112,17 +113,21 @@ function MobileNav() {
               )}
             </div>
           ))}
-          <SheetClose asChild>
-            <Button asChild>
-              <Link href="/book/">Check my dates</Link>
-            </Button>
-          </SheetClose>
+          {showBooking && (
+            <SheetClose asChild>
+              <Button asChild>
+                <Link href="/book/">Check my dates</Link>
+              </Button>
+            </SheetClose>
+          )}
         </nav>
       </SheetContent>
     </Sheet>
   );
 }
 export function Header() {
+  const path = usePathname();
+  const showBooking = path !== "/book/" && path !== "/book";
   return (
     <header className="relative z-30 border-b bg-background">
       <Container className="flex min-h-16 items-center justify-between gap-4 lg:min-h-20">
@@ -134,10 +139,12 @@ export function Header() {
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-4">
-          <Button asChild className="hidden md:inline-flex">
-            <Link href="/book/">Check my dates</Link>
-          </Button>
-          <MobileNav />
+          {showBooking && (
+            <Button asChild className="hidden md:inline-flex">
+              <Link href="/book/">Check my dates</Link>
+            </Button>
+          )}
+          <MobileNav showBooking={showBooking} />
         </div>
       </Container>
     </header>

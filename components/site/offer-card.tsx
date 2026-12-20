@@ -4,20 +4,27 @@ import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 export function OfferCard({ offer }: { offer: Offer }) {
   return (
-    <Card className="flex h-full flex-col gap-4 p-6 shadow-none">
+    <Card
+      data-offer={offer.id}
+      className={`grid row-span-7 grid-rows-subgrid gap-4 p-6 shadow-none ${
+        offer.featured ? "border-primary max-lg:order-first" : ""
+      }`}
+    >
       <h3>{offer.name}</h3>
       <p>{offer.for}</p>
-      <p>
-        {offer.id === "flats-week" ? "From " : ""}
-        <strong className="text-2xl">
-          ${offer.priceUsd.toLocaleString("en-US")}
+      <p className="self-baseline">
+        <strong className={offer.featured ? "text-4xl" : "text-2xl"}>
+          ${offer.allInUsd.toLocaleString("en-US")}
         </strong>{" "}
-        {offer.priceUnit}
+        {offer.priceUnit.split(" (")[0]}
       </p>
-      <p className="mb-auto">
-        ${offer.allInUsd.toLocaleString("en-US")} with 12% TCI tax
+      <p>
+        ${offer.priceUsd.toLocaleString("en-US")} + 12% TCI tax
+        {offer.id === "flats-trip" && ", 2 sharing"}
         {offer.perAnglerNote && ` · ${offer.perAnglerNote}`}
       </p>
+      <p>{offer.summary}</p>
+      <p className="text-sm text-muted-foreground">{offer.exclusions}</p>
       <Button asChild variant={offer.featured ? "default" : "outline"}>
         <Link href={offer.cta.href}>{offer.cta.label}</Link>
       </Button>
