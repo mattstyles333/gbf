@@ -3,7 +3,9 @@ import { Hero, poster } from "@/components/home/hero";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
 import { OfferCard } from "@/components/site/offer-card";
-import { LaunchBonus } from "@/components/offer/launch-bonus";
+import { DayBonus } from "@/components/home/day-bonus";
+import { JsonLd } from "@/components/site/json-ld";
+import { localBusinessSchema, touristTripSchema } from "@/lib/schema";
 import { Photo } from "@/components/site/photo";
 import { RatingSummary } from "@/components/reviews/rating-summary";
 import { FeaturedReview, ReviewCard } from "@/components/reviews/review-card";
@@ -12,32 +14,36 @@ import { ReviewQuote } from "@/components/site/review-quote";
 import { Section } from "@/components/site/section";
 import { ValueStack } from "@/components/site/value-stack";
 import { pageMetadata } from "@/lib/seo";
-import { gearPolicy, offers, payment, reviews, water } from "@/lib/site";
+import { addOns, ferry, fishingHours, gearPolicy, lodge, offers, payment, reviews, water } from "@/lib/site";
+
+const trip = offers.find(offer => offer.id === "day")!;
+const schema = touristTripSchema(trip);
+const itinerary = [ferry.from, ferry.to, "North Caicos flats", ferry.from];
 
 export const metadata = pageMetadata({
-  title: "Turks & Caicos Bonefishing on North Caicos — Great Bone Fishing",
+  title: "Turks & Caicos Bonefishing: Guided Day Trips from Providenciales",
   absoluteTitle: true,
-  description: "Stay on Bottle Creek for four nights, learn the flats with Darrel, then fish by kayak. Compare lodge trips and guided days from Providenciales.",
+  description: `Fish the North Caicos flats on a guided day trip from Providenciales. $${trip.allInUsd} per boat, ${trip.perAnglerNote} with tax. Check dates and ferry times.`,
   image: poster,
   path: "/",
 });
 
+const departure = `The first ferry leaves Leeward at ${ferry.first} (${ferry.sunday} Sunday; holidays differ).`;
 const steps = [
-  "The first ferry leaves Leeward at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). We meet you at Sandy Point.",
-  "Day one is guided with Darrel: the flats, the tides, the safe routes.",
-  "Experienced flats anglers can then fish by kayak when the tide is right. Rental is included for the stay.",
-  "Need more guiding? Add guided days.",
+  departure,
+  "We meet you at Sandy Point and take you to the skiff.",
+  `Wade and pole the flats with Darrel or another local guide. A typical day runs from ${fishingHours}.`,
+  `Catch the ${ferry.return} ferry back to Providenciales in time for dinner.`,
 ];
 
 const questions = [
-  { q: "What does a trip cost with tax?", a: `The Bottle Creek Flats Trip is $1,400 per angler for two sharing. A guided day is $784 per boat, or $392 each for two. Both include 12% TCI tax. A fishing licence is $15 a day. ${payment.cancellation}` },
-  { q: "How do I get there from Provo?", a: "Take the ferry from Leeward to Sandy Point, where we meet you. It’s $70 round trip, no reservation needed. The first ferry leaves at 7:30am Monday–Saturday (8:00am Sunday; holidays differ). Check times before booking flights." },
-  { q: "Can I come if I’ve never caught a bonefish?", a: "Start with a guided day. Darrel can help you spot fish and work on your cast. Kayak fishing on your own is for experienced anglers after a guided day." },
-  { q: "Is fishing gear included?", a: gearPolicy },
-  { q: "When is the best time to see tailing bonefish?", a: "Winter: “The best time for tailing fish. Daytime temperatures in the 70s, night time in the 60s.”" },
+  { q: "Can you go bonefishing on a day trip from Providenciales?", a: `Yes. We meet you at Sandy Point on North Caicos. A typical guided day runs from ${fishingHours}. Send your Provo dates and we’ll suggest a day based on tides and conditions.` },
+  { q: "How much does a bonefishing guide cost in Turks and Caicos?", a: `Our guided day is $${trip.priceUsd} ${trip.priceUnit} plus ${addOns.taxPercent}% TCI tax. That’s $${trip.allInUsd} with tax, or ${trip.perAnglerNote}. ${trip.exclusions}` },
+  { q: "What time is the ferry to North Caicos?", a: `${departure} The crossing takes about ${ferry.crossingMinutes} minutes. Return at ${ferry.return}. It’s $${ferry.roundTripUsd} round trip, no reservation needed.` },
+  { q: "What should I bring on a bonefishing day?", a: gearPolicy },
+  { q: "What if the weather is bad?", a: payment.cancellation },
 ];
 
-const trip = offers.find((offer) => offer.featured)!;
 const review = (name: string) => reviews.find((item) => item.reviewer === name)!;
 const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 const split = "grid items-center gap-8 md:grid-cols-2 lg:gap-16";
@@ -46,6 +52,21 @@ export default function Home() {
   return (
     <div className="lg:text-lg [&_h2]:text-balance">
       <Hero />
+      {schema && <JsonLd data={{
+        ...schema,
+        provider: localBusinessSchema(),
+        itinerary: {
+          "@type": "ItemList",
+          itemListElement: itinerary.map((name, index) => ({
+            "@type": "ListItem", position: index + 1, item: { "@type": "Place", name },
+          })),
+        },
+        offers: {
+          ...schema.offers,
+          price: trip.priceUsd,
+          description: `${trip.priceUnit} plus ${addOns.taxPercent}% TCI tax ($${trip.allInUsd} with tax).`,
+        },
+      }} />}
       <Section>
         <div className="mb-12 grid items-center gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div className="grid gap-6">
@@ -63,7 +84,7 @@ export default function Home() {
         </ReviewRail>
       </Section>
       <Section ground="ocean">
-        <h2>How the Flats Trip works</h2>
+        <h2>How your day works</h2>
         <ol className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step} className="flex gap-4 lg:flex-col">
@@ -72,18 +93,19 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        <Link className={`${link} mt-6`} href="/providenciales-bonefishing/">Plan your day trip from Providenciales →</Link>
       </Section>
       <Section ground="paper">
-        <h2>Trips and prices, tax included</h2>
-        <p className="mt-4 max-w-[48ch]">Prices are in US dollars. 12% Turks &amp; Caicos tax is shown. Fishing licence $15 a day.</p>
+        <h2>How much does a guided day cost?</h2>
+        <p className="mt-4 max-w-[48ch]">Prices in US dollars include {addOns.taxPercent}% TCI tax. A fishing licence costs ${addOns.licencePerDayUsd} a day.</p>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.3fr_1fr] lg:[&>:nth-child(2)]:order-first">
-          {[trip, ...offers.filter((offer) => !offer.featured)].map((offer) => (
-            <OfferCard key={offer.id} offer={offer} bonus={offer.featured && <LaunchBonus />} />
+          {offers.map((offer) => (
+            <OfferCard key={offer.id} offer={offer.proposed ? { ...offer, name: `Proposed: ${offer.name}` } : offer} bonus={offer.id === "day" && <DayBonus />} />
           ))}
-          <div className="mt-6 max-w-prose lg:col-start-2 lg:[&_li]:grid-cols-1 lg:[&_li_span]:col-auto">
-            <h3>What’s included in the Bottle Creek Flats Trip</h3>
-            <ValueStack items={trip.includes} />
-          </div>
+        </div>
+        <div className="mt-12 max-w-prose">
+          <h3>Planning your guided day</h3>
+          <ValueStack items={trip.includes} />
         </div>
       </Section>
       <Section>
@@ -91,7 +113,6 @@ export default function Home() {
           <Photo src="/images/gallery/typical-flat-in-better.jpg" width={1400} height={1050} alt="Shallow North Caicos fishing flat" className="aspect-3/2 w-full object-cover" />
           <div className="grid justify-items-start gap-4">
             <h2>Water nobody else is fishing</h2>
-            <p>Hard-bottom flats you can wade, minutes from the lodge. Average bonefish 4–5 lb; double figures are possible.</p>
             <ul className="grid gap-3">
               {water.map((area) => <li key={area.slug}><strong>{area.name}:</strong> {area.description}</li>)}
             </ul>
@@ -103,7 +124,7 @@ export default function Home() {
         <div className={split}>
           <div className="grid justify-items-start gap-6">
             <h2>Darrel grew up on Bottle Creek</h2>
-            <p>Our primary guide has guided these waters for decades. He’ll put you on fish and fix your cast while he’s at it.</p>
+            <p>Darrel has guided these waters for decades. He can help you spot bonefish and work on your cast.</p>
             <ReviewQuote review={review("wheresmatt")} />
             <ReviewQuote review={review("rtailshie")} />
             <Link className={link} href="/fishing/guided-day/">What a guided day looks like</Link>
@@ -112,8 +133,8 @@ export default function Home() {
         </div>
       </Section>
       <Section>
-        <h2>Wake up on the water</h2>
-        <p className="mt-4 max-w-[48ch]">One- and two-bedroom units with air conditioning, a full kitchen and a deck over the creek. Kayaks launch from the property.</p>
+        <h2>Stay on the water</h2>
+        <p className="mt-4 max-w-[48ch]">{lodge.description} Kayaks launch from the property.</p>
         <div className="mt-8 mb-4 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-4 [&_img]:size-full [&_img]:object-cover">
           <Photo src="/images/gbf/Balcony.jpg" width={640} height={427} className="col-span-2 md:row-span-2" alt="Lodge deck overlooking Bottle Creek" />
           <Photo src="/images/gbf/Lodge-Bedroom-1.jpg" width={6629} height={4417} alt="Bedroom at the Bottle Creek lodge" />
@@ -130,7 +151,7 @@ export default function Home() {
         </div>
       </Section>
       <Section>
-        <h2>Quick answers</h2>
+        <h2>Questions about day trips from Provo</h2>
         <div className="mt-8 max-w-[48ch]">
           <div className="[@media(scripting:none)]:hidden"><FaqList items={questions} /></div>
           <noscript>
@@ -138,7 +159,7 @@ export default function Home() {
           </noscript>
         </div>
       </Section>
-      <CtaBand heading="Tell us your dates. We’ll come back with the tide windows." lead="Let us know how many anglers are coming and whether you’re staying on Provo or Bottle Creek." />
+      <CtaBand heading="When are you on Providenciales?" lead="Tell us your dates and how many anglers are coming. We’ll suggest a day based on tides and conditions." />
     </div>
   );
 }
