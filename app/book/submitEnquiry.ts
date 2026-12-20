@@ -13,6 +13,8 @@ export type EnquiryFields = {
   anglers: string;
   experience: string;
   notes: string;
+  nights?: number;
+  estimate?: string;
 };
 
 function subjectFor(fields: EnquiryFields) {
@@ -42,6 +44,8 @@ export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): strin
       `Anglers: ${fields.anglers || "Not specified"}`,
       `Experience: ${fields.experience || "Not specified"}`,
       `Dates: ${fields.dates || (fields.flexible ? "flexible" : "Not specified")}`,
+      ...(fields.nights ? [`Nights: ${fields.nights}`] : []),
+      ...(fields.estimate ? [`Estimate with tax: ${fields.estimate}`] : []),
       ...(fields.flexible ? ["Flexible: Yes"] : []),
       "",
       fields.notes || "No additional message.",
@@ -109,6 +113,8 @@ export async function submitEnquiry(
         anglers: fields.anglers,
         experience: fields.experience,
         notes: fields.notes,
+        nights: fields.nights,
+        estimate: fields.estimate,
         botcheck: "",
       }),
       signal: controller.signal,

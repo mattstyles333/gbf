@@ -8,7 +8,7 @@ import { ValueStack } from "@/components/site/value-stack";
 import { FaqList } from "@/components/site/faq-list";
 import { CtaBand } from "@/components/site/cta-band";
 import { pageMetadata } from "@/lib/seo";
-import { lodge, offers, site, stays } from "@/lib/site";
+import { lodge, offers, payment, site, stays } from "@/lib/site";
 
 const balcony = lodgeImages.find((image) =>
   image.src.endsWith("/Balcony.jpg"),
@@ -138,7 +138,7 @@ export default async function LodgePage() {
       </Section>
       <CtaBand
         heading="When are the tides right?"
-        lead="If your dates have poor tides, we’ll tell you before you pay a deposit."
+        lead={`If your dates have poor tides, we’ll tell you before you pay a deposit. ${payment.cancellation}`}
       />
     </>
   );

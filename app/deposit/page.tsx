@@ -24,6 +24,7 @@ export default function DepositPage() {
           <Link href="/book/" className="my-4 inline-flex min-h-11 items-center underline">Check my dates</Link>
           <div className="rounded-xl bg-card p-4 md:p-8">
             <h2 className="mb-6">${payment.depositUsd} by card or PayPal</h2>
+            <p className="mb-6">{payment.cancellation}</p>
             <PayPalDepositButton />
           </div>
         </div>

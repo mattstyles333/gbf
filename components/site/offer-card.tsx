@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Offer } from "@/lib/site";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
-export function OfferCard({ offer }: { offer: Offer }) {
+export function OfferCard({ offer, bonus }: { offer: Offer; bonus?: React.ReactNode }) {
   return (
     <Card
       data-offer={offer.id}
@@ -23,7 +23,10 @@ export function OfferCard({ offer }: { offer: Offer }) {
         {offer.id === "flats-trip" && ", 2 sharing"}
         {offer.perAnglerNote && ` · ${offer.perAnglerNote}`}
       </p>
-      <p className="max-w-[49ch]">{offer.summary}</p>
+      <div className="grid content-start gap-4">
+        <p className="max-w-[49ch]">{offer.summary}</p>
+        {bonus}
+      </div>
       <p className="max-w-[49ch] text-sm text-muted-foreground">
         {offer.exclusions}
       </p>

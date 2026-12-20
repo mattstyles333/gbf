@@ -1,4 +1,4 @@
-import { ferry } from "@/lib/site";
+import { ferry, gearPolicy, payment } from "@/lib/site";
 
 export const groups = [
   {
@@ -10,8 +10,9 @@ export const groups = [
       },
       {
         q: "How do deposits and final payment work?",
-        a: "Confirm with a $175 deposit by credit card or PayPal. Pay the balance in cash on the day or by Venmo, card or PayPal the day before. Card, PayPal and Venmo payments add 3.5%.",
+        a: `Confirm with a $175 deposit by credit card or PayPal. ${payment.cancellation} Pay the balance in cash on the day or by Venmo, card or PayPal the day before. Card, PayPal and Venmo payments add 3.5%.`,
       },
+      { q: "What happens if my trip is cancelled?", a: payment.cancellation },
     ],
   },
   {
@@ -73,7 +74,7 @@ export const groups = [
     items: [
       {
         q: "Do I need my own tackle or flies?",
-        a: "No. Guided trips include tackle and equipment. Fly gear hire costs $60 plus tax. Bring your preferred setup for kayaking after a guided day.",
+        a: `${gearPolicy} Bring your preferred setup for kayaking after a guided day.`,
       },
     ],
   },
