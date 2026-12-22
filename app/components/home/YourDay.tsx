@@ -35,6 +35,9 @@ export default function YourDay() {
               </li>
             ))}
           </ol>
+          <Link href="/providenciales-bonefishing/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-ocean-700 hover:underline">
+            Bonefishing from Providenciales &rarr;
+          </Link>
         </div>
         <div className="card p-6 sm:p-8">
           <h3 className="text-2xl font-bold mb-4">What two people pay</h3>

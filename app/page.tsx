@@ -53,6 +53,9 @@ export default function HomePage() {
               Based on Bottle Creek in North Caicos, we fish nearby flats,
               channels, and estuaries that stay lightly pressured and highly productive.
             </p>
+            <Link href="/flyfishing-in-the-turks-and-caicos/" className="mt-2 inline-flex min-h-11 items-center font-semibold text-ocean-700 hover:underline">
+              Fly fishing in Turks &amp; Caicos &rarr;
+            </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {fishingSpots.map((spot) => (

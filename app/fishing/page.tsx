@@ -5,9 +5,9 @@ import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import { fishingSpots } from "../content";
 
-const title = "Fly Fishing & Guided Bonefishing — Turks & Caicos";
+const title = "Guided Bonefishing in Turks & Caicos with a Local Guide";
 const description =
-  "Enjoy guided fly fishing for bonefish on the flats of North Caicos with a local guide. A full day costs $700 plus tax per boat for up to 2 anglers.";
+  "Guided bonefishing on the North Caicos flats with a local guide, wading or from the skiff. A full day is $700 plus tax per boat for up to 2 anglers.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -26,6 +26,12 @@ export const metadata: Metadata = {
         alt: "Guided bonefishing on the flats of North Caicos",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/gallery/sightfishing-for-bonefish.jpg"],
   },
 };
 
