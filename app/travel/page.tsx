@@ -67,7 +67,7 @@ export default function TravelPage() {
                   The trip runs about 8am to 2pm and still leaves time to make the {tripFacts.returnFerry} return ferry comfortably.
                 </p>
                 <p>
-                  Guests are met at the Sandy Point ferry and taken to the boats.
+                  We meet you at the Bellefield Landing ferry terminal and take you to the boats.
                 </p>
               </div>
 
@@ -77,7 +77,7 @@ export default function TravelPage() {
                 <div className="space-y-3 text-sm">
                   <div className="flex gap-3">
                     <span className="font-semibold text-foreground w-28 shrink-0">Route</span>
-                    <span className="text-slate-600">Leeward (Provo) → North Caicos (Sandy Point)</span>
+                    <span className="text-slate-600">Leeward, Providenciales → Bellefield Landing, North Caicos</span>
                   </div>
                   <div className="flex gap-3">
                     <span className="font-semibold text-foreground w-28 shrink-0">Duration</span>
@@ -104,7 +104,7 @@ export default function TravelPage() {
                 <div className="space-y-4">
                   {[
                     { time: "7:30 AM", desc: "Catch ferry from Leeward, Providenciales" },
-                    { time: "8:00 AM", desc: "Arrive Sandy Point — met at the ferry and taken to the boats" },
+                    { time: "8:00 AM", desc: "Arrive at Bellefield Landing — we meet you at the ferry terminal and take you to the boats" },
                     { time: "2:00 PM", desc: "Head back to the dock" },
                     { time: "4:30 PM", desc: "Ferry back to Providenciales" },
                   ].map((step, i) => (

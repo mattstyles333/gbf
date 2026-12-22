@@ -13,11 +13,11 @@ export const faqItems = [
   },
   {
     question: "How much is the ferry from Providenciales to North Caicos?",
-    answer: `The ferry is ${tripFacts.ferryFareRoundTrip} round trip from Leeward, Providenciales to Sandy Point, North Caicos. The first ferry is ${tripFacts.firstFerry} Monday through Saturday; the return ferry is ${tripFacts.returnFerry}. It usually runs Monday through Saturday, while Sunday and holiday schedules differ, so always confirm the current schedule before booking flights.`,
+    answer: `The ferry is ${tripFacts.ferryFareRoundTrip} round trip from Leeward, Providenciales to Bellefield Landing, North Caicos. The first ferry is ${tripFacts.firstFerry} Monday through Saturday; the return ferry is ${tripFacts.returnFerry}. It usually runs Monday through Saturday, while Sunday and holiday schedules differ, so always confirm the current schedule before booking flights.`,
   },
   {
     question: "Where do you meet guests coming by ferry?",
-    answer: "Guests are met at the Sandy Point ferry and taken to the boats.",
+    answer: "We meet you at the Bellefield Landing ferry terminal and take you to the boats.",
   },
   {
     question: "Do I need my own tackle or flies?",
@@ -51,7 +51,7 @@ export const homepageFaqItems = faqItems.slice(0, 5);
 export const travelFaqItems = [
   {
     question: "How much is the ferry from Providenciales to North Caicos?",
-    answer: `The ferry from Leeward (Providenciales) to Sandy Point (North Caicos) is ${tripFacts.ferryFareRoundTrip} round trip. Reservations are not required.`,
+    answer: `The ferry from Leeward, Providenciales to Bellefield Landing, North Caicos is ${tripFacts.ferryFareRoundTrip} round trip. Reservations are not required.`,
   },
   {
     question: "What time is the first ferry?",
@@ -59,11 +59,11 @@ export const travelFaqItems = [
   },
   {
     question: "What time is the return ferry?",
-    answer: `The return ferry from Sandy Point is ${tripFacts.returnFerry}. Guided trips typically run from 8am to about 2pm, which leaves time to make that ferry.`,
+    answer: `The return ferry from Bellefield Landing is ${tripFacts.returnFerry}. Guided trips typically run from 8am to about 2pm, which leaves time to make that ferry.`,
   },
   {
     question: "Where do guests meet after the ferry?",
-    answer: "Guests are met at the Sandy Point ferry and taken to the boats.",
+    answer: "We meet you at the Bellefield Landing ferry terminal and take you to the boats.",
   },
   {
     question: "Does the ferry run on Sundays and holidays?",
