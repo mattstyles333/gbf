@@ -5,7 +5,18 @@ import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
 import { siteConfig } from "../content";
-import { enquiryMailtoHref, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
+import { cancellationPolicy } from "../trip";
+import { DayDates, DayEstimate, estimateText } from "./DayFields";
+import { fieldClass, labelClass, Optional } from "./fields";
+import { type EnquiryFields, enquiryMailtoHref, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
+
+const TRIP_TYPES = {
+  "guided-day-trip": "Guided Day Trip",
+  "lodge-package": "Lodge Package",
+  "diy-kayak-fishing": "Kayak Access After Guided Day",
+} as const;
+
+type TripType = keyof typeof TRIP_TYPES;
 
 /** Idle time on the inquiry-sent card before returning home. Easy to tweak. */
 const SUCCESS_IDLE_HOME_REDIRECT_MS = 12_000;
@@ -82,7 +93,7 @@ function InquirySentCard() {
         </a>
       </p>
       {redirectArmed ? (
-        <p className="text-sm text-slate-400 mt-6">
+        <p className="text-sm text-slate-500 mt-6">
           Returning home in {secondsLeft === 1 ? "1 second" : `${secondsLeft} seconds`}…
         </p>
       ) : null}
@@ -90,7 +101,7 @@ function InquirySentCard() {
   );
 }
 
-function BookPageContent({ sent }: { sent: boolean }) {
+function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: TripType }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const submittingRef = useRef(false);
@@ -99,11 +110,33 @@ function BookPageContent({ sent }: { sent: boolean }) {
     name: "",
     email: "",
     phone: "",
-    tripType: "guided-day-trip",
+    tripType: initialTrip,
     dates: "",
     guests: "",
     message: "",
+    arrive: "",
+    leave: "",
+    bestTide: true,
+    day: "",
   });
+
+  const isDay = form.tripType === "guided-day-trip";
+  // A day trip needs a party size for the estimate; other trips may leave it blank.
+  const guests = isDay ? form.guests || "2" : form.guests;
+
+  function enquiry(): EnquiryFields {
+    const { name, email, phone, message } = form;
+    const base = { name, email, phone, message, guests, tripType: TRIP_TYPES[form.tripType] };
+    if (!isDay) return { ...base, dates: form.dates };
+    return {
+      ...base,
+      dates: `On Providenciales ${form.arrive} to ${form.leave}`,
+      arrive: form.arrive,
+      leave: form.leave,
+      dayPreference: form.bestTide ? "Pick my best tide day" : `I'd like ${form.day}`,
+      estimate: estimateText(Number(guests)),
+    };
+  }
 
   useEffect(() => {
     if (status === "error") {
@@ -112,7 +145,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
   }, [status, error]);
 
   const phoneHref = `tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`;
-  const mailtoHref = enquiryMailtoHref(form, siteConfig.email);
+  const mailtoHref = enquiryMailtoHref(enquiry(), siteConfig.email);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,7 +156,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
     setError(null);
 
     const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry(form, { honeypot });
+    const result = await submitEnquiry(enquiry(), { honeypot });
 
     if (result.ok) {
       window.location.assign("/book/?sent=1");
@@ -148,7 +181,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
               {sent ? (
                 <InquirySentCard />
               ) : (
-                <form onSubmit={handleSubmit} className="card p-8">
+                <form onSubmit={handleSubmit} className="card p-5 sm:p-8">
                   <input
                     type="text"
                     name={HONEYPOT_FIELD_NAME}
@@ -163,44 +196,98 @@ function BookPageContent({ sent }: { sent: boolean }) {
                     This form sends directly to {siteConfig.email}. No online payment is required.
                   </p>
                   <div className="mb-6 rounded-xl bg-ocean-50 border border-ocean-100 p-4 text-sm text-slate-600">
-                    Most guests should start with a <Link href="/rates#guided" className="text-ocean-700 font-semibold hover:underline">guided day</Link> or <Link href="/rates#lodge-packages" className="text-ocean-700 font-semibold hover:underline">lodge package</Link>. If kayak access makes sense for your experience and dates, we&apos;ll recommend it after that.
+                    Most guests should start with a <Link href="/rates#guided" className="inline-block min-h-6 text-ocean-700 font-semibold hover:underline">guided day</Link> or <Link href="/rates#lodge-packages" className="inline-block min-h-6 text-ocean-700 font-semibold hover:underline">lodge package</Link>. If kayak access makes sense for your experience and dates, we&apos;ll recommend it after that.
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                     <div>
-                      <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Your Name *
+                      <label htmlFor="tripType" className={labelClass}>
+                        Trip type
+                      </label>
+                      <select
+                        id="tripType"
+                        name="tripType"
+                        value={form.tripType}
+                        onChange={(e) => setForm({ ...form, tripType: e.target.value as TripType })}
+                        className={fieldClass}
+                      >
+                        {Object.entries(TRIP_TYPES).map(([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="guests" className={labelClass}>
+                        {isDay ? "Anglers" : <>Number of guests <Optional /></>}
+                      </label>
+                      <select
+                        id="guests"
+                        name="guests"
+                        value={guests}
+                        onChange={(e) => setForm({ ...form, guests: e.target.value })}
+                        className={fieldClass}
+                      >
+                        {isDay ? null : <option value="">Select...</option>}
+                        {[1, 2, 3, 4].map((n) => (
+                          <option key={n} value={n}>
+                            {n} {isDay ? "angler" : "guest"}{n > 1 ? "s" : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {isDay ? (
+                      <>
+                        <DayDates values={form} onChange={(change) => setForm({ ...form, ...change })} />
+                        <DayEstimate anglers={Number(guests)} />
+                      </>
+                    ) : (
+                      <div className="sm:col-span-2">
+                        <label htmlFor="dates" className={labelClass}>
+                          Preferred dates / trip length <Optional />
+                        </label>
+                        <input
+                          id="dates"
+                          name="dates"
+                          type="text"
+                          value={form.dates}
+                          onChange={(e) => setForm({ ...form, dates: e.target.value })}
+                          className={fieldClass}
+                          placeholder="e.g. 15–20 March 2027, 4 nights"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <label htmlFor="name" className={labelClass}>
+                        Your name
                       </label>
                       <input
                         id="name"
                         name="name"
                         type="text"
-                        autoComplete="name"
-                        required
+                        autoComplete="name" required
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="John Smith"
+                        className={fieldClass}
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Email Address *
+                      <label htmlFor="email" className={labelClass}>
+                        Email address
                       </label>
                       <input
                         id="email"
                         name="email"
                         type="email"
-                        autoComplete="email"
-                        required
+                        autoComplete="email" required
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="Your email address"
+                        className={fieldClass}
                       />
                     </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Phone Number
+                    <div className="sm:col-span-2">
+                      <label htmlFor="phone" className={labelClass}>
+                        Phone number <Optional />
                       </label>
                       <input
                         id="phone"
@@ -209,71 +296,21 @@ function BookPageContent({ sent }: { sent: boolean }) {
                         autoComplete="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="+1 (336) 655-0541"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="tripType" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Trip Type
-                      </label>
-                      <select
-                        id="tripType"
-                        name="tripType"
-                        value={form.tripType}
-                        onChange={(e) => setForm({ ...form, tripType: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                      >
-                        <option value="guided-day-trip">Guided Day Trip</option>
-                        <option value="lodge-package">Lodge Package</option>
-                        <option value="diy-kayak-fishing">Kayak Access After Guided Day</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="guests" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Number of Guests
-                      </label>
-                      <select
-                        id="guests"
-                        name="guests"
-                        value={form.guests}
-                        onChange={(e) => setForm({ ...form, guests: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                      >
-                        <option value="">Select...</option>
-                        {[1, 2, 3, 4].map((n) => (
-                          <option key={n} value={n}>
-                            {n} guest{n > 1 ? "s" : ""}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label htmlFor="dates" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Preferred Dates / Trip Duration
-                      </label>
-                      <input
-                        id="dates"
-                        name="dates"
-                        type="text"
-                        value={form.dates}
-                        onChange={(e) => setForm({ ...form, dates: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent"
-                        placeholder="e.g. March 15-20, 2026 / 5 nights"
+                        className={fieldClass}
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label htmlFor="message" className="block text-sm font-semibold text-slate-700 mb-1">
-                        Message
+                      <label htmlFor="message" className={labelClass}>
+                        Message <Optional />
                       </label>
                       <textarea
                         id="message"
                         name="message"
-                        rows={5}
+                        rows={3}
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-ocean-500 focus:border-transparent resize-none"
-                        placeholder="Tell us about your group, experience level, dates, and whether you want a guided day or lodge package."
+                        className={`${fieldClass} resize-y`}
+                        placeholder="Experience level, group, or anything else we should know."
                       />
                     </div>
                   </div>
@@ -344,7 +381,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
                 <h3 className="font-bold mb-4">Contact Info</h3>
                 <ul className="space-y-4 text-sm">
                   <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">USA</span>
+                    <span className="text-slate-500 block text-xs uppercase tracking-wider mb-1">USA</span>
                     <a
                       href={`tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`}
                       className="text-slate-700 hover:text-ocean-600 font-semibold"
@@ -353,7 +390,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
                     </a>
                   </li>
                   <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Turks &amp; Caicos</span>
+                    <span className="text-slate-500 block text-xs uppercase tracking-wider mb-1">Turks &amp; Caicos</span>
                     <a
                       href={`tel:${siteConfig.phoneTCI.replace(/[^0-9+]/g, "")}`}
                       className="text-slate-700 hover:text-ocean-600 font-semibold"
@@ -362,7 +399,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
                     </a>
                   </li>
                   <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Email</span>
+                    <span className="text-slate-500 block text-xs uppercase tracking-wider mb-1">Email</span>
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="text-slate-700 hover:text-ocean-600 break-all"
@@ -371,7 +408,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
                     </a>
                   </li>
                   <li>
-                    <span className="text-slate-400 block text-xs uppercase tracking-wider mb-1">Address</span>
+                    <span className="text-slate-500 block text-xs uppercase tracking-wider mb-1">Address</span>
                     <span className="text-slate-600">{siteConfig.address}</span>
                   </li>
                 </ul>
@@ -410,6 +447,7 @@ function BookPageContent({ sent }: { sent: boolean }) {
                 <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 p-4 text-sm text-slate-600">
                   <p className="font-semibold text-slate-800 mb-2">Payment notes</p>
                   <p className="mb-2">Deposits can be made by credit card or PayPal.</p>
+                  <p className="mb-2">{cancellationPolicy}</p>
                   <p className="mb-2">
                     Balance can be paid in cash on the day, or the day before by Venmo, card,
                     or PayPal.
@@ -443,12 +481,13 @@ function BookPageContent({ sent }: { sent: boolean }) {
 
 function BookPageSearchParams() {
   const searchParams = useSearchParams();
-  return <BookPageContent sent={searchParams.get("sent") === "1"} />;
+  const initialTrip = searchParams.get("trip") === "lodge" ? "lodge-package" : "guided-day-trip";
+  return <BookPageContent key={initialTrip} sent={searchParams.get("sent") === "1"} initialTrip={initialTrip} />;
 }
 
 export default function BookPageClient() {
   return (
-    <Suspense fallback={<BookPageContent sent={false} />}>
+    <Suspense fallback={<BookPageContent sent={false} initialTrip="guided-day-trip" />}>
       <BookPageSearchParams />
     </Suspense>
   );
