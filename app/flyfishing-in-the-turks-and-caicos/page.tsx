@@ -88,7 +88,7 @@ export default function FlyFishingPage() {
               lodge. Several inlets feed them, so you can follow moving water from one area to another.
             </p>
             <p>
-              <strong className="text-foreground">Middle and South Caicos.</strong> The tides, ferry route and prices on
+              <strong className="text-foreground">Middle and South Caicos.</strong> The ferry route and prices on
               this page are for Bottle Creek on North Caicos only.
             </p>
             <div className="flex flex-wrap gap-x-6">

@@ -327,7 +327,7 @@ export default function WhereToBonefishTurksCaicosPage() {
                     ["Wading", "#wading"],
                     ["Planning", "#plan-trip"],
                   ].map(([label, href]) => (
-                    <a key={href} href={href} className="block text-slate-600 hover:text-ocean-700">
+                    <a key={href} href={href} className="block py-0.5 text-slate-600 hover:text-ocean-700">
                       {label}
                     </a>
                   ))}

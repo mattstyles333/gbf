@@ -126,7 +126,7 @@ export default function TravelPage() {
               </div>
 
               {/* Notes */}
-              <div className="mt-6 text-sm text-amber-600 bg-amber-50 border border-amber-100 rounded-lg p-4">
+              <div className="mt-6 text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg p-4">
                 <strong>Note:</strong> The ferry service runs Monday–Saturday. Sunday and
                 holiday schedules differ — first ferry departs at {tripFacts.sundayFirstFerry} with a return at{" "}
                 {tripFacts.sundayReturnFerry}. Always check the current schedule before booking flights.

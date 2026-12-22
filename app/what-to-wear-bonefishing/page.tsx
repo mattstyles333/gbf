@@ -326,7 +326,7 @@ export default function WhatToWearBonefishingPage() {
                     ["What Not to Wear", "#what-not-to-wear"],
                     ["Packing List", "#packing-list"],
                   ].map(([label, href]) => (
-                    <a key={href} href={href} className="block text-slate-600 hover:text-ocean-700">
+                    <a key={href} href={href} className="block py-0.5 text-slate-600 hover:text-ocean-700">
                       {label}
                     </a>
                   ))}
