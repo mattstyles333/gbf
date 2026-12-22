@@ -11,6 +11,11 @@ export type EnquiryFields = {
   dates: string;
   guests: string;
   message: string;
+  /** Guided day only: when the guest is on Providenciales (YYYY-MM-DD). */
+  arrive?: string;
+  leave?: string;
+  dayPreference?: string;
+  estimate?: string;
 };
 
 export type SubmitEnquiryResult = { ok: true } | { ok: false; error: string };
@@ -32,6 +37,10 @@ export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): strin
       `Trip type: ${fields.tripType}`,
       `Guests: ${fields.guests || "—"}`,
       `Dates: ${fields.dates || "—"}`,
+      ...(fields.arrive ? [`Arrive on Providenciales: ${fields.arrive}`] : []),
+      ...(fields.leave ? [`Leave Providenciales: ${fields.leave}`] : []),
+      ...(fields.dayPreference ? [`Day preference: ${fields.dayPreference}`] : []),
+      ...(fields.estimate ? [`Estimate shown: ${fields.estimate}`] : []),
       "",
       fields.message || "No additional message.",
     ].join("\n"),
@@ -92,9 +101,13 @@ export async function submitEnquiry(
         name: fields.name,
         email: fields.email,
         phone: fields.phone,
-        tripType: fields.tripType,
+        "Trip type": fields.tripType,
         dates: fields.dates,
         guests: fields.guests,
+        "Arrive on Providenciales": fields.arrive,
+        "Leave Providenciales": fields.leave,
+        "Day preference": fields.dayPreference,
+        "Estimate shown": fields.estimate,
         message: fields.message,
         botcheck: "",
       }),

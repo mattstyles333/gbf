@@ -223,3 +223,40 @@ img {
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out forwards;
 }
+
+/* Phone bar and floating chat button: keep the footer and focused fields clear of them. */
+@layer components {
+  .quick-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--color-ocean-400);
+    border-radius: 0.625rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ocean-700);
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 767px) {
+  html:has([data-mobile-actions]) {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  body:has([data-mobile-actions]) > footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 768px) {
+  html:has([data-chat-launcher]) {
+    scroll-padding-bottom: 6rem;
+  }
+
+  body:has([data-chat-launcher]) > footer {
+    padding-bottom: 6rem;
+  }
+}

@@ -3,6 +3,8 @@ import { Lora, Geist } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ChatLauncher from "./components/ChatLauncher";
+import MobileActionBar from "./components/MobileActionBar";
 import { siteConfig } from "./content";
 
 const localBusinessSchema = {
@@ -155,6 +157,13 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileActionBar
+          chat={
+            process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL && process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN ? (
+              <ChatLauncher />
+            ) : null
+          }
+        />
       </body>
     </html>
   );
