@@ -48,7 +48,7 @@ export default function TackleAndGearPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <h2 className="text-3xl font-bold mb-5">What Most Anglers Need</h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   For bonefish, most anglers are best served by a 9-foot 7- or 8-weight setup,
                   a smooth drag reel with at least 150 yards of backing, and a weight-forward floating line.
@@ -124,7 +124,7 @@ export default function TackleAndGearPage() {
 
           <div className="card p-8 max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold mb-4">Where This Fits Into Trip Planning</h2>
-            <p className="text-slate-500 leading-relaxed mb-5">
+            <p className="text-slate-600 leading-relaxed mb-5">
               If you are booking a guided day, we can simplify your setup and keep the tackle piece easy.
               If kayak access makes sense after a guided day, it helps to think through footwear, spare leaders,
               flies, and sun gear before you travel.

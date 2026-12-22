@@ -54,7 +54,7 @@ export default function BonefishSeasonPage() {
             </div>
 
             <h2 className="text-3xl font-bold mb-6">Bonefish Spawning in the Caicos Islands</h2>
-            <div className="space-y-5 text-slate-500 leading-relaxed mb-8">
+            <div className="space-y-5 text-slate-600 leading-relaxed mb-8">
               <p>
                 Bonefish (<em>Albula vulpes</em>) are found in the shallow waters of the
                 tropical and subtropical Atlantic Ocean, including the Caribbean Sea. They

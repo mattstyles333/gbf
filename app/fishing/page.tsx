@@ -45,7 +45,7 @@ export default function FishingPage() {
               <h2 className="text-3xl font-bold mb-6">
                 Fish the Flats of North Caicos
               </h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   Whether we fish from the boat or wade the shallow waters of the tidal
                   flats, fly-fishing for bonefish in the Turks &amp; Caicos is an
@@ -98,7 +98,7 @@ export default function FishingPage() {
           <h2 className="text-3xl font-bold text-center mb-12">
             Recommended Tackle
           </h2>
-          <p className="max-w-3xl mx-auto text-center text-slate-500 text-lg mb-10">
+          <p className="max-w-3xl mx-auto text-center text-slate-600 text-lg mb-10">
             Want the full breakdown on rods, leaders, flies, footwear, and what we can provide?
             See the dedicated <Link href="/learn/tackle-and-gear" className="text-ocean-700 font-semibold hover:underline">tackle and gear guide</Link>.
           </p>
@@ -152,7 +152,7 @@ export default function FishingPage() {
                   <h3 className="text-lg font-bold mb-3">{tackle.title}</h3>
                   <ul className="space-y-1.5">
                     {tackle.items.map((item, j) => (
-                      <li key={j} className="flex items-start gap-2 text-sm text-slate-500">
+                      <li key={j} className="flex items-start gap-2 text-sm text-slate-600">
                         <span className="text-ocean-400 mt-0.5">•</span>
                         {item}
                       </li>
@@ -172,7 +172,7 @@ export default function FishingPage() {
             <h2 className="text-3xl sm:text-4xl font-bold">
               Prime Fishing Locations
             </h2>
-            <p className="mt-4 text-slate-500 max-w-2xl mx-auto">
+            <p className="mt-4 text-slate-600 max-w-2xl mx-auto">
               We fish the remote waters around Bottle Creek, North Caicos — some of the
               least-pressured bonefish habitat in the Caribbean.
             </p>
@@ -185,7 +185,7 @@ export default function FishingPage() {
               <h3 className="text-lg font-bold mb-1 group-hover:text-ocean-600 transition-colors">
                 Where to fish by tide
               </h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 Northern mouths lead; Bottle Creek Mouth lags. One flat can flood while another
                 still ebbs — up to about 3.5 hours across the fishery.
               </p>
@@ -210,12 +210,12 @@ export default function FishingPage() {
                   <h3 className="text-lg font-bold mb-2 group-hover:text-ocean-600 transition-colors">
                     {spot.name}
                   </h3>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
                     {spot.excerpt}
                   </p>
                   <ul className="space-y-1 mb-4">
                     {spot.highlights.slice(0, 3).map((h, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs text-slate-400">
+                      <li key={i} className="flex items-center gap-2 text-xs text-slate-600">
                         <span className="text-ocean-400">+</span> {h}
                       </li>
                     ))}
@@ -235,7 +235,7 @@ export default function FishingPage() {
         <div className="section-container">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-bold mb-6">The Bonefish Around Bottle Creek</h2>
-            <p className="text-slate-500 text-lg leading-relaxed mb-8">
+            <p className="text-slate-600 text-lg leading-relaxed mb-8">
               The bonefish here are plentiful and aggressive feeders. Tides, season,
               moon, and weather all play into their feeding patterns, so experience
               matters. Our guides have fished the area their whole lives and are always
@@ -245,7 +245,7 @@ export default function FishingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="card p-8">
               <h3 className="text-lg font-bold mb-3">Schools (2–4 lb)</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 When the tide is moving, you can typically expect to see schools of
                 bonefish in the 2–4lb class moving across the flats in search of a
                 meal. These provide non-stop action and are ideal for building
@@ -254,7 +254,7 @@ export default function FishingPage() {
             </div>
             <div className="card p-8">
               <h3 className="text-lg font-bold mb-3">Larger Singles &amp; Pairs</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 Much larger bonefish can approach double figures and can take you into
                 your backing before you have time to adjust your drag. Make certain your
                 knots and line connections are strong — these large fish will test your

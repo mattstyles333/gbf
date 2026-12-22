@@ -126,7 +126,7 @@ export default async function FishingSpotPage({ params }: Props) {
                 />
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold mb-6">About {spot.name}</h2>
-              <div className="space-y-5 text-slate-500 leading-relaxed">
+              <div className="space-y-5 text-slate-600 leading-relaxed">
                 {content.body.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -135,7 +135,7 @@ export default async function FishingSpotPage({ params }: Props) {
               {slug === "bottle-creek" && (
                 <div className="mt-10 card p-6 sm:p-8">
                   <h2 className="text-2xl font-bold mb-4">Why Bottle Creek Works Better Than Provo-Based Day Runs</h2>
-                  <div className="space-y-4 text-slate-500 leading-relaxed">
+                  <div className="space-y-4 text-slate-600 leading-relaxed">
                     <p>
                       One of Bottle Creek&apos;s biggest advantages is proximity. The water we fish is close to the launch,
                       protected from heavy exposure, and connected by a network of creeks, channels, and estuaries that flush on every tide.
@@ -189,7 +189,7 @@ export default async function FishingSpotPage({ params }: Props) {
                     <h3 className="text-lg font-bold mb-4">Angler Notes</h3>
                     <ul className="space-y-2">
                       {content.tips.map((tip, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-slate-500">
+                        <li key={i} className="flex items-start gap-2 text-sm text-slate-600">
                           <span className="text-ocean-400 shrink-0">+</span>
                           {tip}
                         </li>

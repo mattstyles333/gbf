@@ -105,7 +105,7 @@ export default function LearnPage() {
                 <h3 className="text-xl font-bold mb-2 group-hover:text-ocean-600 transition-colors">
                   {topic.title}
                 </h3>
-                <p className="text-slate-500 leading-relaxed mb-4">{topic.desc}</p>
+                <p className="text-slate-600 leading-relaxed mb-4">{topic.desc}</p>
                 <span className="text-ocean-600 font-semibold text-sm group-hover:underline">
                   Read more &rarr;
                 </span>

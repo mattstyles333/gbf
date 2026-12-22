@@ -39,12 +39,12 @@ export default function FishingKayaksPage() {
               <h2 className="text-3xl font-bold mb-5">
                 Kayak Fishing for Bonefish
               </h2>
-              <p className="text-slate-500 text-lg leading-relaxed mb-5">
+              <p className="text-slate-600 text-lg leading-relaxed mb-5">
                 Fishing from a kayak can be useful once you understand the local water,
                 but we recommend booking a guided day first. Your guide can show you the
                 safe routes, productive flats, and timing that make kayak access worthwhile.
               </p>
-              <p className="text-slate-500 leading-relaxed mb-6">
+              <p className="text-slate-600 leading-relaxed mb-6">
                 These kayaks are available for experienced anglers staying at the lodge or
                 renting separately when conditions and experience line up. They are not a
                 substitute for local guidance if you are new to Bottle Creek.
@@ -81,7 +81,7 @@ export default function FishingKayaksPage() {
             ].map((benefit, i) => (
               <div key={i} className="card p-6">
                 <h3 className="font-bold mb-2">{benefit.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{benefit.desc}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">{benefit.desc}</p>
               </div>
             ))}
           </div>
@@ -89,7 +89,7 @@ export default function FishingKayaksPage() {
           {/* Rates */}
           <div className="card p-8 max-w-lg">
             <h3 className="text-xl font-bold mb-4">Kayak Rental Rates</h3>
-            <p className="text-sm text-slate-500 leading-relaxed mb-4">
+            <p className="text-sm text-slate-600 leading-relaxed mb-4">
               We recommend using kayak access after a guided day so you know the safe routes,
               tides, and flats worth fishing.
             </p>

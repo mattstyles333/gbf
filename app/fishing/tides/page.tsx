@@ -393,9 +393,9 @@ export default function TideFishingAreasPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-slate-500">
+          <p className="mt-6 text-sm text-slate-600">
             Daily Bottle Creek times:{" "}
-            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer">
+            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer" className="text-ocean-700 underline">
               tides4fishing tide table
             </a>
             .
@@ -417,7 +417,7 @@ export default function TideFishingAreasPage() {
             {relatedGuides.map((guide) => (
               <Link key={guide.href} href={guide.href} className="card p-5 group">
                 <span className="text-ocean-700 font-semibold group-hover:underline">{guide.label}</span>
-                <span className="block text-sm text-slate-500 mt-2">{guide.desc}</span>
+                <span className="block text-sm text-slate-600 mt-2">{guide.desc}</span>
                 <span className="block text-sm text-ocean-600 mt-3 font-semibold">Read more &rarr;</span>
               </Link>
             ))}

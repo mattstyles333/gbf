@@ -82,12 +82,12 @@ export default function DIYPage() {
               <h2 className="text-3xl font-bold mb-5">
                 Start With Local Guidance
               </h2>
-              <p className="text-slate-500 text-lg leading-relaxed mb-5">
+              <p className="text-slate-600 text-lg leading-relaxed mb-5">
                 We recommend booking a guided skiff day first. The local water changes
                 quickly with tide, wind, and light, and a guide gives you the best chance
                 to learn the safe routes and productive flats before fishing independently.
               </p>
-              <p className="text-slate-500 leading-relaxed mb-6">
+              <p className="text-slate-600 leading-relaxed mb-6">
                 The Bonefish Lodge is situated directly across from good wading flats
                 and the kayak launch is directly from the lodge. That access can be useful
                 once you know where to go, but it should not replace a first guided day if
@@ -95,7 +95,7 @@ export default function DIYPage() {
                 from the water&apos;s edge at the lodge across to the mangroves of the closest
                 productive flat.
               </p>
-              <p className="text-slate-500 leading-relaxed mb-6">
+              <p className="text-slate-600 leading-relaxed mb-6">
                 Kayak access works best as extra water time after a guided trip, especially
                 for anglers who already read flats, manage wind and tides, and wade quietly.
                 If you are unsure, send your dates and we&apos;ll steer you toward the right
@@ -135,12 +135,12 @@ export default function DIYPage() {
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold mb-3">Fishing Kayaks</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   Available in 11ft and 14ft sizes for flats fishing. Rent kayaks at the
                   lodge or separately after we confirm the fit for your experience, dates,
                   and conditions.
                 </p>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   Kayaks are quiet and easy to launch, but they are best used by anglers
                   who have already had a guided orientation to the flats, channels, and safe access.
                 </p>
@@ -157,7 +157,7 @@ export default function DIYPage() {
       <section className="py-16 sm:py-20" style={{ background: "var(--card-bg)" }}>
         <div className="section-container">
           <h2 className="text-3xl font-bold mb-8">Wading for Bonefish</h2>
-          <div className="max-w-3xl space-y-6 text-slate-500 leading-relaxed">
+          <div className="max-w-3xl space-y-6 text-slate-600 leading-relaxed">
             <p>
               Wading for bonefish on the flats of North Caicos can be a productive way
               to stalk bonefish when they are a little wary and particularly during the
@@ -186,7 +186,7 @@ export default function DIYPage() {
                 ].map((faq, i) => (
                   <div key={i} className="bg-slate-50 rounded-lg p-4">
                     <h4 className="font-semibold text-foreground mb-1">{faq.q}</h4>
-                    <p className="text-sm text-slate-500">{faq.a}</p>
+                    <p className="text-sm text-slate-600">{faq.a}</p>
                   </div>
                 ))}
               </div>

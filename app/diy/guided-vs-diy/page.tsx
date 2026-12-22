@@ -51,7 +51,7 @@ export default function GuidedVsDIYPage() {
                       </svg>
                       <div>
                         <strong className="block text-foreground text-sm">{item.title}</strong>
-                        <span className="text-slate-500 text-sm">{item.desc}</span>
+                        <span className="text-slate-600 text-sm">{item.desc}</span>
                       </div>
                     </li>
                   ))}
@@ -75,7 +75,7 @@ export default function GuidedVsDIYPage() {
                       </svg>
                       <div>
                         <strong className="block text-foreground text-sm">{item.title}</strong>
-                        <span className="text-slate-500 text-sm">{item.desc}</span>
+                        <span className="text-slate-600 text-sm">{item.desc}</span>
                       </div>
                     </li>
                   ))}

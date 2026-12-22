@@ -53,7 +53,7 @@ export default function CatchAndReleasePage() {
               />
             </div>
 
-            <p className="text-slate-500 text-lg leading-relaxed mb-10">
+            <p className="text-slate-600 text-lg leading-relaxed mb-10">
               Handling bonefish with the utmost care is essential for their survival
               post-release. These fish are sensitive and delicate, and improper handling
               can significantly impact their health and survival chances.
@@ -100,7 +100,7 @@ export default function CatchAndReleasePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-foreground mb-1">{step.title}</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
+                    <p className="text-slate-600 text-sm leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               ))}

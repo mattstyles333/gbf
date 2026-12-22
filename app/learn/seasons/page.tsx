@@ -94,7 +94,7 @@ export default function SeasonsPage() {
                   <p className="text-sm text-slate-600 leading-relaxed mb-3">
                     {s.desc}
                   </p>
-                  <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
+                  <p className="text-xs text-slate-600 font-medium uppercase tracking-wider">
                     {s.temp}
                   </p>
                 </div>
@@ -104,14 +104,14 @@ export default function SeasonsPage() {
             {/* Bonefish Season */}
             <div className="card p-8">
               <h2 className="text-2xl font-bold mb-4">Peak Bonefishing Season</h2>
-              <p className="text-slate-500 leading-relaxed mb-4">
+              <p className="text-slate-600 leading-relaxed mb-4">
                 The peak bonefishing season in the Turks &amp; Caicos runs from{" "}
                 <strong className="text-foreground">November through June</strong>.
                 These months offer the most consistent weather, water conditions, and
                 bonefish activity. Any time of year can produce excellent fishing, but
                 this window is the most reliable.
               </p>
-              <p className="text-slate-500 leading-relaxed">
+              <p className="text-slate-600 leading-relaxed">
                 Bonefish are &quot;resident&quot; in numbers year-round in the Caicos Islands —
                 unlike some destinations where they migrate in and out seasonally. This
                 means that any time of year can be a great time to fish if conditions

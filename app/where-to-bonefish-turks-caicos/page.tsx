@@ -282,7 +282,7 @@ export default function WhereToBonefishTurksCaicosPage() {
                   ].map(([label, href]) => (
                     <Link key={href} href={href} className="card p-5 group">
                       <span className="text-ocean-700 font-semibold group-hover:underline">{label}</span>
-                      <span className="block text-sm text-slate-500 mt-2">Read more &rarr;</span>
+                      <span className="block text-sm text-slate-600 mt-2">Read more &rarr;</span>
                     </Link>
                   ))}
                 </div>
