@@ -77,18 +77,18 @@ export default function FlyFishingPage() {
 
       <section className="py-16 sm:py-20" style={{ background: "var(--card-bg)" }}>
         <div className="section-container max-w-4xl space-y-12">
-          <div className="space-y-4 text-slate-600">
-            <h2 className="text-3xl font-bold text-foreground">Where should I base a fly fishing trip?</h2>
-            <p>
-              <strong className="text-foreground">Providenciales.</strong> Take the ferry from Leeward to {ferry.to} for a
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold">Where should I base a fly fishing trip?</h2>
+            <p className="text-slate-600">
+              <strong className="text-slate-900">Providenciales.</strong> Take the ferry from Leeward to {ferry.to} for a
               day on North Caicos. The round trip costs ${costs.ferryRoundTripUsd} per person.
             </p>
-            <p>
-              <strong className="text-foreground">North Caicos.</strong> Stay on Bottle Creek, with flats minutes from the
+            <p className="text-slate-600">
+              <strong className="text-slate-900">North Caicos.</strong> Stay on Bottle Creek, with flats minutes from the
               lodge. Several inlets feed them, so you can follow moving water from one area to another.
             </p>
-            <p>
-              <strong className="text-foreground">Middle and South Caicos.</strong> The ferry route and prices on
+            <p className="text-slate-600">
+              <strong className="text-slate-900">Middle and South Caicos.</strong> The ferry route and prices on
               this page are for Bottle Creek on North Caicos only.
             </p>
             <div className="flex flex-wrap gap-x-6">
@@ -99,9 +99,9 @@ export default function FlyFishingPage() {
             </div>
           </div>
 
-          <div className="space-y-4 text-slate-600">
-            <h2 className="text-3xl font-bold text-foreground">When can I spot tailing bonefish?</h2>
-            <p>
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold">When can I spot tailing bonefish?</h2>
+            <p className="text-slate-600">
               Winter is the best time for tailing fish, and the falling tide is often the most visual. Send your dates and
               we’ll match them to the tides before you book.
             </p>
@@ -120,9 +120,9 @@ export default function FlyFishingPage() {
               className="w-full rounded-xl"
               sizes="(max-width: 768px) 100vw, 40vw"
             />
-            <div className="space-y-4 text-slate-600">
-              <h2 className="text-3xl font-bold text-foreground">What tackle and flies do I need?</h2>
-              <p>{gearPolicy}</p>
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold">What tackle and flies do I need?</h2>
+              <p className="text-slate-600">{gearPolicy}</p>
               <div className="flex flex-wrap gap-x-6">
                 <Link href="/learn/tackle-and-gear/" className={linkClass}>Rods, lines and leaders</Link>
                 <Link href="/learn/bonefish-flies/" className={linkClass}>Bonefish fly patterns</Link>
@@ -130,9 +130,9 @@ export default function FlyFishingPage() {
             </div>
           </div>
 
-          <div className="space-y-4 text-slate-600">
-            <h2 className="text-3xl font-bold text-foreground">Should I fish with a guide or by kayak?</h2>
-            <p>
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold">Should I fish with a guide or by kayak?</h2>
+            <p className="text-slate-600">
               Start with a guide to learn the flats, tides and safe routes. Experienced anglers can then launch a kayak from
               the lodge when conditions suit.
             </p>
