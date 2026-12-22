@@ -251,7 +251,7 @@ export default function RatesPage() {
                 </div>
                 <p className="text-slate-600 mb-6">
                   Stay at the Bonefish Lodge on Bottle Creek and fish the pristine flats of
-                  North Caicos with guided days first. If your experience and conditions fit,
+                  North Caicos with a guided day first. If your experience and conditions fit,
                   kayak access can add extra time on known water after your guide has oriented
                   you to the flats.
                 </p>

@@ -181,7 +181,7 @@ export default function LodgePage() {
             <p className="text-slate-600 text-lg leading-relaxed mb-6">
               Our introductory package for two anglers is to stay for four nights at
               the lodge (double accommodation) with three days exploring and fishing the
-              flats of Bottle Creek.
+              flats of Bottle Creek, one of them guided.
             </p>
             <p className="text-slate-600 leading-relaxed mb-8">
               The first fishing day should be guided on one of our flats boats, where you
