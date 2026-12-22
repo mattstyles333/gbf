@@ -12,14 +12,14 @@ import ReviewsHero from "./ReviewsHero";
 export const metadata: Metadata = {
   title: "Guest Reviews — Bonefishing in Turks & Caicos",
   description:
-    "Read 5-star guest reviews of guided bonefishing at Bottle Creek, North Caicos. 4.7 from 62 Tripadvisor reviews, plus recent Google feedback from days on the flats.",
+    "Read 5-star guest reviews of guided bonefishing at Bottle Creek, North Caicos. 4.6 from 62 Tripadvisor reviews, plus recent Google feedback from days on the flats.",
   alternates: {
     canonical: "/reviews/",
   },
   openGraph: {
     title: "Guest Reviews — Bonefishing in Turks & Caicos",
     description:
-      "5-star guest reviews of guided bonefishing at Bottle Creek, North Caicos. 4.7 from 62 Tripadvisor reviews.",
+      "5-star guest reviews of guided bonefishing at Bottle Creek, North Caicos. 4.6 from 62 Tripadvisor reviews.",
     images: [
       {
         url: "/images/gallery/sightfishing-for-bonefish.jpg",
