@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import LodgeGallery from "./LodgeGallery";
 import { siteConfig, tripFacts } from "../content";
+import { cancellationPolicy, costs, extraDays, gearPolicy } from "../trip";
 
 const lodgeImages = [
   { src: "/images/gbf/Bonefish-Fishing-Lodge.jpg", alt: "Bonefish Lodge exterior on Bottle Creek", title: "Waterfront lodge exterior" },
@@ -102,7 +104,7 @@ export default function LodgePage() {
               <h2 className="text-3xl sm:text-4xl font-bold mb-5">
                 Right Across From the Flats
               </h2>
-              <p className="text-slate-500 text-lg leading-relaxed mb-6">
+              <p className="text-slate-600 text-lg leading-relaxed mb-6">
                 Stay at our comfortable waterfront lodge in Turks &amp; Caicos, directly
                 across from some of the best bonefish flats in the region. It is a practical,
                 economical alternative to resort-style accommodation for anglers who care more
@@ -110,7 +112,7 @@ export default function LodgePage() {
                 two-bedroom units, each air-conditioned and fully furnished with its own kitchen,
                 bathroom, and deck or patio overlooking Bottle Creek.
               </p>
-              <p className="text-slate-500 text-lg leading-relaxed">
+              <p className="text-slate-600 text-lg leading-relaxed">
                 The lodge is located directly on the shore of Bottle Creek. The grounds
                 slope gently to the water where you will find the flats boats and fishing
                 kayaks. It is directly across from one of the most productive flats, which
@@ -118,7 +120,10 @@ export default function LodgePage() {
                 access after local orientation.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a href="#package" className="btn-primary">
+                <Link href="/book/?trip=lodge" className="btn-primary">
+                  Check my dates
+                </Link>
+                <a href="#package" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">
                   See Lodge Package
                 </a>
                 <a href="#lodge-gallery" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">
@@ -143,7 +148,7 @@ export default function LodgePage() {
                 Lodge Photos
               </p>
               <h2 className="text-3xl font-bold mb-4">See the Rooms and Waterfront Setting</h2>
-              <p className="text-slate-500 text-lg leading-relaxed">
+              <p className="text-slate-600 text-lg leading-relaxed">
                 Browse the lodge rooms, deck views, and exterior setting on Bottle Creek.
                 For a wider look at the fishery and day-to-day atmosphere, visit the full gallery.
               </p>
@@ -169,21 +174,21 @@ export default function LodgePage() {
               </div>
               <div className="text-right">
                 <div className="text-3xl font-bold text-ocean-700">$1,250</div>
-                <div className="text-slate-400 text-sm">per person + 12% TCI tax</div>
-                <div className="text-slate-400 text-xs mt-1">Based on 2 sharing</div>
+                <div className="text-slate-600 text-sm">per person + 12% TCI tax</div>
+                <div className="text-slate-600 text-xs mt-1">Based on 2 sharing</div>
               </div>
             </div>
-            <p className="text-slate-500 text-lg leading-relaxed mb-6">
+            <p className="text-slate-600 text-lg leading-relaxed mb-6">
               Our introductory package for two anglers is to stay for four nights at
               the lodge (double accommodation) with three days exploring and fishing the
-              flats of Bottle Creek.
+              flats of Bottle Creek, one of them guided.
             </p>
-            <p className="text-slate-500 leading-relaxed mb-8">
+            <p className="text-slate-600 leading-relaxed mb-8">
               The first fishing day should be guided on one of our flats boats, where you
               will be shown the most productive areas, safe routes, and how tide affects the
               flats. If conditions and experience line up, kayak access can add extra time
-              on known water during the package. The third fishing day is back on a flats
-              boat with a guide.
+              on known water during the package. The package includes one guided day;
+              you can add more.
             </p>
             <div className="rounded-2xl border border-ocean-100 bg-ocean-50/70 p-5 mb-8">
               <p className="text-sm text-ocean-900 font-semibold mb-2">Good fit for</p>
@@ -198,7 +203,7 @@ export default function LodgePage() {
                 <ul className="space-y-2">
                   {[
                     "4 nights lodge accommodation",
-                    "Guided fishing with kayak-access time",
+                    "1 guided day on the flats skiff",
                     "Transfers to and from the Bellefield Landing ferry terminal",
                     "Breakfast and lunch (guided day)",
                     "Cleaning fee",
@@ -220,7 +225,13 @@ export default function LodgePage() {
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    Additional guided day: <strong>$1,050/day</strong>
+                    <span>Guided day during your stay: <strong>${extraDays.guidedUsd} per boat</strong> + {costs.taxPercent}% tax (${extraDays.guidedAllInUsd})</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")})</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -233,15 +244,22 @@ export default function LodgePage() {
                 <p className="text-sm text-slate-600">Three nights minimum.</p>
               </div>
             </div>
-            <p className="text-sm text-slate-500 mt-6">
+            <p className="text-sm text-slate-600 mt-6">
               Lodge guests arriving by ferry from Providenciales are met at the Bellefield Landing ferry terminal.
               See <a href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</a> for ferry times and the {tripFacts.ferryFareRoundTrip} round trip fare.
             </p>
+            <div className="mt-4 space-y-2 text-sm text-slate-600">
+              <p>{gearPolicy}</p>
+              <p>{cancellationPolicy}</p>
+            </div>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href="/deposit" className="btn-primary">Book This Package</a>
+              <Link href="/book/?trip=lodge" className="btn-primary">Check my dates</Link>
               <a href="/rates" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Compare Rates</a>
               <a href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</a>
             </div>
+            <Link href="/deposit/" className="mt-4 inline-flex min-h-6 items-center text-sm font-semibold text-ocean-700 underline underline-offset-4">
+              Dates agreed? Pay your ${costs.depositUsd} deposit
+            </Link>
           </div>
 
           {/* Other Accommodation */}
@@ -265,7 +283,7 @@ export default function LodgePage() {
                     </span>
                   </div>
                   <h3 className="text-xl font-bold mb-3">Villa Dolce Vita</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
                     A Mediterranean-inspired luxury villa nestled in a cove of velvety
                     white sand and pristine turquoise water. Three separate buildings,
                     a 50+ ft infinity pool, outdoor dining, and spectacular ocean views.
@@ -290,7 +308,7 @@ export default function LodgePage() {
                     </span>
                   </div>
                   <h3 className="text-xl font-bold mb-3">Pelican Beach Hotel</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-4">
                     Long-established hotel in Whitby, North Caicos, directly on Pelican
                     Beach. Comfortable rooms, restaurant with local seafood, and the
                     famous Barracuda beach bar. Run by Clifford and Susie Gardiner.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "../content";
+import { costs } from "../trip";
 
 export default function BookingCTA({
   title = "Ready to Fish?",
@@ -21,7 +22,7 @@ export default function BookingCTA({
           >
             <div className={centered ? "max-w-2xl" : "max-w-2xl"}>
               <p className="text-sand-300 text-xs font-semibold uppercase tracking-[0.24em] mb-3">
-                Secure Your Trip
+                Plan Your Trip
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">{title}</h2>
               <p className={`text-ocean-100 text-lg leading-relaxed ${centered ? "max-w-xl mx-auto" : ""}`}>
@@ -32,10 +33,10 @@ export default function BookingCTA({
             <div className={`flex flex-col gap-4 ${centered ? "items-center" : "lg:items-end"}`}>
               <div className={`flex flex-wrap gap-4 ${centered ? "justify-center" : ""}`}>
                 <Link
-                  href="/deposit"
+                  href="/book/"
                   className="inline-flex items-center rounded-xl bg-sand-400 px-6 py-3.5 text-sm font-semibold text-ocean-950 transition hover:bg-sand-300"
                 >
-                  Book
+                  Check my dates
                 </Link>
                 {showPhone && (
                   <a
@@ -55,6 +56,9 @@ export default function BookingCTA({
                   {siteConfig.email}
                 </a>
               </div>
+              <Link href="/deposit/" className="inline-flex min-h-6 items-center text-sm text-ocean-100 underline underline-offset-4 hover:text-white">
+                Dates agreed? Pay your ${costs.depositUsd} deposit
+              </Link>
             </div>
           </div>
         </div>
