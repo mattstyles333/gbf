@@ -395,7 +395,7 @@ export default function TideFishingAreasPage() {
           </ol>
           <p className="mt-6 text-sm text-slate-600">
             Daily Bottle Creek times:{" "}
-            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer" className="text-ocean-700 underline">
+            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer" className="text-ocean-700 !underline">
               tides4fishing tide table
             </a>
             .
