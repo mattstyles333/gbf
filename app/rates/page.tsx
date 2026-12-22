@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import { siteConfig, tripFacts } from "../content";
+import { cancellationPolicy, costs, extraDays, gearPolicy } from "../trip";
 
 export const metadata: Metadata = {
   title: "Bonefishing Rates — Turks & Caicos",
@@ -130,18 +131,18 @@ export default function RatesPage() {
         <div className="section-container">
           <div className="max-w-5xl mx-auto mb-12 grid gap-4 lg:grid-cols-3">
             <div className="card p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean-600 mb-2">Best For</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean-600 mb-2">From Providenciales</p>
               <h2 className="text-xl font-bold mb-2">Guided Day Trips</h2>
-              <p className="text-sm text-slate-500 mb-4">For anglers who want a single polished skiff day with local guidance.</p>
+              <p className="text-sm text-slate-600 mb-4">For anglers who want a single polished skiff day with local guidance.</p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="#guided" className="text-ocean-700 font-semibold hover:underline">See guided rate</Link>
-                <Link href="/book" className="text-ocean-700 font-semibold hover:underline">Send inquiry</Link>
+                <Link href="/book/?trip=day" className="text-ocean-700 font-semibold hover:underline">Check my dates</Link>
               </div>
             </div>
             <div className="card p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean-600 mb-2">Most Popular</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean-600 mb-2">Staying Over</p>
               <h2 className="text-xl font-bold mb-2">Lodge Packages</h2>
-              <p className="text-sm text-slate-500 mb-4">Stay on Bottle Creek with guided fishing first and kayak access when appropriate.</p>
+              <p className="text-sm text-slate-600 mb-4">Stay on Bottle Creek with guided fishing first and kayak access when appropriate.</p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="#lodge-packages" className="text-ocean-700 font-semibold hover:underline">See package</Link>
                 <Link href="/lodge" className="text-ocean-700 font-semibold hover:underline">View lodge</Link>
@@ -150,7 +151,7 @@ export default function RatesPage() {
             <div className="card p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ocean-600 mb-2">After a Guided Day</p>
               <h2 className="text-xl font-bold mb-2">Kayak Access</h2>
-              <p className="text-sm text-slate-500 mb-4">Kayak access is best for experienced anglers after they understand the local water.</p>
+              <p className="text-sm text-slate-600 mb-4">Kayak access is best for experienced anglers after they understand the local water.</p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="#diy-options" className="text-ocean-700 font-semibold hover:underline">See kayak rate</Link>
                 <Link href="/diy" className="text-ocean-700 font-semibold hover:underline">Guided-first advice</Link>
@@ -161,7 +162,7 @@ export default function RatesPage() {
           {/* Guided */}
           <div id="guided" className="max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-2">Guided Fishing</h2>
-            <p className="text-slate-500 mb-8">
+            <p className="text-slate-600 mb-8">
               Straightforward guided, lodge, and kayak-access pricing for anglers who want great
               water without resort-style markup. We&apos;ll help you choose the option that
               best fits your budget, experience, and trip goals.
@@ -170,21 +171,21 @@ export default function RatesPage() {
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                 <div>
                   <h3 className="text-xl font-bold">Full-Day Guided Trip</h3>
-                  <p className="text-slate-500 text-sm mt-1">8am start · Back by 2pm · 4:30pm ferry-friendly return</p>
+                  <p className="text-slate-600 text-sm mt-1">8am start · Back by 2pm · 4:30pm ferry-friendly return</p>
                 </div>
                 <div className="text-right">
                   <div className="text-3xl font-bold text-ocean-700">$700</div>
-                  <div className="text-slate-400 text-sm">+ 12% TCI tax</div>
+                  <div className="text-slate-600 text-sm">+ 12% TCI tax</div>
                 </div>
               </div>
-              <p className="text-slate-500 mb-6">
+              <p className="text-slate-600 mb-6">
                 Our guided fishing is conducted on classic flats skiffs — enough power
                 to get up and run but with a shallow draft that polishes and glides
                 across the flats. Whether you prefer to wade or pole, we take you to
                 flats that offer fantastic stalking — and there will not be another
                 angler in sight.
               </p>
-              <p className="text-slate-500 mb-6">
+              <p className="text-slate-600 mb-6">
                 Most of our fishing takes place on the hard-bottom flats around North Caicos
                 and Bottle Creek. Bonefish can be found on all tides, but the falling tide is
                 often the most visual, with fish dropping from the mangroves and following cuts
@@ -193,10 +194,10 @@ export default function RatesPage() {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {[
                   "Classic flats skiff with expert guide",
-                  "All tackle and equipment",
+                  "Tackle included",
                   "8am start, back by 2pm, and back on the 4:30pm ferry",
                   "Up to 2 guests per boat",
-                  "Fly gear available for hire: $60 + tax",
+                  "Fly rod and reel: bring your own or hire ours for $60 + tax",
                   "Fishing license available ($15/day)",
                   "$175 deposit to confirm booking",
                   "Balance in cash on the day",
@@ -210,19 +211,19 @@ export default function RatesPage() {
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-slate-500 mt-6">
+              <p className="text-sm text-slate-600 mt-6">
                 Day-trip guests take the ferry from Providenciales — see{" "}
                 <Link href="/travel" className="text-ocean-700 font-semibold hover:underline">Getting Here</Link>{" "}
                 for times and the {tripFacts.ferryFareRoundTrip} round trip fare. We meet you at the Bellefield Landing ferry terminal and take you to the boats.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/deposit" className="btn-primary">Book Guided Day</Link>
+                <Link href="/book/?trip=day" className="btn-primary">Check my dates</Link>
                 <Link href="/fishing" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">See Fishing Areas</Link>
                 <Link href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</Link>
               </div>
             </div>
 
-            <p className="text-slate-500 text-sm">
+            <p className="text-slate-600 text-sm">
               <strong className="text-foreground">Note:</strong> We&apos;d rather be honest about tides,
               wind, and angler fit than push you into the wrong dates. Reach out first and
               we&apos;ll recommend the best plan for your group.
@@ -232,7 +233,7 @@ export default function RatesPage() {
           {/* Lodge Packages */}
           <div id="lodge-packages" className="max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl font-bold mb-2">Lodge Packages</h2>
-            <p className="text-slate-500 mb-8">
+            <p className="text-slate-600 mb-8">
               Combine comfortable lodge accommodation with guided fishing and kayak access
               when it fits your experience. Minimum stay is three nights.
             </p>
@@ -240,18 +241,15 @@ export default function RatesPage() {
               <div className="p-8">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                   <div>
-                    <span className="inline-block bg-ocean-100 text-ocean-700 text-xs font-bold uppercase tracking-wider px-2 py-1 rounded mb-2">
-                      Most Popular
-                    </span>
                     <h3 className="text-xl font-bold">4 Nights / 3 Days Package</h3>
-                    <p className="text-slate-500 text-sm mt-1">Double occupancy · Based on 2 anglers</p>
+                    <p className="text-slate-600 text-sm mt-1">Double occupancy · Based on 2 anglers</p>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-bold text-ocean-700">$1,250</div>
-                    <div className="text-slate-400 text-sm">per person + 12% TCI tax</div>
+                    <div className="text-slate-600 text-sm">per person + 12% TCI tax</div>
                   </div>
                 </div>
-                <p className="text-slate-500 mb-6">
+                <p className="text-slate-600 mb-6">
                   Stay at the Bonefish Lodge on Bottle Creek and fish the pristine flats of
                   North Caicos with guided days first. If your experience and conditions fit,
                   kayak access can add extra time on known water after your guide has oriented
@@ -278,12 +276,13 @@ export default function RatesPage() {
                 <div className="bg-slate-50 rounded-lg p-4 text-sm">
                   <strong className="text-foreground">Additional Days:</strong>
                   <ul className="mt-2 space-y-1 text-slate-600">
-                    <li>Extra guided day: <strong>$1,050/day</strong> (per boat)</li>
+                    <li>Guided day during your stay: <strong>${extraDays.guidedUsd} per boat</strong> + {costs.taxPercent}% tax (${extraDays.guidedAllInUsd})</li>
+                    <li>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")})</li>
                     <li>Extra kayak-access day: <strong>{tripFacts.extraSelfGuidedDayPrice}/person/day</strong></li>
                   </ul>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Link href="/deposit" className="btn-primary">Book Package</Link>
+                  <Link href="/book/?trip=lodge" className="btn-primary">Check my dates</Link>
                   <Link href="/lodge" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">View Lodge</Link>
                 </div>
               </div>
@@ -295,7 +294,7 @@ export default function RatesPage() {
             <h2 className="text-3xl font-bold mb-2">Kayak Access</h2>
             <div className="card p-8">
               <h3 className="text-lg font-bold mb-4">Kayak Rental (Experienced Anglers)</h3>
-              <p className="text-sm text-slate-500 leading-relaxed mb-4">
+              <p className="text-sm text-slate-600 leading-relaxed mb-4">
                 We recommend booking a guided day first. Kayak access is only a good fit when
                 you can read flats, manage tides, and understand the safe routes from the lodge.
               </p>
@@ -311,7 +310,7 @@ export default function RatesPage() {
                 Learn more about kayaks &rarr;
               </Link>
               <div className="mt-6 flex flex-wrap gap-4">
-                <Link href="/deposit" className="btn-primary">Book Guided Trip First</Link>
+                <Link href="/book/?trip=day" className="btn-primary">Check my dates</Link>
                 <Link href="/diy" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Guided-First Advice</Link>
               </div>
             </div>
@@ -321,28 +320,32 @@ export default function RatesPage() {
           <div className="max-w-3xl mx-auto">
             <div className="card p-6 mb-8 bg-white">
               <h3 className="text-xl font-bold mb-3">Ready to Turn a Rate Into a Plan?</h3>
-              <p className="text-slate-500 mb-4">
+              <p className="text-slate-600 mb-4">
                 Start with your dates and trip goals. We&apos;ll tell you which rate, package, and tide window make the most sense for your group.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/book" className="btn-primary">Start Inquiry</Link>
+                <Link href="/book/" className="btn-primary">Check my dates</Link>
                 <Link href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Travel Info</Link>
               </div>
             </div>
             <div className="bg-amber-50 border border-amber-100 rounded-xl p-6">
               <h3 className="font-bold text-amber-800 mb-3">Important Information</h3>
               <ul className="space-y-2 text-sm text-amber-700">
-                <li>• A $175 deposit is required to confirm any booking</li>
+                <li>• A $175 deposit is required to confirm any booking, once your dates are agreed</li>
+                <li>• {cancellationPolicy}</li>
                 <li>• Deposits can be made by credit card or PayPal</li>
                 <li>• The balance can be paid in cash on the day, or the day before by Venmo, card, or PayPal</li>
                 <li>• Card, PayPal, and Venmo payments add a 3.5% processing charge</li>
                 <li>• Venmo: @Kevin-Styles-1</li>
-                <li>• Fly gear hire is available for $60 + tax</li>
+                <li>• {gearPolicy}</li>
                 <li>• All rates are in US Dollars</li>
                 <li>• 12% TCI Government tax applies to all rates</li>
                 <li>• Fishing licenses are required and available at $15/day</li>
                 <li>• We limit guests to two per boat for safety and experience quality</li>
               </ul>
+              <Link href="/deposit/" className="mt-4 inline-flex min-h-6 items-center text-sm font-semibold text-amber-800 underline underline-offset-4">
+                Dates agreed? Pay your ${costs.depositUsd} deposit
+              </Link>
             </div>
           </div>
         </div>

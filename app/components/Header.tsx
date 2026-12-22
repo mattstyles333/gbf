@@ -134,7 +134,7 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" ref={dropdownRef}>
-          {navItems.map((item) => (
+          {navItems.filter((item) => item.href !== "/book").map((item) => (
             <div key={item.href} className="relative">
               {item.children ? (
                 <div className="relative">
@@ -177,15 +177,15 @@ export default function Header() {
         <div className="hidden lg:flex items-center gap-3 xl:gap-4">
           <a
             href={`tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`}
-            className="whitespace-nowrap rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-ocean-200 hover:text-white hover:bg-ocean-800/40 transition-colors"
+            className="hidden xl:inline-block whitespace-nowrap rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-ocean-200 hover:text-white hover:bg-ocean-800/40 transition-colors"
           >
             Call
           </a>
           <Link
-            href="/deposit"
+            href="/book/"
             className="btn-primary whitespace-nowrap px-5 text-sm font-semibold shadow-lg shadow-ocean-900/30"
           >
-            Book
+            Check my dates
           </Link>
         </div>
 
@@ -258,11 +258,11 @@ export default function Header() {
                 <span className="font-medium">{siteConfig.phoneUSA}</span>
               </a>
               <Link
-                href="/deposit"
+                href="/book/"
                 onClick={closeMobile}
-                className="btn-primary w-full text-center font-semibold py-3.5"
+                className="btn-primary w-full justify-center font-semibold py-3.5"
               >
-                Book
+                Check my dates
               </Link>
             </div>
           </nav>

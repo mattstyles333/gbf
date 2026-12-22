@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import PayPalDepositButton from "./PayPalDepositButton";
 import { siteConfig } from "../content";
+import { cancellationPolicy, extraDays, costs, gearPolicy } from "../trip";
 
 export const metadata: Metadata = {
   title: "Pay Your Deposit",
   description:
-    "Secure your bonefishing trip with a $175 deposit. Pay securely via PayPal to confirm your booking with Great Bone Fishing.",
+    "Dates agreed with Great Bone Fishing? Pay your $175 deposit securely via PayPal to confirm your booking.",
   alternates: {
     canonical: "/deposit/",
   },
@@ -44,8 +45,8 @@ export default function DepositPage() {
               Pay Your Booking Deposit
             </h1>
             <p className="text-ocean-100 text-lg sm:text-xl leading-relaxed">
-              Complete your $175 deposit to confirm your bonefishing adventure. 
-              This deposit secures your dates and goes toward your final balance.
+              The $175 deposit is paid after your dates are agreed. It confirms 
+              your booking and goes toward your final balance.
             </p>
           </div>
         </div>
@@ -63,6 +64,18 @@ export default function DepositPage() {
                   This $175 deposit confirms your reservation and is applied toward 
                   your total trip cost. Contact us as soon as possible if your dates change.
                 </p>
+                <div className="space-y-3 mb-6 text-sm text-slate-600">
+                  <p>
+                    Haven&apos;t agreed dates yet?{" "}
+                    <Link href="/book/" className="inline-flex min-h-6 items-center font-semibold text-ocean-700 underline underline-offset-4">Check my dates</Link>{" "}
+                    first.
+                  </p>
+                  <p>{cancellationPolicy}</p>
+                  <p>{gearPolicy}</p>
+                  <p>
+                    Extra days on a lodge stay: a guided day is ${extraDays.guidedUsd} per boat (${extraDays.guidedAllInUsd} with {costs.taxPercent}% tax); a lodge night and guided day is ${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")} with tax).
+                  </p>
+                </div>
                 
                 <div className="bg-ocean-50 rounded-lg p-5 mb-6">
                   <div className="flex items-center justify-between mb-2">
