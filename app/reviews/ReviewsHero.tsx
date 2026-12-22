@@ -2,8 +2,22 @@
 
 import { useEffect, useRef } from "react";
 
-const heroSrc = "/videos/bottle-creek-hero-casting.mp4";
-const heroPoster = "/images/gallery/sightfishing-for-bonefish.jpg";
+// The browser plays the first source it supports, so the order matters.
+const heroSources = [
+  {
+    src: "/videos/bottle-creek-hero-1080-av1.mp4",
+    type: 'video/mp4; codecs="av01.0.08M.10"',
+    media: "(min-width: 768px)",
+  },
+  {
+    src: "/videos/bottle-creek-hero-1080.mp4",
+    type: "video/mp4",
+    media: "(min-width: 768px)",
+  },
+  { src: "/videos/bottle-creek-hero-720.mp4", type: "video/mp4" },
+];
+// First frame of the video, so nothing jumps when playback starts.
+const heroPoster = "/images/bottle-creek-hero-poster.jpg";
 
 export default function ReviewsHero({
   rating,
@@ -50,7 +64,9 @@ export default function ReviewsHero({
         disablePictureInPicture
         disableRemotePlayback
       >
-        <source src={heroSrc} type="video/mp4" />
+        {heroSources.map((source) => (
+          <source key={source.src} {...source} />
+        ))}
       </video>
 
       <div
