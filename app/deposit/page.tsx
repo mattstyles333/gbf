@@ -82,7 +82,7 @@ export default function DepositPage() {
                     <span className="text-slate-700 font-medium">Deposit Amount</span>
                     <span className="text-2xl font-bold text-ocean-700">$175.00</span>
                   </div>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-slate-600">
                     Applied to your trip balance
                   </p>
                 </div>
@@ -96,7 +96,7 @@ export default function DepositPage() {
                     </div>
                     <div>
                       <p className="font-medium text-slate-800">Secures Your Dates</p>
-                      <p className="text-sm text-slate-500">Locks in your preferred fishing dates</p>
+                      <p className="text-sm text-slate-600">Locks in your preferred fishing dates</p>
                     </div>
                   </div>
                   
@@ -108,7 +108,7 @@ export default function DepositPage() {
                     </div>
                     <div>
                       <p className="font-medium text-slate-800">Applied to Balance</p>
-                      <p className="text-sm text-slate-500">Deducted from your total trip cost</p>
+                      <p className="text-sm text-slate-600">Deducted from your total trip cost</p>
                     </div>
                   </div>
                   
@@ -120,7 +120,7 @@ export default function DepositPage() {
                     </div>
                     <div>
                       <p className="font-medium text-slate-800">Rescheduling Support</p>
-                      <p className="text-sm text-slate-500">Contact us early if your travel dates need to change</p>
+                      <p className="text-sm text-slate-600">Contact us early if your travel dates need to change</p>
                     </div>
                   </div>
                 </div>
