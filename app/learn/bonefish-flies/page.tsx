@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Bonefish Flies — Best Patterns for Turks & Caicos",
+  title: { absolute: "Best Bonefish Flies for Turks & Caicos" },
   description:
     "The best bonefish flies for the Turks & Caicos: Crazy Charlie, Gotcha, Merkin, Clouser Minnows, and when to use each pattern.",
   alternates: {
     canonical: "/learn/bonefish-flies/",
   },
   openGraph: {
-    title: "Bonefish Flies — Best Patterns for Turks & Caicos",
+    title: "Best Bonefish Flies for Turks & Caicos",
     description: "The best bonefish flies: Crazy Charlie, Gotcha, Merkin, Clouser Minnows, and when to use each pattern.",
     images: [
       {
@@ -43,7 +43,7 @@ export default function BonefishFliesPage() {
       <section className="py-16 sm:py-20" style={{ background: "var(--background)" }}>
         <div className="section-container">
           <div className="max-w-3xl mx-auto">
-            <p className="text-slate-500 text-lg leading-relaxed mb-10">
+            <p className="text-slate-600 text-lg leading-relaxed mb-10">
               Bonefish in the Turks &amp; Caicos are typically found in shallow, clear
               saltwater flats, and they feed on a variety of small crustaceans, mollusks,
               and fish. When fly fishing for bonefish, it&apos;s important to use a fly
@@ -116,7 +116,7 @@ export default function BonefishFliesPage() {
                     )}
                     <div>
                       <h3 className="font-bold text-foreground mb-1">{fly.name}</h3>
-                      <p className="text-slate-500 text-sm leading-relaxed mb-2">{fly.desc}</p>
+                      <p className="text-slate-600 text-sm leading-relaxed mb-2">{fly.desc}</p>
                       <p className="text-xs text-ocean-600 font-semibold">{fly.colors}</p>
                     </div>
                   </div>
@@ -127,7 +127,7 @@ export default function BonefishFliesPage() {
             {/* Tips */}
             <div className="card p-8">
               <h2 className="text-xl font-bold mb-4">General Fly Selection Tips</h2>
-              <ul className="space-y-3 text-slate-500 text-sm leading-relaxed">
+              <ul className="space-y-3 text-slate-600 text-sm leading-relaxed">
                 <li className="flex items-start gap-2">
                   <span className="text-ocean-400 mt-1">+</span>
                   Start with small, subtle flies and move to larger, flashier patterns if the bonefish are not responding.

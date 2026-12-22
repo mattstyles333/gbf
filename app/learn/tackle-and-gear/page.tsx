@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
+import { gearPolicy } from "../../trip";
 
 export const metadata: Metadata = {
   title: "Bonefish Tackle & Gear — Turks & Caicos",
@@ -47,7 +48,7 @@ export default function TackleAndGearPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <h2 className="text-3xl font-bold mb-5">What Most Anglers Need</h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   For bonefish, most anglers are best served by a 9-foot 7- or 8-weight setup,
                   a smooth drag reel with at least 150 yards of backing, and a weight-forward floating line.
@@ -58,12 +59,12 @@ export default function TackleAndGearPage() {
                   Good polarized glasses, light clothing, simple footwear, and leaders matched to the conditions will improve the trip immediately.
                 </p>
                 <p>
-                  If you do not want to travel with fly gear, we can provide hire gear for <strong>$60 + tax</strong>.
+                  {gearPolicy}
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/rates#guided" className="btn-primary">See Guided Rates</Link>
-                <Link href="/book" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Send Inquiry</Link>
+                <Link href="/book/" className="btn-primary">Check my dates</Link>
+                <Link href="/rates#guided" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">See Guided Rates</Link>
               </div>
             </div>
             <div className="relative h-80 sm:h-96 rounded-xl overflow-hidden shadow-2xl">
@@ -123,7 +124,7 @@ export default function TackleAndGearPage() {
 
           <div className="card p-8 max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold mb-4">Where This Fits Into Trip Planning</h2>
-            <p className="text-slate-500 leading-relaxed mb-5">
+            <p className="text-slate-600 leading-relaxed mb-5">
               If you are booking a guided day, we can simplify your setup and keep the tackle piece easy.
               If kayak access makes sense after a guided day, it helps to think through footwear, spare leaders,
               flies, and sun gear before you travel.

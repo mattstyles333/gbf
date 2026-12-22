@@ -6,7 +6,7 @@ import { siteConfig } from "../../content";
 
 const pageTitle = "Where to Fish by Tide | Bottle Creek, North Caicos";
 const pageDescription =
-  "Where to bonefish at each tide stage around Bottle Creek and North Caicos. Northern mouths lead; Bottle Creek Mouth lags by up to about 3.5 hours. Sports-fishing reference only.";
+  "Where to bonefish at each tide stage around Bottle Creek and North Caicos. The southern mouth lags the north by up to about 3.5 hours.";
 
 const tides4fishingUrl =
   "https://tides4fishing.com/tc/turks-and-caicos-islands/bottle-creek";
@@ -393,9 +393,9 @@ export default function TideFishingAreasPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-slate-500">
+          <p className="mt-6 text-sm text-slate-600">
             Daily Bottle Creek times:{" "}
-            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer">
+            <a href={tides4fishingUrl} target="_blank" rel="noopener noreferrer" className="text-ocean-700 !underline">
               tides4fishing tide table
             </a>
             .
@@ -417,13 +417,13 @@ export default function TideFishingAreasPage() {
             {relatedGuides.map((guide) => (
               <Link key={guide.href} href={guide.href} className="card p-5 group">
                 <span className="text-ocean-700 font-semibold group-hover:underline">{guide.label}</span>
-                <span className="block text-sm text-slate-500 mt-2">{guide.desc}</span>
+                <span className="block text-sm text-slate-600 mt-2">{guide.desc}</span>
                 <span className="block text-sm text-ocean-600 mt-3 font-semibold">Read more &rarr;</span>
               </Link>
             ))}
           </div>
           <Link href="/book/" className="btn-primary">
-            Ask about dates and tides
+            Check my dates
           </Link>
         </div>
       </section>

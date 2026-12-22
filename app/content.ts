@@ -151,6 +151,8 @@ export const navItems: NavItem[] = [
     label: "Fishing",
     href: "/fishing",
     children: [
+      { label: "Day Trip from Provo", href: "/providenciales-bonefishing/", group: "Where to Fish" },
+      { label: "Fly Fishing", href: "/flyfishing-in-the-turks-and-caicos/", group: "Where to Fish" },
       { label: "Where to Bonefish", href: "/where-to-bonefish-turks-caicos", group: "Where to Fish" },
       { label: "Tide Stages", href: "/fishing/tides", group: "Where to Fish" },
       { label: "Our Locations", href: "/fishing/north-caicos", group: "Where to Fish" },

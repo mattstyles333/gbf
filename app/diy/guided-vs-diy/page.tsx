@@ -3,14 +3,14 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 
 export const metadata: Metadata = {
-  title: "Guided First Before Kayak Access — Which Is Right for You?",
+  title: { absolute: "Guided vs DIY Bonefishing in Turks & Caicos" },
   description:
     "Why most anglers should book a guided bonefishing trip first before considering self-guided kayak access in the Turks & Caicos.",
   alternates: {
     canonical: "/diy/guided-vs-diy/",
   },
   openGraph: {
-    title: "Guided First Before Kayak Access — Which Is Right for You?",
+    title: "Guided vs DIY Bonefishing in Turks & Caicos",
     description: "Why most anglers should book a guided bonefishing trip first before considering self-guided kayak access.",
     images: [
       {
@@ -51,7 +51,7 @@ export default function GuidedVsDIYPage() {
                       </svg>
                       <div>
                         <strong className="block text-foreground text-sm">{item.title}</strong>
-                        <span className="text-slate-500 text-sm">{item.desc}</span>
+                        <span className="text-slate-600 text-sm">{item.desc}</span>
                       </div>
                     </li>
                   ))}
@@ -75,7 +75,7 @@ export default function GuidedVsDIYPage() {
                       </svg>
                       <div>
                         <strong className="block text-foreground text-sm">{item.title}</strong>
-                        <span className="text-slate-500 text-sm">{item.desc}</span>
+                        <span className="text-slate-600 text-sm">{item.desc}</span>
                       </div>
                     </li>
                   ))}

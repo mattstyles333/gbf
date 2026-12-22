@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Catch & Release Bonefish Handling — Turks & Caicos",
+  title: { absolute: "Bonefish Catch & Release Handling Guide" },
   description:
     "Proper catch and release handling for bonefish: wet hands, horizontal hold, revive technique, and predator awareness to ensure fish survival.",
   alternates: {
     canonical: "/learn/catch-and-release/",
   },
   openGraph: {
-    title: "Catch & Release Bonefish Handling — Turks & Caicos",
+    title: "Bonefish Catch & Release Handling Guide",
     description: "Proper catch and release handling for bonefish: wet hands, horizontal hold, revive technique, and predator awareness.",
     images: [
       {
@@ -53,7 +53,7 @@ export default function CatchAndReleasePage() {
               />
             </div>
 
-            <p className="text-slate-500 text-lg leading-relaxed mb-10">
+            <p className="text-slate-600 text-lg leading-relaxed mb-10">
               Handling bonefish with the utmost care is essential for their survival
               post-release. These fish are sensitive and delicate, and improper handling
               can significantly impact their health and survival chances.
@@ -100,7 +100,7 @@ export default function CatchAndReleasePage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-foreground mb-1">{step.title}</h3>
-                    <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
+                    <p className="text-slate-600 text-sm leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               ))}

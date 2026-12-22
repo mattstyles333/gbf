@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Bonefish Season & Spawning — Turks & Caicos",
+  title: { absolute: "Bonefish Spawning Season in Turks & Caicos" },
   description:
     "When bonefish spawn in the Turks & Caicos, how it affects fishing behavior, and why late spring is peak season for large bonefish.",
   alternates: {
     canonical: "/learn/bonefish-season/",
   },
   openGraph: {
-    title: "Bonefish Season & Spawning — Turks & Caicos",
+    title: "Bonefish Spawning Season in Turks & Caicos",
     description: "When bonefish spawn in the Turks & Caicos and why late spring is peak season for large bonefish.",
     images: [
       {
@@ -54,7 +54,7 @@ export default function BonefishSeasonPage() {
             </div>
 
             <h2 className="text-3xl font-bold mb-6">Bonefish Spawning in the Caicos Islands</h2>
-            <div className="space-y-5 text-slate-500 leading-relaxed mb-8">
+            <div className="space-y-5 text-slate-600 leading-relaxed mb-8">
               <p>
                 Bonefish (<em>Albula vulpes</em>) are found in the shallow waters of the
                 tropical and subtropical Atlantic Ocean, including the Caribbean Sea. They

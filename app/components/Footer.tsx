@@ -62,6 +62,16 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
+                <Link href="/providenciales-bonefishing/" className="text-base text-ocean-100 hover:text-white transition-colors">
+                  Day Trip from Provo
+                </Link>
+              </li>
+              <li>
+                <Link href="/flyfishing-in-the-turks-and-caicos/" className="text-base text-ocean-100 hover:text-white transition-colors">
+                  Fly Fishing
+                </Link>
+              </li>
+              <li>
                 <Link href="/fishing" className="text-base text-ocean-100 hover:text-white transition-colors">
                   Guided Fishing
                 </Link>

@@ -9,14 +9,14 @@ import { travelFaqItems, travelFaqSchema } from "../faqData";
 import { breadcrumbList } from "../schema";
 
 export const metadata: Metadata = {
-  title: "Getting Here — Travel & Transport to North Caicos",
+  title: { absolute: "Providenciales to North Caicos: Ferry & Transfers" },
   description:
     "How to get from Providenciales to our fishing operation on North Caicos. Ferry schedule, transfer details, and travel tips for your bonefishing trip.",
   alternates: {
     canonical: "/travel/",
   },
   openGraph: {
-    title: "Getting Here — Travel to North Caicos",
+    title: "Providenciales to North Caicos: Ferry & Transfers",
     description: "How to get from Providenciales to North Caicos. Ferry schedule, transfer details, and travel tips.",
     images: [
       {
@@ -50,7 +50,7 @@ export default function TravelPage() {
               <h2 className="text-3xl font-bold mb-6">
                 Ferry from Providenciales
               </h2>
-              <div className="space-y-5 text-slate-500 leading-relaxed">
+              <div className="space-y-5 text-slate-600 leading-relaxed">
                 <p>
                   In order to experience the fishing in the Turks &amp; Caicos when staying
                   on the main island of Providenciales, you must consider visiting the flats
@@ -68,6 +68,13 @@ export default function TravelPage() {
                 </p>
                 <p>
                   We meet you at the Bellefield Landing ferry terminal and take you to the boats.
+                </p>
+                <p className="flex flex-col gap-2">
+                  <Link href="/providenciales-bonefishing/" className="text-ocean-700 font-semibold hover:underline">Guided day trip from Providenciales &rarr;</Link>
+                  <Link href="/flyfishing-in-the-turks-and-caicos/" className="text-ocean-700 font-semibold hover:underline">Fly fishing in Turks &amp; Caicos &rarr;</Link>
+                  <Link href="/fishing/guided-day" className="text-ocean-700 font-semibold hover:underline">What to expect on a guided day &rarr;</Link>
+                  <Link href="/fishing" className="text-ocean-700 font-semibold hover:underline">Guided bonefishing &rarr;</Link>
+                  <Link href="/rates" className="text-ocean-700 font-semibold hover:underline">Trip rates &rarr;</Link>
                 </p>
               </div>
 
@@ -112,14 +119,14 @@ export default function TravelPage() {
                       <div className="text-sm font-bold text-ocean-600 w-24 shrink-0 pt-0.5">
                         {step.time}
                       </div>
-                      <div className="text-sm text-slate-500">{step.desc}</div>
+                      <div className="text-sm text-slate-600">{step.desc}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Notes */}
-              <div className="mt-6 text-sm text-amber-600 bg-amber-50 border border-amber-100 rounded-lg p-4">
+              <div className="mt-6 text-sm text-amber-800 bg-amber-50 border border-amber-100 rounded-lg p-4">
                 <strong>Note:</strong> The ferry service runs Monday–Saturday. Sunday and
                 holiday schedules differ — first ferry departs at {tripFacts.sundayFirstFerry} with a return at{" "}
                 {tripFacts.sundayReturnFerry}. Always check the current schedule before booking flights.
@@ -140,12 +147,12 @@ export default function TravelPage() {
 
               <h3 className="text-xl font-bold mb-4">Getting to Provo</h3>
               <div className="card p-6">
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   Providenciales (PLS) is the main international gateway to the Turks &amp;
                   Caicos Islands. Direct flights arrive from Miami, Fort Lauderdale, New
                   York (seasonal), Charlotte, and other major hubs.
                 </p>
-                <p className="text-slate-500 text-sm leading-relaxed">
+                <p className="text-slate-600 text-sm leading-relaxed">
                   Grace Bay, where most hotels are located, is approximately 15–20 minutes
                   from the airport. The Leeward ferry terminal is a further 10 minutes
                   from central Grace Bay.
@@ -154,7 +161,7 @@ export default function TravelPage() {
 
               <h3 className="text-xl font-bold mt-8 mb-4">Where to Stay</h3>
               <div className="card p-6">
-                <p className="text-slate-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   If you prefer to stay on Providenciales before or after your fishing trip,
                   there are excellent resort and hotel options on Grace Bay. The Pelican
                   Beach Hotel on North Caicos is another option if you want to be closer
@@ -169,18 +176,18 @@ export default function TravelPage() {
 
           <div className="max-w-4xl mx-auto mt-16">
             <h2 className="text-3xl font-bold mb-3">Travel FAQ</h2>
-            <p className="text-slate-500 mb-8">
+            <p className="text-slate-600 mb-8">
               Quick answers about the Providenciales–North Caicos ferry for day-trip and lodge guests.
             </p>
             <div className="space-y-5">
               {travelFaqItems.map((item) => (
                 <div key={item.question} className="card p-6 sm:p-8">
                   <h3 className="text-xl font-bold mb-3">{item.question}</h3>
-                  <p className="text-slate-500 leading-relaxed">{item.answer}</p>
+                  <p className="text-slate-600 leading-relaxed">{item.answer}</p>
                 </div>
               ))}
             </div>
-            <p className="text-sm text-slate-500 mt-6">
+            <p className="text-sm text-slate-600 mt-6">
               More trip-planning answers are on the{" "}
               <Link href="/faq" className="text-ocean-700 font-semibold hover:underline">FAQ page</Link>.
             </p>

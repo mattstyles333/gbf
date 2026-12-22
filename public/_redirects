@@ -50,10 +50,9 @@
 /author/ / 301
 
 # --- Fishing (legacy WordPress + earlier Next routes) ---
-# Old tackle guide (page title "Recommended tackle...") — not the fishing overview.
-/flyfishing-in-the-turks-and-caicos /learn/tackle-and-gear/ 301
-/flyfishing-in-the-turks-and-caicos/ /learn/tackle-and-gear/ 301
-/fishing.html /learn/tackle-and-gear/ 301
+# /flyfishing-in-the-turks-and-caicos/ is a real page: no rule may match it (Pages runs
+# these before static files). Pages itself adds the trailing slash.
+/fishing.html /fishing/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos /fishing/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos/ /fishing/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos /fishing/north-caicos/ 301
@@ -124,7 +123,9 @@
 /flyfishing-in-the-turks-and-caicos/bottle-creek/* /fishing/bottle-creek/ 301
 /flyfishing-in-the-turks-and-caicos/east-baysouth-cays/* /fishing/east-bay/ 301
 /flyfishing-in-the-turks-and-caicos/wading_for_bonefish/* /diy/ 301
-/flyfishing-in-the-turks-and-caicos/* /fishing/ 301
+# No splat here: it would also match the page itself and its exported .txt files.
+/flyfishing-in-the-turks-and-caicos/:page/ /fishing/ 301
+/flyfishing-in-the-turks-and-caicos/:page/:child/ /fishing/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/* /fishing/north-caicos/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/* /fishing/bottle-creek/ 301
 /flyfishing-for-bonefish-in-the-turks-and-caicos/* /fishing/ 301

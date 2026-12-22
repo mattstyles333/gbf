@@ -5,16 +5,16 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 
 export const metadata: Metadata = {
-  title: "What to Expect on a Guided Bonefishing Day",
+  title: { absolute: "Guided Bonefishing Day Trip: What to Expect" },
   description:
-    "What a guided bonefishing day around Bottle Creek looks like: your guide, schedule, wading and skiff mix, target species, and how the day is tailored to the angler.",
+    "A guided bonefishing day from Providenciales: fish Bottle Creek from 8am to about 2pm with a local guide, wading and from the skiff.",
   alternates: {
     canonical: "/fishing/guided-day/",
   },
   openGraph: {
-    title: "What to Expect on a Guided Bonefishing Day",
+    title: "Guided Bonefishing Day Trip: What to Expect",
     description:
-      "What a guided bonefishing day around Bottle Creek looks like: your guide, schedule, wading and skiff mix, target species.",
+      "A guided bonefishing day from Providenciales: fish Bottle Creek from 8am to about 2pm with a local guide, wading and from the skiff.",
     images: [
       {
         url: "/images/gallery/darel-bonefishing-on-the-flats.jpg",
@@ -38,7 +38,7 @@ export default function GuidedDayPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <h2 className="text-3xl font-bold mb-5">Your Primary Guide: Darrel</h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   Darrel is our primary guide and a true Bottle Creek local. He has been fishing the flats
                   and guiding these waters for decades and knows the creeks, channels, sandy wading bottom,
@@ -65,7 +65,7 @@ export default function GuidedDayPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
             <div className="card p-6 lg:col-span-2">
               <h2 className="text-2xl font-bold mb-4">How the Day Usually Flows</h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   The day usually starts around <strong>8am</strong>. We fish until around <strong>2pm</strong>,
                   which keeps the day productive without forcing a rushed return and allows guests coming from Provo
@@ -115,7 +115,7 @@ export default function GuidedDayPage() {
             </div>
             <div className="order-1 lg:order-2">
               <h2 className="text-3xl font-bold mb-5">Why Bonefishing Is So Exciting</h2>
-              <div className="space-y-4 text-slate-500 leading-relaxed">
+              <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
                   Bonefish are visual, fast, and explosive. The fun starts long before the hookup: tailing fish, shallow-water shots,
                   and the moment a fish tips down and eats your fly. Once hooked, they are among the strongest fish per pound in saltwater.
@@ -133,15 +133,19 @@ export default function GuidedDayPage() {
 
           <div className="card p-8 max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold mb-4">A Guided Day Is Customizable</h2>
-            <p className="text-slate-500 leading-relaxed mb-5">
+            <p className="text-slate-600 leading-relaxed mb-5">
               Some anglers want a full day of pure bonefish hunting. Others want more wading, more boat time, or a chance to throw at barracuda,
               jack, or snapper once the main bonefish windows slow down. Tell Darrel what kind of day you want and he&apos;ll work to put you on the right fish.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/rates#guided" className="btn-primary">Guided Day Rates</Link>
-              <Link href="/deposit" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Book a Guided Day</Link>
+              <Link href="/book/?trip=day" className="btn-primary">Check my dates</Link>
+              <Link href="/rates#guided" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Guided Day Rates</Link>
               <Link href="/travel" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Getting Here</Link>
               <Link href="/learn/tackle-and-gear" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Tackle &amp; Gear</Link>
+            </div>
+            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <Link href="/providenciales-bonefishing/" className="text-ocean-700 font-semibold hover:underline">Day trip from Providenciales &rarr;</Link>
+              <Link href="/flyfishing-in-the-turks-and-caicos/" className="text-ocean-700 font-semibold hover:underline">Fly fishing in Turks &amp; Caicos &rarr;</Link>
             </div>
           </div>
         </div>
