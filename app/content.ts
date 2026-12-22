@@ -56,7 +56,7 @@ export const tripAdvisorUrl =
   "https://www.tripadvisor.com/Attraction_Review-g656907-d12094913-Reviews-The_Great_Bonefishing_Company-North_Caicos_Turks_and_Caicos.html";
 
 export const tripAdvisorSummary = {
-  rating: "4.7",
+  rating: "4.6",
   reviewCount: 62,
 };
 
@@ -234,7 +234,7 @@ export const guidedRates: Rate[] = [
     details: [
       "8am – 2pm",
       "Guided on classic flats skiff",
-      "All tackle and equipment",
+      "Tackle included; fly rod and reel hire $60 + tax",
       "Fishing license available ($15/day)",
       "$175 deposit to confirm",
     ],
@@ -257,7 +257,7 @@ export const lodgePackages: Package[] = [
       "Kayak rental and cleaning fee",
     ],
     extraDays: {
-      guided: "$1,050/day",
+      guided: "$700 per boat; $1,050 with a lodge night",
       selfGuided: "$110/person/day",
     },
   },
@@ -301,48 +301,3 @@ export const accommodations: Accommodation[] = [
     ],
   },
 ];
-
-export const legacyRedirects: Record<string, string> = {
-  "/flyfishing-in-the-turks-and-caicos/": "/learn/tackle-and-gear",
-  "/fishing.html": "/learn/tackle-and-gear",
-  "/diy-bonefishing-lodge-turks-caicos/": "/lodge",
-  "/flyfishing-for-bonefish-in-the-turks-and-caicos/": "/fishing",
-  "/flyfishing-for-bonefish-in-the-turks-and-caicos/bottle-creek/": "/fishing/bottle-creek",
-  "/flyfishing-for-bonefish-in-the-turks-and-caicos/north-caicos/": "/fishing/north-caicos",
-  "/about_us.html": "/",
-  "/awards.html": "/",
-  "/terms.html": "/",
-  "/links.html": "/",
-  "/calendar.html": "/learn/seasons",
-  "/contact_us.html": "/book",
-  "/flyfishing-in-the-turks-and-caicos/north-caicos/": "/fishing/north-caicos",
-  "/flyfishing-in-the-turks-and-caicos/bottle-creek/": "/fishing/bottle-creek",
-  "/flyfishing-in-the-turks-and-caicos/east-baysouth-cays/": "/fishing/east-bay",
-  "/flyfishing-in-the-turks-and-caicos/wading_for_bonefish/": "/diy",
-  "/why-the-turks-and-caicos-is-great-for-bonefishing/": "/fishing/why-turks-caicos",
-  "/catch-and-release-bonefish-handling/": "/learn/catch-and-release",
-  "/seasons/": "/learn/seasons",
-  "/bonefish-spawning-and-fishing-season/": "/learn/bonefish-season",
-  "/bonefish-flies/": "/learn/bonefish-flies",
-  "/bonefishing-rates/": "/rates",
-  "/book-a-trip/": "/book",
-  "/diy-bonefishing/": "/diy",
-  "/diy-bonefishing-boat/": "/diy/guided-vs-diy",
-  "/fishing-kayaks/": "/diy/fishing-kayaks",
-  "/transport-provo/": "/travel",
-  "/bonefishing-lodge-turks-caicos/": "/lodge",
-  "/accommodation/": "/lodge#other-accommodation",
-  "/contact-us/": "/book",
-  "/hello-world/": "/",
-  "/twitter-test/": "/",
-  "/extra-stuff-dont-wanna-delete-get/": "/",
-  "/payment-successful/": "/payment-successful",
-  "/links/": "/",
-  "/offshore-fishing-in-the-turks-and-caicos/": "/fishing",
-  "/last-chance/": "/travel",
-  "/bonefishing-trip/": "/fishing",
-  "/fly-fish-bonefish/": "/fishing",
-  "/size-bonefish-can-expect-see/": "/fishing",
-  "/the-great-bonefishing-company-2/": "/",
-  "/solitude-seclusion-success-2/": "/fishing",
-};

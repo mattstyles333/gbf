@@ -1,11 +1,12 @@
 import { tripFacts } from "./content";
 import { faqPageJsonLd } from "./schema";
+import { cancellationPolicy, costs, extraDays, gearPolicy } from "./trip";
 
 export const faqItems = [
   {
     question: "What kind of trip should I book first?",
     answer:
-      "Start with a guided day trip or a lodge package that includes guided fishing. Kayak access is only a good fit after local orientation and for anglers who already read tides and flats confidently.",
+      "Start with a guided day trip, which you can do from Providenciales, or a lodge package that includes a guided day. Kayak access is only a good fit after local orientation and for anglers who already read tides and flats confidently.",
   },
   {
     question: "What time does a guided trip run?",
@@ -21,13 +22,19 @@ export const faqItems = [
   },
   {
     question: "Do I need my own tackle or flies?",
-    answer:
-      "No. Guided trips include tackle and equipment. If you need fly gear, it can be hired for $60 plus tax. Anglers adding kayak access after a guided day can bring their own preferred setup too.",
+    answer: `${gearPolicy} Anglers adding kayak access after a guided day can bring their own preferred setup too.`,
   },
   {
     question: "How do deposits and final payment work?",
-    answer:
-      "A $175 deposit confirms the booking. Deposits can be paid by credit card or PayPal. The balance can be paid in cash on the day, or the day before by Venmo, card, or PayPal. Card, PayPal, and Venmo payments add a 3.5% processing fee.",
+    answer: `Ask for your dates first. Once they're agreed, a $${costs.depositUsd} deposit confirms the booking, paid by credit card or PayPal. The balance can be paid in cash on the day, or the day before by Venmo, card, or PayPal. Card, PayPal, and Venmo payments add a ${costs.electronicFeePercent}% processing fee.`,
+  },
+  {
+    question: "What if the weather is bad or I need to cancel?",
+    answer: cancellationPolicy,
+  },
+  {
+    question: "Can I add days to a lodge stay?",
+    answer: `Yes. A guided day during your stay is $${extraDays.guidedUsd} per boat plus ${costs.taxPercent}% TCI tax ($${extraDays.guidedAllInUsd}). A day with a lodge night and a guided day is $${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing, plus tax ($${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")}).`,
   },
   {
     question: "When is the best time of year to fish?",
