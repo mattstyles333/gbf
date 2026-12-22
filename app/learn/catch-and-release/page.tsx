@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Catch & Release Bonefish Handling — Turks & Caicos",
+  title: { absolute: "Bonefish Catch & Release Handling Guide" },
   description:
     "Proper catch and release handling for bonefish: wet hands, horizontal hold, revive technique, and predator awareness to ensure fish survival.",
   alternates: {
     canonical: "/learn/catch-and-release/",
   },
   openGraph: {
-    title: "Catch & Release Bonefish Handling — Turks & Caicos",
+    title: "Bonefish Catch & Release Handling Guide",
     description: "Proper catch and release handling for bonefish: wet hands, horizontal hold, revive technique, and predator awareness.",
     images: [
       {

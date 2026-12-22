@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Bonefish Season & Spawning — Turks & Caicos",
+  title: { absolute: "Bonefish Spawning Season in Turks & Caicos" },
   description:
     "When bonefish spawn in the Turks & Caicos, how it affects fishing behavior, and why late spring is peak season for large bonefish.",
   alternates: {
     canonical: "/learn/bonefish-season/",
   },
   openGraph: {
-    title: "Bonefish Season & Spawning — Turks & Caicos",
+    title: "Bonefish Spawning Season in Turks & Caicos",
     description: "When bonefish spawn in the Turks & Caicos and why late spring is peak season for large bonefish.",
     images: [
       {

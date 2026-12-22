@@ -6,14 +6,14 @@ import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
 
 export const metadata: Metadata = {
-  title: "Bonefish Flies — Best Patterns for Turks & Caicos",
+  title: { absolute: "Best Bonefish Flies for Turks & Caicos" },
   description:
     "The best bonefish flies for the Turks & Caicos: Crazy Charlie, Gotcha, Merkin, Clouser Minnows, and when to use each pattern.",
   alternates: {
     canonical: "/learn/bonefish-flies/",
   },
   openGraph: {
-    title: "Bonefish Flies — Best Patterns for Turks & Caicos",
+    title: "Best Bonefish Flies for Turks & Caicos",
     description: "The best bonefish flies: Crazy Charlie, Gotcha, Merkin, Clouser Minnows, and when to use each pattern.",
     images: [
       {

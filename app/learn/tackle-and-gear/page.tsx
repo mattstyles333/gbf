@@ -5,6 +5,7 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 import JsonLd from "../../components/JsonLd";
 import { breadcrumbList } from "../../schema";
+import { gearPolicy } from "../../trip";
 
 export const metadata: Metadata = {
   title: "Bonefish Tackle & Gear — Turks & Caicos",
@@ -58,12 +59,12 @@ export default function TackleAndGearPage() {
                   Good polarized glasses, light clothing, simple footwear, and leaders matched to the conditions will improve the trip immediately.
                 </p>
                 <p>
-                  If you do not want to travel with fly gear, we can provide hire gear for <strong>$60 + tax</strong>.
+                  {gearPolicy}
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/rates#guided" className="btn-primary">See Guided Rates</Link>
-                <Link href="/book" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">Send Inquiry</Link>
+                <Link href="/book/" className="btn-primary">Check my dates</Link>
+                <Link href="/rates#guided" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50">See Guided Rates</Link>
               </div>
             </div>
             <div className="relative h-80 sm:h-96 rounded-xl overflow-hidden shadow-2xl">

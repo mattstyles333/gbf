@@ -6,14 +6,14 @@ import BookingCTA from "../components/BookingCTA";
 import GalleryMasonry from "./GalleryMasonry";
 
 export const metadata: Metadata = {
-  title: "Photo Gallery — Bonefishing in Turks & Caicos",
+  title: { absolute: "Bonefishing Photo Gallery | North Caicos" },
   description:
     "Browse Great Bone Fishing photos from North Caicos: bonefish, flats, guided days, lodge views, and release moments.",
   alternates: {
     canonical: "/gallery/",
   },
   openGraph: {
-    title: "Photo Gallery — Bonefishing in Turks & Caicos",
+    title: "Bonefishing Photo Gallery | North Caicos",
     description:
       "Browse Great Bone Fishing photos from North Caicos: bonefish, flats, guided days, lodge views, and release moments.",
     images: [

@@ -9,14 +9,14 @@ import { travelFaqItems, travelFaqSchema } from "../faqData";
 import { breadcrumbList } from "../schema";
 
 export const metadata: Metadata = {
-  title: "Getting Here — Travel & Transport to North Caicos",
+  title: { absolute: "Providenciales to North Caicos: Ferry & Transfers" },
   description:
     "How to get from Providenciales to our fishing operation on North Caicos. Ferry schedule, transfer details, and travel tips for your bonefishing trip.",
   alternates: {
     canonical: "/travel/",
   },
   openGraph: {
-    title: "Getting Here — Travel to North Caicos",
+    title: "Providenciales to North Caicos: Ferry & Transfers",
     description: "How to get from Providenciales to North Caicos. Ferry schedule, transfer details, and travel tips.",
     images: [
       {
@@ -68,6 +68,13 @@ export default function TravelPage() {
                 </p>
                 <p>
                   We meet you at the Bellefield Landing ferry terminal and take you to the boats.
+                </p>
+                <p className="flex flex-col gap-2">
+                  <Link href="/providenciales-bonefishing/" className="text-ocean-700 font-semibold hover:underline">Guided day trip from Providenciales &rarr;</Link>
+                  <Link href="/flyfishing-in-the-turks-and-caicos/" className="text-ocean-700 font-semibold hover:underline">Fly fishing in Turks &amp; Caicos &rarr;</Link>
+                  <Link href="/fishing/guided-day" className="text-ocean-700 font-semibold hover:underline">What to expect on a guided day &rarr;</Link>
+                  <Link href="/fishing" className="text-ocean-700 font-semibold hover:underline">Guided bonefishing &rarr;</Link>
+                  <Link href="/rates" className="text-ocean-700 font-semibold hover:underline">Trip rates &rarr;</Link>
                 </p>
               </div>
 

@@ -44,14 +44,14 @@ const faqSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "Guided-First Kayak Access — Turks & Caicos",
+  title: { absolute: "Kayak Bonefishing in Turks & Caicos, Guided First" },
   description:
     "Kayak access on North Caicos for experienced anglers, best used after a guided bonefishing day and local water briefing.",
   alternates: {
     canonical: "/diy/",
   },
   openGraph: {
-    title: "Guided-First Kayak Access — Turks & Caicos",
+    title: "Kayak Bonefishing in Turks & Caicos, Guided First",
     description: "Kayak access on North Caicos for experienced anglers, best used after a guided bonefishing day and local water briefing.",
     images: [
       {
@@ -102,8 +102,8 @@ export default function DIYPage() {
                 guided plan first.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/deposit" className="btn-primary">
-                  Book Guided Trip First
+                <Link href="/book/?trip=day" className="btn-primary">
+                  Check my dates
                 </Link>
                 <Link href="/diy/fishing-kayaks" className="btn-outline !text-ocean-700 !border-ocean-400">
                   Kayak Access Details

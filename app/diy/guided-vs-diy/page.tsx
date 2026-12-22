@@ -3,14 +3,14 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 
 export const metadata: Metadata = {
-  title: "Guided First Before Kayak Access — Which Is Right for You?",
+  title: { absolute: "Guided vs DIY Bonefishing in Turks & Caicos" },
   description:
     "Why most anglers should book a guided bonefishing trip first before considering self-guided kayak access in the Turks & Caicos.",
   alternates: {
     canonical: "/diy/guided-vs-diy/",
   },
   openGraph: {
-    title: "Guided First Before Kayak Access — Which Is Right for You?",
+    title: "Guided vs DIY Bonefishing in Turks & Caicos",
     description: "Why most anglers should book a guided bonefishing trip first before considering self-guided kayak access.",
     images: [
       {

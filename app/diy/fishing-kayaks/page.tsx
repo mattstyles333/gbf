@@ -5,14 +5,14 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 
 export const metadata: Metadata = {
-  title: "Fishing Kayaks — Guided-First Bonefishing Access",
+  title: { absolute: "Bonefishing Kayaks on North Caicos, Guided First" },
   description:
     "Fishing kayaks available in 11ft and 14ft sizes at the Bonefish Lodge, recommended for experienced anglers after a guided day.",
   alternates: {
     canonical: "/diy/fishing-kayaks/",
   },
   openGraph: {
-    title: "Fishing Kayaks — Guided-First Bonefishing Access",
+    title: "Bonefishing Kayaks on North Caicos, Guided First",
     description: "Fishing kayaks at the Bonefish Lodge for experienced anglers after a guided day and local water briefing.",
     images: [
       {
@@ -50,8 +50,8 @@ export default function FishingKayaksPage() {
                 substitute for local guidance if you are new to Bottle Creek.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/deposit" className="btn-primary">
-                  Book Guided Trip First
+                <Link href="/book/?trip=day" className="btn-primary">
+                  Check my dates
                 </Link>
                 <Link href="/diy/guided-vs-diy" className="btn-outline !text-ocean-700 !border-ocean-400">
                   Guided First Advice
@@ -111,8 +111,8 @@ export default function FishingKayaksPage() {
                 <span>Paddles, life vest</span>
               </div>
             </div>
-            <Link href="/deposit" className="btn-primary w-full justify-center mt-6">
-              Start With a Guided Booking
+            <Link href="/book/?trip=day" className="btn-primary w-full justify-center mt-6">
+              Check my dates
             </Link>
           </div>
         </div>

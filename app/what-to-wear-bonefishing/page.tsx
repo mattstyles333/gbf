@@ -293,11 +293,11 @@ export default function WhatToWearBonefishingPage() {
                     If you&apos;re planning a trip and want local advice, take a look at our bonefishing trips in the Turks &amp; Caicos. Or get in touch. We&apos;re always happy to help you prepare properly.
                   </p>
                   <div className="flex flex-wrap gap-4">
-                    <Link href="/fishing" className="btn-primary !bg-white !text-ocean-800 hover:!text-ocean-800">
-                      View Bonefishing Trips
+                    <Link href="/book/" className="btn-primary !bg-white !text-ocean-800 hover:!text-ocean-800">
+                      Check my dates
                     </Link>
-                    <Link href="/book" className="btn-outline">
-                      Ask a Gear Question
+                    <Link href="/fishing" className="btn-outline">
+                      View Bonefishing Trips
                     </Link>
                   </div>
                 </div>

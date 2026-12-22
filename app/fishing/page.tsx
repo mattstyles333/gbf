@@ -5,16 +5,19 @@ import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import { fishingSpots } from "../content";
 
+const title = "Fly Fishing & Guided Bonefishing — Turks & Caicos";
+const description =
+  "Enjoy guided fly fishing for bonefish on the flats of North Caicos with a local guide. A full day costs $700 plus tax per boat for up to 2 anglers.";
+
 export const metadata: Metadata = {
-  title: "Guided Bonefishing — Turks & Caicos",
-  description:
-    "Guided bonefishing on North Caicos with local guides, classic flats skiffs, clear water, and easy access to productive flats. Full-day trips from $700.",
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: "/fishing/",
   },
   openGraph: {
-    title: "Guided Bonefishing — Turks & Caicos",
-    description: "Guided bonefishing on North Caicos with local guides, classic flats skiffs, clear water, and easy access to productive flats.",
+    title,
+    description,
     images: [
       {
         url: "/images/gallery/sightfishing-for-bonefish.jpg",
@@ -67,6 +70,12 @@ export default function FishingPage() {
                 </Link>
                 <Link href="/fishing/tides" className="text-ocean-700 font-semibold hover:underline">
                   Where to fish by tide &rarr;
+                </Link>
+                <Link href="/providenciales-bonefishing/" className="text-ocean-700 font-semibold hover:underline">
+                  Day trip from Providenciales &rarr;
+                </Link>
+                <Link href="/flyfishing-in-the-turks-and-caicos/" className="text-ocean-700 font-semibold hover:underline">
+                  Fly fishing in Turks &amp; Caicos &rarr;
                 </Link>
               </div>
             </div>
@@ -278,8 +287,8 @@ export default function FishingPage() {
             <Link href="/learn/catch-and-release" className="text-white font-semibold hover:text-ocean-200 transition-colors">
               Catch &amp; Release &rarr;
             </Link>
-            <Link href="/deposit" className="text-white font-semibold hover:text-ocean-200 transition-colors">
-              Book &rarr;
+            <Link href="/book/?trip=day" className="text-white font-semibold hover:text-ocean-200 transition-colors">
+              Check my dates &rarr;
             </Link>
           </div>
         </div>

@@ -5,6 +5,21 @@ import PageHero from "../../components/PageHero";
 import BookingCTA from "../../components/BookingCTA";
 import { fishingSpots } from "../../content";
 
+const seoBySlug: Record<string, { title: string; description: string }> = {
+  "bottle-creek": {
+    title: "Bottle Creek, North Caicos: Guided Bonefishing",
+    description: "Guided bonefishing days on Bottle Creek, North Caicos: hard-bottom flats, clear water and sight-fishing minutes from the lodge and launch.",
+  },
+  "east-bay": {
+    title: "East Bay & South Cays: Guided Bonefishing Days",
+    description: "Guided bonefishing around East Bay and the South Cays: remote creeks, channels and ocean-side flats that fish best on moving tides.",
+  },
+  "north-caicos": {
+    title: "North Caicos Bonefishing: Guided Day Trips",
+    description: "Guided bonefishing day trips on North Caicos: mangrove estuaries, open flats and very light fishing pressure, a ferry ride from Providenciales.",
+  },
+};
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -22,8 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const spot = fishingSpots.find((s) => s.slug === slug);
   if (!spot) return {};
   return {
-    title: `${spot.name} — Bonefishing in Turks & Caicos`,
-    description: spot.description,
+    title: { absolute: seoBySlug[slug].title },
+    description: seoBySlug[slug].description,
     alternates: {
       canonical: `/fishing/${slug}/`,
     },
@@ -183,10 +198,10 @@ export default async function FishingSpotPage({ params }: Props) {
                   </>
                 )}
                 <hr className="my-5 border-slate-100" />
-                <Link href="/deposit" className="btn-primary w-full justify-center">
-                  Book
+                <Link href="/book/?trip=day" className="btn-primary w-full justify-center">
+                  Check my dates
                 </Link>
-                <Link href="/fishing" className="btn-outline w-full justify-center mt-3">
+                <Link href="/fishing" className="btn-outline !text-ocean-700 !border-ocean-400 hover:!bg-ocean-50 w-full justify-center mt-3">
                   All Fishing Locations
                 </Link>
               </div>

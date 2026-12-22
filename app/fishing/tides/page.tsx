@@ -6,7 +6,7 @@ import { siteConfig } from "../../content";
 
 const pageTitle = "Where to Fish by Tide | Bottle Creek, North Caicos";
 const pageDescription =
-  "Where to bonefish at each tide stage around Bottle Creek and North Caicos. Northern mouths lead; Bottle Creek Mouth lags by up to about 3.5 hours. Sports-fishing reference only.";
+  "Where to bonefish at each tide stage around Bottle Creek and North Caicos. The southern mouth lags the north by up to about 3.5 hours.";
 
 const tides4fishingUrl =
   "https://tides4fishing.com/tc/turks-and-caicos-islands/bottle-creek";
@@ -423,7 +423,7 @@ export default function TideFishingAreasPage() {
             ))}
           </div>
           <Link href="/book/" className="btn-primary">
-            Ask about dates and tides
+            Check my dates
           </Link>
         </div>
       </section>

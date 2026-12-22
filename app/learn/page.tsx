@@ -6,14 +6,14 @@ import JsonLd from "../components/JsonLd";
 import { breadcrumbList } from "../schema";
 
 export const metadata: Metadata = {
-  title: "Learn — Bonefishing in Turks & Caicos",
+  title: { absolute: "Learn to Bonefish in Turks & Caicos" },
   description:
     "Learn about bonefishing in the Turks & Caicos: seasons, bonefish behavior, flies, tackle, wading, and catch & release best practices.",
   alternates: {
     canonical: "/learn/",
   },
   openGraph: {
-    title: "Learn About Bonefishing — Turks & Caicos",
+    title: "Learn to Bonefish in Turks & Caicos",
     description: "Learn about bonefishing: seasons, bonefish behavior, flies, tackle, wading, and catch & release best practices.",
     images: [
       {
