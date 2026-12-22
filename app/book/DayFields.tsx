@@ -51,6 +51,8 @@ export function DayDates({ values, onChange }: { values: DayValues; onChange: (c
   const today = useSyncExternalStore(noSubscribe, todayInTci, () => undefined);
   const leaveRef = useRef<HTMLInputElement>(null);
   const backwards = Boolean(arrive && leave && leave < arrive);
+  // Arrival may be in the past (already on the island); fishing and leaving can't be.
+  const earliest = today && arrive > today ? arrive : today;
 
   useEffect(() => {
     leaveRef.current?.setCustomValidity(backwards ? LEAVE_ERROR : "");
@@ -63,12 +65,12 @@ export function DayDates({ values, onChange }: { values: DayValues; onChange: (c
         <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
           <div>
             <label htmlFor="arrive" className={labelClass}>Arrive</label>
-            <input id="arrive" name="arrive" type="date" required min={today} value={arrive}
+            <input id="arrive" name="arrive" type="date" required value={arrive}
               onChange={(e) => onChange({ arrive: e.target.value })} className={fieldClass} />
           </div>
           <div>
             <label htmlFor="leave" className={labelClass}>Leave</label>
-            <input ref={leaveRef} id="leave" name="leave" type="date" required min={arrive || today} value={leave}
+            <input ref={leaveRef} id="leave" name="leave" type="date" required min={earliest} value={leave}
               aria-invalid={backwards} aria-describedby={backwards ? "leave-error" : undefined}
               onChange={(e) => onChange({ leave: e.target.value })} className={fieldClass} />
           </div>
@@ -91,7 +93,7 @@ export function DayDates({ values, onChange }: { values: DayValues; onChange: (c
         {bestTide ? null : (
           <div>
             <label htmlFor="day" className={labelClass}>Day you&apos;d like to fish</label>
-            <input id="day" name="day" type="date" required min={arrive || today} max={backwards ? undefined : leave || undefined}
+            <input id="day" name="day" type="date" required min={earliest} max={backwards ? undefined : leave || undefined}
               value={day} onChange={(e) => onChange({ day: e.target.value })} className={fieldClass} />
           </div>
         )}
