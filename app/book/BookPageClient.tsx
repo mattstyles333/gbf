@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import PageHero from "../components/PageHero";
 import { siteConfig } from "../content";
 import { cancellationPolicy, gearPolicy } from "../trip";
@@ -16,6 +16,32 @@ const TRIP_TYPES = {
 } as const;
 
 type TripType = keyof typeof TRIP_TYPES;
+
+/** `?trip=` values that preselect a trip type. */
+const TRIP_PARAMS: Record<string, TripType> = { day: "guided-day-trip", lodge: "lodge-package" };
+
+/** The select, remembering which `?trip=` it was last preset for, so a preset is applied only once. */
+type TripSelect = HTMLSelectElement & { presetTrip?: string };
+
+/** Runs as the HTML is parsed, so the preset is there before the visitor can choose anything. */
+const PRESET_SCRIPT = `(function(){var s=document.getElementById("tripType"),v=${JSON.stringify(TRIP_PARAMS)}[new URLSearchParams(location.search).get("trip")];if(v){s.value=v;s.presetTrip=v}})()`;
+
+const noSubscription = () => () => {};
+
+/** Reads the entries from the form itself: the browser holds them, so early and restored values count. */
+function readEnquiry(form: HTMLFormElement): EnquiryFields {
+  const data = new FormData(form);
+  const text = (key: string) => String(data.get(key) ?? "");
+  return {
+    name: text("name"),
+    email: text("email"),
+    phone: text("phone"),
+    tripType: TRIP_TYPES[text("tripType") as TripType],
+    dates: text("dates"),
+    guests: text("guests"),
+    message: text("message"),
+  };
+}
 
 /** Idle time on the inquiry-sent card before returning home. Easy to tweak. */
 const SUCCESS_IDLE_HOME_REDIRECT_MS = 12_000;
@@ -100,24 +126,28 @@ function InquirySentCard() {
   );
 }
 
-function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: TripType }) {
+function BookPageContent({ search }: { search: string | null }) {
+  const params = new URLSearchParams(search ?? "");
+  const sent = params.get("sent") === "1";
+  const trip = TRIP_PARAMS[params.get("trip") ?? ""];
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState("");
   const submittingRef = useRef(false);
   const errorRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    tripType: initialTrip,
-    dates: "",
-    guests: "",
-    message: "",
-  });
+  const tripRef = useRef<TripSelect>(null);
+  /** False in the static HTML, true once the scripts can handle a send. */
+  const ready = useSyncExternalStore(noSubscription, () => true, () => false);
 
-  function enquiry(): EnquiryFields {
-    return { ...form, tripType: TRIP_TYPES[form.tripType] };
-  }
+  // For links followed inside the site, where the parse-time script does not run.
+  useEffect(() => {
+    const select = tripRef.current;
+    if (search === null || !select) return;
+    // A later `/book/` without `?trip=` keeps it, so going Back doesn't override the visitor's choice.
+    if (!trip || select.presetTrip === trip) return;
+    select.value = trip;
+    select.presetTrip = trip;
+  }, [search, trip, sent]);
 
   useEffect(() => {
     if (status === "error") {
@@ -126,7 +156,10 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
   }, [status, error]);
 
   const phoneHref = `tel:${siteConfig.phoneUSA.replace(/[^0-9+]/g, "")}`;
-  const mailtoHref = enquiryMailtoHref(enquiry(), siteConfig.email);
+
+  function updateMailto(form: HTMLFormElement) {
+    setMailtoHref(enquiryMailtoHref(readEnquiry(form), siteConfig.email));
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -136,14 +169,16 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
     setStatus("sending");
     setError(null);
 
-    const honeypot = String(new FormData(event.currentTarget).get(HONEYPOT_FIELD_NAME) ?? "");
-    const result = await submitEnquiry(enquiry(), { honeypot });
+    const form = event.currentTarget;
+    const honeypot = String(new FormData(form).get(HONEYPOT_FIELD_NAME) ?? "");
+    const result = await submitEnquiry(readEnquiry(form), { honeypot });
 
     if (result.ok) {
       window.location.assign("/book/?sent=1");
       return;
     }
 
+    updateMailto(form);
     setError(result.error);
     setStatus("error");
     submittingRef.current = false;
@@ -162,7 +197,13 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
               {sent ? (
                 <InquirySentCard />
               ) : (
-                <form onSubmit={handleSubmit} className="card p-5 sm:p-8">
+                <form
+                  onSubmit={handleSubmit}
+                  onChange={(e) => {
+                    if (status === "error") updateMailto(e.currentTarget);
+                  }}
+                  className="card p-5 sm:p-8"
+                >
                   <input
                     type="text"
                     name={HONEYPOT_FIELD_NAME}
@@ -187,8 +228,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <select
                         id="tripType"
                         name="tripType"
-                        value={form.tripType}
-                        onChange={(e) => setForm({ ...form, tripType: e.target.value as TripType })}
+                        ref={tripRef}
                         className={fieldClass}
                       >
                         {Object.entries(TRIP_TYPES).map(([value, label]) => (
@@ -197,6 +237,12 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                           </option>
                         ))}
                       </select>
+                      {/* Inert when React renders it in the browser: the effect above covers that. */}
+                      <script
+                        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+                        suppressHydrationWarning
+                        dangerouslySetInnerHTML={{ __html: PRESET_SCRIPT }}
+                      />
                     </div>
                     <div>
                       <label htmlFor="guests" className={labelClass}>
@@ -205,8 +251,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <select
                         id="guests"
                         name="guests"
-                        value={form.guests}
-                        onChange={(e) => setForm({ ...form, guests: e.target.value })}
                         className={fieldClass}
                       >
                         <option value="">Select...</option>
@@ -226,8 +270,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         name="dates"
                         maxLength={200}
                         type="text"
-                        value={form.dates}
-                        onChange={(e) => setForm({ ...form, dates: e.target.value })}
                         className={fieldClass}
                         placeholder="e.g. 15–20 March 2027, 4 nights"
                       />
@@ -242,8 +284,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         maxLength={120}
                         type="text"
                         autoComplete="name" required
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
                         className={fieldClass}
                       />
                     </div>
@@ -257,8 +297,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         maxLength={254}
                         type="email"
                         autoComplete="email" required
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
                         className={fieldClass}
                       />
                     </div>
@@ -272,8 +310,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         maxLength={40}
                         type="tel"
                         autoComplete="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         className={fieldClass}
                       />
                     </div>
@@ -286,8 +322,6 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         name="message"
                         rows={3}
                         maxLength={5000}
-                        value={form.message}
-                        onChange={(e) => setForm({ ...form, message: e.target.value })}
                         className={`${fieldClass} resize-y`}
                         placeholder="Experience level, group, or anything else we should know."
                       />
@@ -317,7 +351,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                   <div className="flex flex-wrap gap-4">
                     <button
                       type="submit"
-                      disabled={status === "sending"}
+                      disabled={!ready || status === "sending"}
                       aria-busy={status === "sending"}
                       className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
                     >
@@ -458,16 +492,21 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
   );
 }
 
-function BookPageSearchParams() {
-  const searchParams = useSearchParams();
-  const initialTrip = searchParams.get("trip") === "lodge" ? "lodge-package" : "guided-day-trip";
-  return <BookPageContent key={initialTrip} sent={searchParams.get("sent") === "1"} initialTrip={initialTrip} />;
+/** Alone inside Suspense, so the form is hydrated in place and never swapped. */
+function AddressQuery({ onRead }: { onRead: (search: string) => void }) {
+  const search = useSearchParams().toString();
+  useEffect(() => onRead(search), [search, onRead]);
+  return null;
 }
 
 export default function BookPageClient() {
+  const [search, setSearch] = useState<string | null>(null);
   return (
-    <Suspense fallback={<BookPageContent sent={false} initialTrip="guided-day-trip" />}>
-      <BookPageSearchParams />
-    </Suspense>
+    <>
+      <Suspense>
+        <AddressQuery onRead={setSearch} />
+      </Suspense>
+      <BookPageContent search={search} />
+    </>
   );
 }
