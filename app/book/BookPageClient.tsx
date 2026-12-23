@@ -143,7 +143,9 @@ function BookPageContent({ search }: { search: string | null }) {
   useEffect(() => {
     const select = tripRef.current;
     if (search === null || !select) return;
-    if (trip && select.presetTrip !== trip) select.value = trip;
+    // A later `/book/` without `?trip=` keeps it, so going Back doesn't override the visitor's choice.
+    if (!trip || select.presetTrip === trip) return;
+    select.value = trip;
     select.presetTrip = trip;
   }, [search, trip, sent]);
 
