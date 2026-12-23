@@ -1,6 +1,7 @@
-export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+/** Same origin: the Worker in workers/enquiry. */
+export const ENQUIRY_ENDPOINT = "/api/enquiry";
 export const SUBMIT_TIMEOUT_MS = 20_000;
-/** Hidden text honeypot. Real users leave this empty; only a non-empty trimmed value is treated as a bot. */
+/** Hidden text honeypot. Real users leave this empty; its value goes to the Worker, which decides. */
 export const HONEYPOT_FIELD_NAME = "website";
 
 export type EnquiryFields = {
@@ -17,10 +18,6 @@ export type SubmitEnquiryResult = { ok: true } | { ok: false; error: string };
 
 const FALLBACK_ERROR =
   "We couldn't send your inquiry. Please try again, or email or call us using the links below.";
-
-export function getWeb3FormsAccessKey(): string {
-  return process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
-}
 
 export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): string {
   const subject = encodeURIComponent("Great Bone Fishing inquiry");
@@ -39,94 +36,46 @@ export function enquiryMailtoHref(fields: EnquiryFields, toEmail: string): strin
   return `mailto:${toEmail}?subject=${subject}&body=${body}`;
 }
 
-function messageFromResult(result: unknown): string | undefined {
-  if (!result || typeof result !== "object") return undefined;
-  const record = result as { message?: unknown; body?: { message?: unknown } };
-  const raw =
-    (typeof record.message === "string" && record.message.trim()) ||
-    (typeof record.body?.message === "string" && record.body.message.trim()) ||
-    "";
-  if (!raw) return undefined;
-  if (/access[_ ]?key|form_id|uuid|api key/i.test(raw)) {
-    return FALLBACK_ERROR;
-  }
-  return raw;
+/** Visitor wording for a Worker error code. The code itself is never shown. */
+function errorMessage(code: unknown): string {
+  if (code === "invalid") return "Please check your email address and details, then try again.";
+  if (code === "rate_limited") return "Too many inquiries just now. Please wait a minute and try again.";
+  return FALLBACK_ERROR;
 }
 
 export async function submitEnquiry(
   fields: EnquiryFields,
-  options?: {
-    accessKey?: string;
-    honeypot?: string;
-    fetchFn?: typeof fetch;
-  },
+  options?: { honeypot?: string },
 ): Promise<SubmitEnquiryResult> {
-  if (options?.honeypot?.trim()) {
-    return { ok: true };
-  }
-
-  const accessKey = options?.accessKey ?? getWeb3FormsAccessKey();
-  if (!accessKey) {
-    return {
-      ok: false,
-      error:
-        "The enquiry form is not configured yet. Please email or call us using the links below.",
-    };
-  }
-
-  const fetchFn = options?.fetchFn ?? fetch;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
 
   try {
-    const response = await fetchFn(WEB3FORMS_ENDPOINT, {
+    const response = await fetch(ENQUIRY_ENDPOINT, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
-        access_key: accessKey,
-        subject: "Great Bone Fishing inquiry",
-        from_name: fields.name,
         name: fields.name,
         email: fields.email,
         phone: fields.phone,
-        "Trip type": fields.tripType,
-        dates: fields.dates,
+        tripType: fields.tripType,
         guests: fields.guests,
+        dates: fields.dates,
         message: fields.message,
-        botcheck: "",
+        website: options?.honeypot ?? "",
       }),
       signal: controller.signal,
     });
 
-    let result: unknown = null;
-    try {
-      result = await response.json();
-    } catch {
-      return {
-        ok: false,
-        error:
-          "The enquiry service returned an unexpected response. Please try again, or email or call us using the links below.",
-      };
-    }
-
-    const success =
-      response.ok &&
-      typeof result === "object" &&
-      result !== null &&
-      "success" in result &&
-      (result as { success: unknown }).success === true;
-
-    if (success) {
+    const result = (await response.json()) as { ok?: unknown; error?: unknown } | null;
+    if (response.status === 200 && result?.ok === true) {
       return { ok: true };
     }
 
-    return {
-      ok: false,
-      error: messageFromResult(result) || FALLBACK_ERROR,
-    };
+    return { ok: false, error: errorMessage(result?.error) };
   } catch (err) {
     const aborted = err instanceof Error && err.name === "AbortError";
     return {
