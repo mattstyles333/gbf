@@ -8,13 +8,13 @@ import { cancellationPolicy, costs, extraDays, gearPolicy, guidedDay } from "../
 export const metadata: Metadata = {
   title: "Bonefishing Rates — Turks & Caicos",
   description:
-    `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 per person.`,
+    `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 + tax per person.`,
   alternates: {
     canonical: "/rates/",
   },
   openGraph: {
     title: "Bonefishing Rates — Turks & Caicos",
-    description: `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 per person.`,
+    description: `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 + tax per person.`,
     images: [
       {
         url: "/images/gallery/fishing-along-the-mangroves.jpg",
@@ -278,7 +278,7 @@ export default function RatesPage() {
                   <strong className="text-foreground">Additional Days:</strong>
                   <ul className="mt-2 space-y-1 text-slate-600">
                     <li>Guided day during your stay: <strong>{guidedDay.priceShort}</strong></li>
-                    <li>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")})</li>
+                    <li>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax</li>
                     <li>Extra kayak-access day: <strong>{tripFacts.extraSelfGuidedDayPrice}/person/day</strong></li>
                   </ul>
                 </div>

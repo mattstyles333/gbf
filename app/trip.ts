@@ -5,8 +5,6 @@
 const TAX_PERCENT = 12;
 const DEPOSIT_USD = 175;
 
-const withTax = (usd: number) => Math.round(usd * (100 + TAX_PERCENT)) / 100;
-
 export const guidedDay = {
   priceUsd: 700,
   price: "$700 USD + tax per boat (up to two people per boat)",
@@ -17,14 +15,12 @@ export const guidedDay = {
 
 export const lodgeTrip = {
   priceUsd: 1250,
-  allInUsd: withTax(1250),
 };
 
 /** Extra days added to a lodge stay. */
 export const extraDays = {
   guidedUsd: 700,
   guidedWithLodgeNightUsd: 1050,
-  guidedWithLodgeNightAllInUsd: withTax(1050),
 };
 
 export const costs = {

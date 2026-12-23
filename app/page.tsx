@@ -110,7 +110,7 @@ export default function HomePage() {
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  `4-night / 3-day package from $${lodgeTrip.priceUsd.toLocaleString("en-US")}pp + tax ($${lodgeTrip.allInUsd.toLocaleString("en-US")})`,
+                  `4-night / 3-day package from $${lodgeTrip.priceUsd.toLocaleString("en-US")}pp + tax`,
                   "1 guided day included, 2 anglers sharing",
                   `Extra guided day ${guidedDay.priceShort}`,
                   "Kayak access for experienced anglers, after a guided day",

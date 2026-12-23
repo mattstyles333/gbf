@@ -149,10 +149,10 @@ export default function FlyFishingPage() {
               </div>
               <div className="py-4">
                 <dt className="text-lg font-semibold">
-                  Lodge trip, 4 nights with 1 guided day: ${lodgeTrip.allInUsd.toLocaleString("en-US")} per angler
+                  Lodge trip, 4 nights with 1 guided day: ${lodgeTrip.priceUsd.toLocaleString("en-US")} + tax per angler
                 </dt>
                 <dd className="text-slate-600">
-                  ${lodgeTrip.priceUsd.toLocaleString("en-US")} plus {costs.taxPercent}% TCI tax, 2 sharing. Not included:
+                  Based on 2 sharing. TCI tax is {costs.taxPercent}%. Not included:
                   fishing licence ${costs.licencePerDayUsd}/day; extra guided days; {costs.electronicFeePercent}% fee on
                   card, PayPal or Venmo payments.
                 </dd>
