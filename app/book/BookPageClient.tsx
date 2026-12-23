@@ -224,6 +224,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <input
                         id="dates"
                         name="dates"
+                        maxLength={200}
                         type="text"
                         value={form.dates}
                         onChange={(e) => setForm({ ...form, dates: e.target.value })}
@@ -238,6 +239,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <input
                         id="name"
                         name="name"
+                        maxLength={120}
                         type="text"
                         autoComplete="name" required
                         value={form.name}
@@ -252,6 +254,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <input
                         id="email"
                         name="email"
+                        maxLength={254}
                         type="email"
                         autoComplete="email" required
                         value={form.email}
@@ -266,6 +269,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                       <input
                         id="phone"
                         name="phone"
+                        maxLength={40}
                         type="tel"
                         autoComplete="tel"
                         value={form.phone}
@@ -281,6 +285,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                         id="message"
                         name="message"
                         rows={3}
+                        maxLength={5000}
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         className={`${fieldClass} resize-y`}

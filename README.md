@@ -4,28 +4,13 @@ The site is a static export (`output: "export"`) deployed on Cloudflare Pages (p
 
 ## Booking enquiry form
 
-The `/book/` form submits with `fetch` + JSON to [Web3Forms](https://web3forms.com) (`https://api.web3forms.com/submit`). It does **not** use FormSubmit. Mail is delivered to **GreatBonefishing@gmail.com** because that is the email bound to the Web3Forms access key.
+The `/book/` form posts JSON to `/api/enquiry` on the same domain, where the enquiry Worker below emails it to the business. That path exists only on greatbonefishing.com, so the form does not send from `next dev` or a preview deployment.
 
-Spam protection uses a hidden text field named `website` (not a checkbox). Real users leave it empty; empty and whitespace-only values always POST to Web3Forms. Only a filled honeypot is treated as a bot (silent success, no API call). The success screen (`/book/?sent=1`) is shown for humans only after Web3Forms returns `success: true`.
+A hidden text field named `website` catches bots: the form sends its value to the Worker, which sends no email when it is filled. The success screen (`/book/?sent=1`) is shown only after the Worker answers 200 with `ok: true`. Otherwise the visitor keeps what they typed and gets email and phone links.
 
-`NEXT_PUBLIC_*` values are inlined at **build** time, so a new deployment is required after changing the key.
+## Enquiry Worker
 
-### Activate in production
-
-1. Create an access key at [https://web3forms.com](https://web3forms.com) using **GreatBonefishing@gmail.com**. Web3Forms emails the key to that address; confirm/activate it if they ask you to.
-2. In **Cloudflare Pages → project `gbf` → Settings → Environment variables → Production**, add:
-   - **Variable name:** `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
-   - **Value:** the access key from step 1
-3. **Redeploy** the production site so the new value is baked into the static export. Saving the env var without a rebuild will not update the live form.
-4. Send a test enquiry from https://greatbonefishing.com/book/ and confirm it arrives at GreatBonefishing@gmail.com.
-
-Until that key is set and the site is rebuilt, the form still shows a clear error with mailto/phone fallback instead of hanging on “Sending…”.
-
-Locally, copy `.env.example` to `.env.local` and paste the same key if you want live delivery during `next dev`.
-
-## Enquiry Worker (not used by the site yet)
-
-`workers/enquiry/` is a small Cloudflare Worker on `greatbonefishing.com/api/enquiry*` that emails an enquiry through Cloudflare Email Service, from `enquiries@forms.greatbonefishing.com` with the visitor as Reply-To. The `/book/` form still uses Web3Forms.
+`workers/enquiry/` is a small Cloudflare Worker on `greatbonefishing.com/api/enquiry*` that emails an enquiry through Cloudflare Email Service, from `enquiries@forms.greatbonefishing.com` with the visitor as Reply-To. The `/book/` form posts to it.
 
 - Deployed by Workers Builds: root directory `workers/enquiry`, no build command, deploy command `npx wrangler deploy`.
 - Every enquiry goes to greatbonefishing@gmail.com. The address is in `src/index.ts`, and the email binding in `wrangler.jsonc` allows no other recipient.
