@@ -5,13 +5,13 @@ import PageHero from "../components/PageHero";
 import JsonLd from "../components/JsonLd";
 import { breadcrumbList, faqPageJsonLd } from "../schema";
 import { siteConfig } from "../content";
-import { costs, ferry, gearPolicy, guidedDay, lodgeTrip } from "../trip";
+import { costs, extrasNote, ferry, gearPolicy, guidedDay, lodgeTrip } from "../trip";
 
 const path = "/flyfishing-in-the-turks-and-caicos/";
 const image = "/images/gallery/tailing-bonefish.jpg";
 
 const title = "Fly Fishing in Turks & Caicos: Day Trips, When & Cost";
-const description = `Guided fly fishing for bonefish on North Caicos, a day trip from Providenciales: $${guidedDay.allInUsd} per boat for up to two with tax. Where, when and flies.`;
+const description = `Guided fly fishing for bonefish on North Caicos, a day trip from Providenciales. ${guidedDay.priceShort}. Where, when and flies.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -53,10 +53,7 @@ export default function FlyFishingPage() {
             <p className="text-lg leading-relaxed">
               Sight-fish for bonefish on the clear, hard-bottom flats of Bottle Creek, North Caicos, as a day trip from
               Providenciales or from our lodge.{" "}
-              <strong>
-                A guided day costs ${guidedDay.allInUsd} per boat for up to {guidedDay.anglersPerBoat} anglers
-              </strong>
-              , including {costs.taxPercent}% TCI tax. Winter is the best time for tailing fish.
+              <strong>A guided day is {guidedDay.price}.</strong> Winter is the best time for tailing fish.
             </p>
             <Link href="/book/?trip=day" className="btn-primary mt-6">
               Check my dates
@@ -147,12 +144,8 @@ export default function FlyFishingPage() {
             <h2 className="mb-4 text-3xl font-bold">What does fly fishing cost on North Caicos?</h2>
             <dl className="divide-y divide-slate-200 border-y border-slate-200">
               <div className="py-4">
-                <dt className="text-lg font-semibold">Guided day: ${guidedDay.allInUsd} per boat</dt>
-                <dd className="text-slate-600">
-                  ${guidedDay.priceUsd} plus {costs.taxPercent}% TCI tax, up to {guidedDay.anglersPerBoat} anglers. Not
-                  included: fishing licence ${costs.licencePerDayUsd}/day; ferry ${costs.ferryRoundTripUsd} round trip from
-                  Providenciales; {costs.electronicFeePercent}% fee if you pay the balance by card, PayPal or Venmo.
-                </dd>
+                <dt className="text-lg font-semibold">Guided day: {guidedDay.price}</dt>
+                <dd className="text-slate-600">{extrasNote}</dd>
               </div>
               <div className="py-4">
                 <dt className="text-lg font-semibold">

@@ -6,11 +6,11 @@ import Hero from "./components/home/Hero";
 import WhyCatch from "./components/home/WhyCatch";
 import YourDay from "./components/home/YourDay";
 import { siteConfig, fishingSpots } from "./content";
-import { extraDays, guidedDay, lodgeTrip } from "./trip";
+import { guidedDay, lodgeTrip } from "./trip";
 import { homepageFaqItems, faqSchema } from "./faqData";
 
 const title = "Bonefishing Day Trip from Providenciales (Provo)";
-const description = `Guided bonefishing day trip from Provo by ferry to North Caicos. $${guidedDay.allInUsd} a boat for two with tax. Lodge stays too.`;
+const description = `Guided bonefishing day trip from Provo by ferry to North Caicos. ${guidedDay.priceShort}. Lodge stays too.`;
 const image = "/images/gallery/fishing-along-the-mangroves.jpg";
 
 export const metadata: Metadata = {
@@ -112,7 +112,7 @@ export default function HomePage() {
                 {[
                   `4-night / 3-day package from $${lodgeTrip.priceUsd.toLocaleString("en-US")}pp + tax ($${lodgeTrip.allInUsd.toLocaleString("en-US")})`,
                   "1 guided day included, 2 anglers sharing",
-                  `Extra guided day $${extraDays.guidedUsd} per boat + tax`,
+                  `Extra guided day ${guidedDay.priceShort}`,
                   "Kayak access for experienced anglers, after a guided day",
                   "Breakfast and lunch on guided days",
                   "Minutes from the best fishing",

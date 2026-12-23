@@ -5,7 +5,7 @@ import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import LodgeGallery from "./LodgeGallery";
 import { siteConfig, tripFacts } from "../content";
-import { cancellationPolicy, costs, extraDays, gearPolicy } from "../trip";
+import { cancellationPolicy, costs, extraDays, gearPolicy, guidedDay } from "../trip";
 
 const lodgeImages = [
   { src: "/images/gbf/Bonefish-Fishing-Lodge.jpg", alt: "Bonefish Lodge exterior on Bottle Creek", title: "Waterfront lodge exterior" },
@@ -225,7 +225,7 @@ export default function LodgePage() {
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Guided day during your stay: <strong>${extraDays.guidedUsd} per boat</strong> + {costs.taxPercent}% tax (${extraDays.guidedAllInUsd})</span>
+                    <span>Guided day during your stay: <strong>{guidedDay.priceShort}</strong></span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

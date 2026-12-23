@@ -29,7 +29,7 @@ export function faqPageJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
-function perUnitOffer(name: string, price: number, path: string, unitText: string, description: string) {
+function perUnitOffer(name: string, price: number, path: string, unitText: string, description?: string) {
   return {
     "@type": "Offer",
     name,
@@ -37,7 +37,13 @@ function perUnitOffer(name: string, price: number, path: string, unitText: strin
     priceCurrency: "USD",
     url: `${siteConfig.baseUrl}${path}`,
     description,
-    priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "USD", unitText },
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "USD",
+      unitText,
+      valueAddedTaxIncluded: false,
+    },
   };
 }
 
@@ -58,8 +64,7 @@ export const dayTripSchema = {
       "Guided day",
       guidedDay.priceUsd,
       "/providenciales-bonefishing/",
-      `per boat, up to ${guidedDay.anglersPerBoat} anglers, plus ${costs.taxPercent}% tax`,
-      `$${guidedDay.allInUsd} per boat including ${costs.taxPercent}% TCI tax`,
+      "per boat, up to two people, plus tax",
     ),
     perUnitOffer(
       "Lodge trip: 4 nights, 1 guided day",

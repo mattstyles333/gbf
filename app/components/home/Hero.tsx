@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { guestReviews, siteConfig, tripAdvisorSummary } from "../../content";
-import { dayEstimate, ferry, guidedDay } from "../../trip";
+import { extrasNote, ferry, guidedDay } from "../../trip";
 
 const quotes = [
   { reviewer: "Cullen H", text: "Darrel put me all over fish." },
@@ -41,10 +41,10 @@ export default function Hero() {
             Ferry at {ferry.first.split("am")[0]} from Leeward. Fishing at 8. Back on Provo by about 5.
           </p>
           <p className="text-xl sm:text-2xl font-bold leading-snug">
-            ${guidedDay.allInUsd} a boat for two, tax included (${guidedDay.eachForTwoUsd} each).
+            {guidedDay.price}
           </p>
           <p className="mt-1 text-sm text-ocean-100 leading-snug">
-            About ${dayEstimate(2).totalUsd} for two all in, with ferry and licences. Sundays the first ferry is {ferry.sunday}.
+            {extrasNote} Sundays the first ferry is {ferry.sunday}.
           </p>
           <div className="mt-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
             <Link href="/book/?trip=day" className="btn-primary text-lg px-8 py-3 shrink-0">
