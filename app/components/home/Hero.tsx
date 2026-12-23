@@ -51,7 +51,7 @@ export default function Hero() {
               Check my dates
             </Link>
             <p className="text-sm leading-snug">
-              Tell us your Provo dates and we&apos;ll pick your best tide day. Nothing to pay now.
+              Tell us your dates and we&apos;ll reply with availability. Nothing to pay now.
             </p>
           </div>
           <div className="mt-5 space-y-2 text-sm">

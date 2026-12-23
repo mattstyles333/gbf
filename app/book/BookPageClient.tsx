@@ -6,7 +6,6 @@ import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
 import { siteConfig } from "../content";
 import { cancellationPolicy } from "../trip";
-import { DayDates, DayEstimate, estimateText } from "./DayFields";
 import { fieldClass, labelClass, Optional } from "./fields";
 import { type EnquiryFields, enquiryMailtoHref, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
@@ -114,28 +113,10 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
     dates: "",
     guests: "",
     message: "",
-    arrive: "",
-    leave: "",
-    bestTide: true,
-    day: "",
   });
 
-  const isDay = form.tripType === "guided-day-trip";
-  // A day trip needs a party size for the estimate; other trips may leave it blank.
-  const guests = isDay ? form.guests || "2" : form.guests;
-
   function enquiry(): EnquiryFields {
-    const { name, email, phone, message } = form;
-    const base = { name, email, phone, message, guests, tripType: TRIP_TYPES[form.tripType] };
-    if (!isDay) return { ...base, dates: form.dates };
-    return {
-      ...base,
-      dates: `On Providenciales ${form.arrive} to ${form.leave}`,
-      arrive: form.arrive,
-      leave: form.leave,
-      dayPreference: form.bestTide ? "Pick my best tide day" : `I'd like ${form.day}`,
-      estimate: estimateText(Number(guests)),
-    };
+    return { ...form, tripType: TRIP_TYPES[form.tripType] };
   }
 
   useEffect(() => {
@@ -219,44 +200,37 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                     </div>
                     <div>
                       <label htmlFor="guests" className={labelClass}>
-                        {isDay ? "Anglers" : <>Number of guests <Optional /></>}
+                        Number of guests <Optional />
                       </label>
                       <select
                         id="guests"
                         name="guests"
-                        value={guests}
+                        value={form.guests}
                         onChange={(e) => setForm({ ...form, guests: e.target.value })}
                         className={fieldClass}
                       >
-                        {isDay ? null : <option value="">Select...</option>}
+                        <option value="">Select...</option>
                         {[1, 2, 3, 4].map((n) => (
                           <option key={n} value={n}>
-                            {n} {isDay ? "angler" : "guest"}{n > 1 ? "s" : ""}
+                            {n} guest{n > 1 ? "s" : ""}
                           </option>
                         ))}
                       </select>
                     </div>
-                    {isDay ? (
-                      <>
-                        <DayDates values={form} onChange={(change) => setForm({ ...form, ...change })} />
-                        <DayEstimate anglers={Number(guests)} />
-                      </>
-                    ) : (
-                      <div className="sm:col-span-2">
-                        <label htmlFor="dates" className={labelClass}>
-                          Preferred dates / trip length <Optional />
-                        </label>
-                        <input
-                          id="dates"
-                          name="dates"
-                          type="text"
-                          value={form.dates}
-                          onChange={(e) => setForm({ ...form, dates: e.target.value })}
-                          className={fieldClass}
-                          placeholder="e.g. 15–20 March 2027, 4 nights"
-                        />
-                      </div>
-                    )}
+                    <div className="sm:col-span-2">
+                      <label htmlFor="dates" className={labelClass}>
+                        Preferred dates / trip length <Optional />
+                      </label>
+                      <input
+                        id="dates"
+                        name="dates"
+                        type="text"
+                        value={form.dates}
+                        onChange={(e) => setForm({ ...form, dates: e.target.value })}
+                        className={fieldClass}
+                        placeholder="e.g. 15–20 March 2027, 4 nights"
+                      />
+                    </div>
                     <div>
                       <label htmlFor="name" className={labelClass}>
                         Your name
