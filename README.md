@@ -23,6 +23,15 @@ Until that key is set and the site is rebuilt, the form still shows a clear erro
 
 Locally, copy `.env.example` to `.env.local` and paste the same key if you want live delivery during `next dev`.
 
+## Enquiry Worker (not used by the site yet)
+
+`workers/enquiry/` is a small Cloudflare Worker on `greatbonefishing.com/api/enquiry*` that emails an enquiry through Cloudflare Email Service, from `enquiries@forms.greatbonefishing.com` with the visitor as Reply-To. The `/book/` form still uses Web3Forms.
+
+- Deployed by Workers Builds: root directory `workers/enquiry`, no build command, deploy command `npx wrangler deploy`.
+- The recipient is the Worker secret `ENQUIRY_TO`. Without it the Worker answers 503 `not_configured` and sends nothing.
+- Local run: put `ENQUIRY_TO=test@example.com` in `workers/enquiry/.dev.vars`, then `npm ci && npm run dev`. Email is simulated (written to a local file, not sent). Requests need `Origin: https://greatbonefishing.com`.
+- Checks: `npm run typecheck` and `npx wrangler deploy --dry-run`.
+
 ## Getting Started
 
 First, install dependencies and run the development server with Bun:
