@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import PageHero from "../components/PageHero";
 import { siteConfig } from "../content";
-import { cancellationPolicy } from "../trip";
+import { cancellationPolicy, gearPolicy } from "../trip";
 import { fieldClass, labelClass, Optional } from "./fields";
 import { type EnquiryFields, enquiryMailtoHref, HONEYPOT_FIELD_NAME, submitEnquiry } from "./submitEnquiry";
 
@@ -427,7 +427,7 @@ function BookPageContent({ sent, initialTrip }: { sent: boolean; initialTrip: Tr
                     or PayPal.
                   </p>
                   <p className="mb-2">Card, PayPal, and Venmo payments add a 3.5% processing charge.</p>
-                  <p className="mb-2">Fly gear hire is available for $60 + tax.</p>
+                  <p className="mb-2">{gearPolicy}</p>
                   <p>Venmo: <strong>@Kevin-Styles-1</strong></p>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-3">

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { costs, dayEstimate, ferry, gearPolicy, guidedDay } from "../../trip";
+import { ferry, guidedDay } from "../../trip";
+import GuidedDayCost from "../GuidedDayCost";
 
 const steps = [
   {
@@ -15,13 +16,6 @@ const steps = [
 ];
 
 export default function YourDay() {
-  const estimate = dayEstimate(2);
-  const lines = [
-    [`Guided boat, $${guidedDay.priceUsd} + ${costs.taxPercent}% TCI tax`, estimate.guideUsd],
-    [`Ferry, 2 × $${costs.ferryRoundTripUsd} round trip`, estimate.ferryUsd],
-    [`Fishing licences, 2 × $${costs.licencePerDayUsd}`, estimate.licencesUsd],
-  ] as const;
-
   return (
     <section className="py-16 sm:py-20" style={{ background: "var(--background)" }}>
       <div className="section-container grid gap-10 lg:grid-cols-2 lg:gap-12">
@@ -39,25 +33,9 @@ export default function YourDay() {
             Bonefishing from Providenciales &rarr;
           </Link>
         </div>
-        <div className="card p-6 sm:p-8">
-          <h3 className="text-2xl font-bold mb-4">What two people pay</h3>
-          <dl className="divide-y divide-ocean-900/10">
-            {lines.map(([label, usd]) => (
-              <div key={label} className="flex justify-between gap-4 py-3">
-                <dt className="text-slate-600">{label}</dt>
-                <dd className="font-semibold">${usd}</dd>
-              </div>
-            ))}
-            <div className="flex justify-between gap-4 py-3 text-xl font-bold">
-              <dt>Total for two</dt>
-              <dd className="whitespace-nowrap">About ${estimate.totalUsd}</dd>
-            </div>
-          </dl>
-          <p className="text-sm text-slate-600 mb-3">
-            Not included: fly gear hire, taxis and card fees ({costs.electronicFeePercent}% if you pay by card, PayPal or Venmo).
-          </p>
-          <p className="text-sm text-slate-600 mb-6">{gearPolicy}</p>
-          <Link href="/book/?trip=day" className="btn-primary">Check my dates</Link>
+        <div className="card p-6 sm:p-8 lg:self-center">
+          <h3 className="text-2xl font-bold mb-4">What it costs</h3>
+          <GuidedDayCost />
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { fishingSpots } from "../content";
 
 const title = "Guided Bonefishing in Turks & Caicos with a Local Guide";
 const description =
-  "Guided bonefishing on the North Caicos flats with a local guide, wading or from the skiff. A full day is $700 plus tax per boat for up to 2 anglers.";
+  "Guided bonefishing on the North Caicos flats with a local guide, wading or from the skiff. A full day is $700 + tax per boat, up to two people.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

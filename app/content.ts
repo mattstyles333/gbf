@@ -20,13 +20,6 @@ export interface FishingSpot {
   imageUrl: string;
 }
 
-export interface Rate {
-  title: string;
-  price: string;
-  note: string;
-  details: string[];
-}
-
 export interface Package {
   title: string;
   price: string;
@@ -228,21 +221,6 @@ export const fishingSpots: FishingSpot[] = [
   },
 ];
 
-export const guidedRates: Rate[] = [
-  {
-    title: "Full-Day Guided Fishing",
-    price: "$700",
-    note: "plus 12% TCI tax — up to 2 guests",
-    details: [
-      "8am – 2pm",
-      "Guided on classic flats skiff",
-      "Tackle included; fly rod and reel hire $60 + tax",
-      "Fishing license available ($15/day)",
-      "$175 deposit to confirm",
-    ],
-  },
-];
-
 export const lodgePackages: Package[] = [
   {
     title: "4 Nights / 3 Days Package",
@@ -259,7 +237,7 @@ export const lodgePackages: Package[] = [
       "Kayak rental and cleaning fee",
     ],
     extraDays: {
-      guided: "$700 per boat; $1,050 with a lodge night",
+      guided: "$700 + tax per boat, up to two people; $1,050 with a lodge night",
       selfGuided: "$110/person/day",
     },
   },

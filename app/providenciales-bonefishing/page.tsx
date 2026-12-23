@@ -5,15 +5,15 @@ import PageHero from "../components/PageHero";
 import JsonLd from "../components/JsonLd";
 import { breadcrumbList, dayTripSchema, faqPageJsonLd } from "../schema";
 import { siteConfig } from "../content";
-import { cancellationPolicy, costs, dayEstimate, ferry, gearPolicy, guidedDay, lodgeTrip } from "../trip";
+import GuidedDayCost from "../components/GuidedDayCost";
+import { cancellationPolicy, costs, extrasNote, ferry, gearPolicy, guidedDay, lodgeTrip } from "../trip";
 
 const path = "/providenciales-bonefishing/";
 const image = "/images/gallery/typical-flat-in-better.jpg";
-const estimate = dayEstimate(2);
 const departures = `${ferry.first} (${ferry.sunday} Sunday; holidays differ)`;
 
 const title = "Bonefishing Day Trip from Providenciales | North Caicos";
-const description = `Ferry from Providenciales to a guided bonefishing day on North Caicos: $${guidedDay.allInUsd} per boat for up to two with tax, about $${estimate.totalUsd} with ferry and licences.`;
+const description = `Ferry from Providenciales to a guided bonefishing day on North Caicos. ${guidedDay.priceShort}.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     question: "How much does a guided bonefishing day cost?",
-    answer: `$${guidedDay.priceUsd} per boat for up to ${guidedDay.anglersPerBoat} anglers. With ${costs.taxPercent}% TCI tax that is $${guidedDay.allInUsd}, or $${guidedDay.eachForTwoUsd} each for two.`,
+    answer: `${guidedDay.price}. ${extrasNote}`,
   },
   {
     question: "What time is the ferry to North Caicos?",
@@ -58,12 +58,6 @@ const timeline = [
   [ferry.return, "Take the ferry back to Providenciales."],
 ];
 
-const costRows = [
-  [`Guided day for two, with ${costs.taxPercent}% TCI tax`, estimate.guideUsd],
-  [`Round-trip ferry, $${costs.ferryRoundTripUsd} × 2`, estimate.ferryUsd],
-  [`Fishing licences, $${costs.licencePerDayUsd} × 2`, estimate.licencesUsd],
-] as const;
-
 const linkClass = "inline-flex min-h-11 items-center font-semibold text-ocean-700 hover:underline";
 
 export default function ProvidencialesBonefishingPage() {
@@ -79,11 +73,7 @@ export default function ProvidencialesBonefishingPage() {
           <div>
             <p className="text-lg leading-relaxed">
               Take the ferry from Providenciales to North Caicos and fish with a guide from {guidedDay.hours}.{" "}
-              <strong>
-                ${guidedDay.allInUsd} per boat for up to {guidedDay.anglersPerBoat} anglers
-              </strong>
-              , tax included (${guidedDay.priceUsd} plus {costs.taxPercent}% TCI tax). With ferry and licences, budget
-              about ${estimate.totalUsd} for two.
+              <strong>{guidedDay.price}</strong>
             </p>
             <p className="mt-4 text-slate-600">
               First ferry: {departures}. We meet you at the {ferry.to} ferry terminal. {gearPolicy}
@@ -125,28 +115,10 @@ export default function ProvidencialesBonefishingPage() {
             </Link>
           </div>
           <div>
-            <h2 className="mb-6 text-3xl font-bold">What does it cost for two?</h2>
-            <table className="w-full text-left tabular-nums">
-              <caption className="sr-only">Estimated cost in US dollars for two anglers</caption>
-              <tbody>
-                {costRows.map(([label, amount]) => (
-                  <tr key={label} className="border-b border-slate-200">
-                    <th scope="row" className="py-4 pr-4 font-normal">{label}</th>
-                    <td className="text-right">${amount}</td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="text-xl font-semibold">
-                  <th scope="row" className="py-4 pr-4">Estimate for two</th>
-                  <td className="text-right">${estimate.totalUsd}</td>
-                </tr>
-              </tfoot>
-            </table>
-            <p className="text-slate-600">
-              Before fly gear hire (${costs.flyGearUsd} + tax), taxis and the {costs.electronicFeePercent}% fee if you pay
-              the balance by card, PayPal or Venmo.
-            </p>
+            <h2 className="mb-6 text-3xl font-bold">What does it cost?</h2>
+            <div className="card p-6 sm:p-8 mb-4">
+              <GuidedDayCost />
+            </div>
             <Link href="/rates/" className={linkClass}>
               All trip rates &rarr;
             </Link>

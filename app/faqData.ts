@@ -1,6 +1,6 @@
 import { tripFacts } from "./content";
 import { faqPageJsonLd } from "./schema";
-import { cancellationPolicy, costs, extraDays, gearPolicy } from "./trip";
+import { cancellationPolicy, costs, extraDays, gearPolicy, guidedDay } from "./trip";
 
 export const faqItems = [
   {
@@ -34,7 +34,7 @@ export const faqItems = [
   },
   {
     question: "Can I add days to a lodge stay?",
-    answer: `Yes. A guided day during your stay is $${extraDays.guidedUsd} per boat plus ${costs.taxPercent}% TCI tax ($${extraDays.guidedAllInUsd}). A day with a lodge night and a guided day is $${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing, plus tax ($${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")}).`,
+    answer: `Yes. A guided day during your stay is ${guidedDay.priceShort}. A day with a lodge night and a guided day is $${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing, plus tax ($${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")}).`,
   },
   {
     question: "When is the best time of year to fish?",

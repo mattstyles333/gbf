@@ -3,18 +3,18 @@ import Link from "next/link";
 import PageHero from "../components/PageHero";
 import BookingCTA from "../components/BookingCTA";
 import { siteConfig, tripFacts } from "../content";
-import { cancellationPolicy, costs, extraDays, gearPolicy } from "../trip";
+import { cancellationPolicy, costs, extraDays, gearPolicy, guidedDay } from "../trip";
 
 export const metadata: Metadata = {
   title: "Bonefishing Rates — Turks & Caicos",
   description:
-    "Transparent bonefishing rates for the Turks & Caicos. Full-day guided trips from $700, lodge packages from $1,250 per person. No hidden fees.",
+    `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 per person.`,
   alternates: {
     canonical: "/rates/",
   },
   openGraph: {
     title: "Bonefishing Rates — Turks & Caicos",
-    description: "Transparent bonefishing rates for the Turks & Caicos. Guided trips from $700, lodge packages from $1,250 per person.",
+    description: `Turks & Caicos bonefishing rates. Guided day ${guidedDay.priceShort}. Lodge packages from $1,250 per person.`,
     images: [
       {
         url: "/images/gallery/fishing-along-the-mangroves.jpg",
@@ -45,7 +45,8 @@ const offerCatalogSchema = {
         "@type": "UnitPriceSpecification",
         price: "700",
         priceCurrency: "USD",
-        unitText: "per boat plus 12% TCI tax",
+        unitText: "per boat, up to two people, plus tax",
+        valueAddedTaxIncluded: false,
       },
       itemOffered: {
         "@type": "Service",
@@ -174,8 +175,8 @@ export default function RatesPage() {
                   <p className="text-slate-600 text-sm mt-1">8am start · Back by 2pm · 4:30pm ferry-friendly return</p>
                 </div>
                 <div className="text-right">
-                  <div className="text-3xl font-bold text-ocean-700">$700</div>
-                  <div className="text-slate-600 text-sm">+ 12% TCI tax</div>
+                  <div className="text-3xl font-bold text-ocean-700">$700 USD</div>
+                  <div className="text-slate-600 text-sm">+ tax per boat (up to two people per boat)</div>
                 </div>
               </div>
               <p className="text-slate-600 mb-6">
@@ -197,7 +198,7 @@ export default function RatesPage() {
                   "Tackle included",
                   "8am start, back by 2pm, and back on the 4:30pm ferry",
                   "Up to 2 guests per boat",
-                  "Fly rod and reel: bring your own or hire ours for $60 + tax",
+                  "Fly rod and reel: bring your own or hire ours",
                   "Fishing license available ($15/day)",
                   "$175 deposit to confirm booking",
                   "Balance in cash on the day",
@@ -276,7 +277,7 @@ export default function RatesPage() {
                 <div className="bg-slate-50 rounded-lg p-4 text-sm">
                   <strong className="text-foreground">Additional Days:</strong>
                   <ul className="mt-2 space-y-1 text-slate-600">
-                    <li>Guided day during your stay: <strong>${extraDays.guidedUsd} per boat</strong> + {costs.taxPercent}% tax (${extraDays.guidedAllInUsd})</li>
+                    <li>Guided day during your stay: <strong>{guidedDay.priceShort}</strong></li>
                     <li>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")})</li>
                     <li>Extra kayak-access day: <strong>{tripFacts.extraSelfGuidedDayPrice}/person/day</strong></li>
                   </ul>

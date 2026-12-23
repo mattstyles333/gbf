@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PayPalDepositButton from "./PayPalDepositButton";
 import { siteConfig } from "../content";
-import { cancellationPolicy, extraDays, costs, gearPolicy } from "../trip";
+import { cancellationPolicy, extraDays, gearPolicy, guidedDay } from "../trip";
 
 export const metadata: Metadata = {
   title: "Pay Your Deposit",
@@ -73,7 +73,7 @@ export default function DepositPage() {
                   <p>{cancellationPolicy}</p>
                   <p>{gearPolicy}</p>
                   <p>
-                    Extra days on a lodge stay: a guided day is ${extraDays.guidedUsd} per boat (${extraDays.guidedAllInUsd} with {costs.taxPercent}% tax); a lodge night and guided day is ${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")} with tax).
+                    Extra days on a lodge stay: a guided day is {guidedDay.priceShort}; a lodge night and guided day is ${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")} with tax).
                   </p>
                 </div>
                 
