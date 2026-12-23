@@ -1,15 +1,16 @@
-/** POST /api/enquiry: emails one website enquiry to the address in the ENQUIRY_TO secret. */
+/** POST /api/enquiry: emails one website enquiry to the business. */
 import { formatEnquiry, parseEnquiry, validateEnquiry } from "./enquiry";
 
 interface Env {
   EMAIL: SendEmail;
   PER_VISITOR: RateLimit;
   ALL: RateLimit;
-  ENQUIRY_TO?: string;
 }
 
 const PATHS = ["/api/enquiry", "/api/enquiry/"];
 const ORIGIN = "https://greatbonefishing.com";
+/** The only recipient; the binding's `destination_address` in wrangler.jsonc must match. */
+const RECIPIENT = "greatbonefishing@gmail.com";
 const SENDER = { email: "enquiries@forms.greatbonefishing.com", name: "Great Bone Fishing website" };
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -22,7 +23,6 @@ const ERRORS = {
   content_type: 415,
   rate_limited: 429,
   send_failed: 502,
-  not_configured: 503,
 } as const;
 
 function answer(status: number, body: object, headers?: Record<string, string>): Response {
@@ -79,9 +79,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (!(await env.PER_VISITOR.limit({ key: visitor })).success) return fail("rate_limited");
   if (!(await env.ALL.limit({ key: "all" })).success) return fail("rate_limited");
 
-  const to = env.ENQUIRY_TO?.trim();
-  if (!to) return fail("not_configured");
-  await env.EMAIL.send({ to, from: SENDER, replyTo: enquiry.email, ...formatEnquiry(enquiry) });
+  await env.EMAIL.send({ to: RECIPIENT, from: SENDER, replyTo: enquiry.email, ...formatEnquiry(enquiry) });
   return answer(200, { ok: true });
 }
 
