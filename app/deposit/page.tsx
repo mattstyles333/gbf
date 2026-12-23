@@ -73,7 +73,7 @@ export default function DepositPage() {
                   <p>{cancellationPolicy}</p>
                   <p>{gearPolicy}</p>
                   <p>
-                    Extra days on a lodge stay: a guided day is {guidedDay.priceShort}; a lodge night and guided day is ${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat, 2 anglers sharing (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")} with tax).
+                    Extra days on a lodge stay: a guided day is {guidedDay.priceShort}; a lodge night and guided day is ${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} + tax per boat, 2 anglers sharing.
                   </p>
                 </div>
                 

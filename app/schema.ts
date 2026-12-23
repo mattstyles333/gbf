@@ -29,14 +29,13 @@ export function faqPageJsonLd(items: { question: string; answer: string }[]) {
   };
 }
 
-function perUnitOffer(name: string, price: number, path: string, unitText: string, description?: string) {
+function perUnitOffer(name: string, price: number, path: string, unitText: string) {
   return {
     "@type": "Offer",
     name,
     price,
     priceCurrency: "USD",
     url: `${siteConfig.baseUrl}${path}`,
-    description,
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price,
@@ -71,7 +70,6 @@ export const dayTripSchema = {
       lodgeTrip.priceUsd,
       "/lodge/",
       `per angler, 2 sharing, plus ${costs.taxPercent}% tax`,
-      `$${lodgeTrip.allInUsd.toLocaleString("en-US")} per angler including ${costs.taxPercent}% TCI tax`,
     ),
   ],
 };

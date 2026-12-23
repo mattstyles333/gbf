@@ -135,7 +135,7 @@ export default function ProvidencialesBonefishingPage() {
           </p>
           <p className="mt-4 text-slate-600">
             Staying longer? The lodge trip is 4 nights with 1 guided day: ${lodgeTrip.priceUsd.toLocaleString("en-US")} per
-            angler, 2 sharing, plus {costs.taxPercent}% TCI tax (${lodgeTrip.allInUsd.toLocaleString("en-US")}).
+            angler, 2 sharing, plus {costs.taxPercent}% TCI tax.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-6">
             <Link href="/fishing/" className={linkClass}>Fish with a local guide</Link>

@@ -18,13 +18,13 @@ const lodgeImages = [
 export const metadata: Metadata = {
   title: "Bonefishing Lodge — Turks & Caicos",
   description:
-    "Stay on Bottle Creek in one- and two-bedroom waterfront units, just steps from the flats. Lodge packages start at $1,250 per person.",
+    "Stay on Bottle Creek in one- and two-bedroom waterfront units, just steps from the flats. Lodge packages start at $1,250 + tax per person.",
   alternates: {
     canonical: "/lodge/",
   },
   openGraph: {
     title: "Bonefishing Lodge — Turks & Caicos",
-    description: "Stay on Bottle Creek in waterfront units, just steps from the flats. Lodge packages from $1,250 per person.",
+    description: "Stay on Bottle Creek in waterfront units, just steps from the flats. Lodge packages from $1,250 + tax per person.",
     images: [
       {
         url: "/images/gbf/Bonefish-Fishing-Lodge.jpg",
@@ -231,7 +231,7 @@ export default function LodgePage() {
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax (${extraDays.guidedWithLodgeNightAllInUsd.toLocaleString("en-US")})</span>
+                    <span>Lodge night and guided day: <strong>${extraDays.guidedWithLodgeNightUsd.toLocaleString("en-US")} per boat</strong>, 2 anglers sharing, + {costs.taxPercent}% tax</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-4 h-4 text-ocean-500 mt-1 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
